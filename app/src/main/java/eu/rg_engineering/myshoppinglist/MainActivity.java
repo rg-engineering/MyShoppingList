@@ -13,14 +13,17 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import java.util.ArrayList;
 
 import eu.rg_engineering.myshoppinglist.utils.MyItemTouchHelper;
+import eu.rg_engineering.myshoppinglist.utils.OnEditListener;
 
 
 //basis von hier
 //https://guides.codepath.com/android/using-the-recyclerview
 //dann drag and drop von hier
 //https://www.youtube.com/watch?v=uvzP8KTz4Fg&t=613s
+//add and edit from here
+//https://mobiledevhub.com/2018/09/15/android-add-remove-and-edit-recyclerview-items/
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends AppCompatActivity implements OnEditListener {
 
     ArrayList<ShoppingItem> items;
     private RecyclerView rvShoppingItems;
@@ -40,7 +43,7 @@ public class MainActivity extends AppCompatActivity {
         // Initialize contacts
         items = ShoppingItem.createItemsList(20);
         // Create adapter passing in the sample user data
-        ShoppingItemsAdapter = new ShoppingItemsAdapter(items);
+        ShoppingItemsAdapter = new ShoppingItemsAdapter(items,this);
 
         ItemTouchHelper.Callback callback = new MyItemTouchHelper(ShoppingItemsAdapter);
         ItemTouchHelper itemTouchHelper = new ItemTouchHelper(callback);
@@ -63,16 +66,16 @@ public class MainActivity extends AppCompatActivity {
             startActivityForResult(intent, REQUEST_CODE_EDIT);
         });
     }
-/*
+
     @Override
     public void editItem(ShoppingItem item, int index) {
         Intent intent = new Intent(this, EditActivity.class);
-        intent.putExtra(Constants.PERSON_INTENT_EDIT, true);
-        intent.putExtra(Constants.PERSON_INTENT_INDEX, index);
-        intent.putExtra(Constants.PERSON_INTENT_OBJECT, item);
+        intent.putExtra(Constants.ITEM_INTENT_EDIT, true);
+        intent.putExtra(Constants.ITEM_INTENT_INDEX, index);
+        intent.putExtra(Constants.ITEM_INTENT_OBJECT, item);
         startActivityForResult(intent, REQUEST_CODE_EDIT);
     }
-*/
+
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);

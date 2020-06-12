@@ -17,12 +17,15 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.List;
 
 import eu.rg_engineering.myshoppinglist.utils.ItemTouchHelperAdapter;
+import eu.rg_engineering.myshoppinglist.utils.OnEditListener;
+import eu.rg_engineering.myshoppinglist.utils.OnEditListener1;
 
 // Create the basic adapter extending from RecyclerView.Adapter
 // Note that we specify the custom ViewHolder which gives us access to our views
 public class ShoppingItemsAdapter extends
         RecyclerView.Adapter<ShoppingItemsAdapter.ViewHolder> implements
-        ItemTouchHelperAdapter
+        ItemTouchHelperAdapter,
+        OnEditListener1
     {
 
         private  String TAG = "ShoppingItemsAdapter";
@@ -30,10 +33,13 @@ public class ShoppingItemsAdapter extends
     private List<ShoppingItem> mItems;
     private ItemTouchHelper mTouchHelper;
 
+        private OnEditListener editListener;
     // Pass in the contact array into the constructor
-    public ShoppingItemsAdapter(List<ShoppingItem> items) {
+    public ShoppingItemsAdapter(List<ShoppingItem> items,  OnEditListener editListener) {
         mItems = items;
+        this.editListener = editListener;
     }
+
 
     @NonNull
     @Override
@@ -45,7 +51,7 @@ public class ShoppingItemsAdapter extends
         View contactView = inflater.inflate(R.layout.shopping_item, parent, false);
 
         // Return a new holder instance
-        ViewHolder viewHolder = new ViewHolder(contactView);
+        ViewHolder viewHolder = new ViewHolder(contactView,this);
         return viewHolder;
     }
 
@@ -59,6 +65,13 @@ public class ShoppingItemsAdapter extends
         nametextView.setText(item.getName());
         TextView counttextView = viewHolder.countTextView;
         counttextView.setText(String.valueOf(item.getCount()));
+
+        /*
+        personViewHolder.getView().setOnClickListener(e -> {
+            editListener.editItem(mItems.get(position), position);
+        });
+        */
+
     }
 
     @Override
@@ -88,6 +101,11 @@ public class ShoppingItemsAdapter extends
             this.mTouchHelper = touchHelper;
         }
 
+        @Override
+        public void editItem(int index) {
+            editListener.editItem(mItems.get(index), index);
+        }
+
         // Provide a direct reference to each of the views within a data item
     // Used to cache the views within the item layout for fast access
     public class ViewHolder extends RecyclerView.ViewHolder implements
@@ -99,12 +117,12 @@ public class ShoppingItemsAdapter extends
         // for any view that will be set as you render a row
         public TextView nameTextView;
         public TextView countTextView;
-
+        private OnEditListener1 editListener;
         GestureDetector mGestureDetector;
 
         // We also create a constructor that accepts the entire item row
         // and does the view lookups to find each subview
-        public ViewHolder(View itemView) {
+        public ViewHolder(View itemView, OnEditListener1 editListener) {
             // Stores the itemView in a public final member variable that can be used
             // to access the context from any ViewHolder instance.
             super(itemView);
@@ -114,6 +132,7 @@ public class ShoppingItemsAdapter extends
 
             mGestureDetector = new GestureDetector(itemView.getContext(),this);
 
+            this.editListener=editListener;
 
             itemView.setOnTouchListener(this);
         }
@@ -131,9 +150,11 @@ public class ShoppingItemsAdapter extends
             @Override
             public boolean onSingleTapUp(MotionEvent e) {
 
-                Log.d(TAG,"onSingleTapUp");
+                Log.d(TAG,"onSingleTapUp position " + this.getAdapterPosition());
                 //todo hier fehlt etwas, alternativ ClickEvent
-                return false;
+
+                editListener.editItem(getAdapterPosition());
+                return true;
             }
 
             @Override
@@ -155,7 +176,7 @@ public class ShoppingItemsAdapter extends
 
             @Override
             public boolean onTouch(View v, MotionEvent event) {
-            mGestureDetector.onTouchEvent(event);
+                mGestureDetector.onTouchEvent(event);
                 return true;
             }
         }
