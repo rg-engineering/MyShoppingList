@@ -1,15 +1,30 @@
 package eu.rg_engineering.myshoppinglist;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Parcelable;
+import android.util.Log;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.io.OutputStreamWriter;
+import java.nio.charset.Charset;
 import java.util.ArrayList;
 
 import eu.rg_engineering.myshoppinglist.utils.MyItemTouchHelper;
@@ -29,6 +44,8 @@ public class MainActivity extends AppCompatActivity implements OnEditListener {
     private RecyclerView rvShoppingItems;
     private ShoppingItemsAdapter ShoppingItemsAdapter;
     private FloatingActionButton btnAddItem;
+    private String filename = "ShoppingList";
+    private String TAG = "Main";
 
     private final int REQUEST_CODE_EDIT = 101;
     @Override
@@ -41,7 +58,8 @@ public class MainActivity extends AppCompatActivity implements OnEditListener {
         btnAddItem = findViewById(R.id.addItem);
 
         // Initialize contacts
-        items = ShoppingItem.createItemsList(20);
+        items = ShoppingItem.createItemsList(0);
+        LoadData();
         // Create adapter passing in the sample user data
         ShoppingItemsAdapter = new ShoppingItemsAdapter(items,this);
 
@@ -56,6 +74,8 @@ public class MainActivity extends AppCompatActivity implements OnEditListener {
         // That's all!
 
         setAddItemButtonListener();
+
+
 
     }
 
@@ -72,8 +92,83 @@ public class MainActivity extends AppCompatActivity implements OnEditListener {
         Intent intent = new Intent(this, EditActivity.class);
         intent.putExtra(Constants.ITEM_INTENT_EDIT, true);
         intent.putExtra(Constants.ITEM_INTENT_INDEX, index);
-        intent.putExtra(Constants.ITEM_INTENT_OBJECT, item);
+        intent.putExtra(Constants.ITEM_INTENT_OBJECT, (Parcelable) item);
         startActivityForResult(intent, REQUEST_CODE_EDIT);
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+
+        SaveData();
+    }
+
+    private void SaveData() {
+        String Contents = "";
+        try {
+
+            //File oriFile = new File(getFilesDir(), filename);
+
+            //OutputStream outStream = new FileOutputStream(oriFile);
+
+            for (ShoppingItem item:items) {
+                Contents += item.Serialize();
+            }
+
+            writeToFile(Contents,filename);
+
+        }
+        catch (Exception ex){
+            Log.d(TAG,"exception in read file " + ex.toString());
+        }
+    }
+
+    private void LoadData() {
+        readFromFile(filename);
+    }
+
+    private void writeToFile(String data,String filename) {
+        try {
+            OutputStreamWriter outputStreamWriter = new OutputStreamWriter(openFileOutput(filename, Context.MODE_PRIVATE));
+            outputStreamWriter.write(data);
+            outputStreamWriter.close();
+        }
+        catch (IOException e) {
+            Log.e("Exception", "File write failed: " + e.toString());
+        }
+    }
+
+    private String readFromFile(String filename) {
+
+        String ret = "";
+
+        try {
+            InputStream inputStream = openFileInput(filename);
+
+            if ( inputStream != null ) {
+                InputStreamReader inputStreamReader = new InputStreamReader(inputStream);
+                BufferedReader bufferedReader = new BufferedReader(inputStreamReader);
+                String receiveString = "";
+                //StringBuilder stringBuilder = new StringBuilder();
+
+                while ( (receiveString = bufferedReader.readLine()) != null ) {
+                    //stringBuilder.append("\n").append(receiveString);
+
+                    ShoppingItem item = new ShoppingItem(receiveString);
+                    items.add(item);
+                }
+
+                inputStream.close();
+                //ret = stringBuilder.toString();
+            }
+        }
+        catch (FileNotFoundException e) {
+            Log.e(TAG, "File not found: " + e.toString());
+        } catch (IOException e) {
+            Log.e(TAG, "Can not read file: " + e.toString());
+        }
+
+        return ret;
     }
 
     @Override
@@ -97,6 +192,7 @@ public class MainActivity extends AppCompatActivity implements OnEditListener {
                     items.add(item);
                     ShoppingItemsAdapter.notifyDataSetChanged();
                 }
+                SaveData();
             }
         }
     }

@@ -4,15 +4,37 @@ import android.os.Parcel;
 import android.os.Parcelable;
 
 import java.util.ArrayList;
+import java.util.Date;
 
 public class ShoppingItem implements Parcelable {
 
     private String mName;
     private int mCount;
+    private Date mAdded;
+    private String mAddedBy;
+
+    private String TAG = "ShoppingItem";
 
     public ShoppingItem(String name, int count) {
         mName = name;
         mCount = count;
+        mAdded = new Date();
+        mAddedBy = "";
+    }
+
+    public ShoppingItem(String serialised) {
+        //Item 1,12
+        String[] separated = serialised.split(",");
+
+        if (separated.length == 2) {
+            mName = separated[0];
+            mCount = Integer.parseInt(separated[1]);
+        } else {
+            mName = "unbekannt";
+            mCount = 1;
+        }
+        mAdded = new Date();
+        mAddedBy = "";
     }
 
     protected ShoppingItem(Parcel in) {
@@ -43,12 +65,11 @@ public class ShoppingItem implements Parcelable {
     public void setCount(String count) {mCount = Integer.parseInt(count);}
     public void setCount(Integer count) {mCount = count;}
 
-
-
     private static int lastItemId = 0;
 
     public static ArrayList<ShoppingItem> createItemsList(int numItems) {
         ArrayList<ShoppingItem> items = new ArrayList<ShoppingItem>();
+
 
         for (int i = 1; i <= numItems; i++) {
             items.add(new ShoppingItem("Item " + ++lastItemId, 12));
@@ -57,6 +78,9 @@ public class ShoppingItem implements Parcelable {
         return items;
     }
 
+    public String Serialize(){
+        return mName + "," + String.valueOf(mCount)+System.getProperty("line.separator");
+    }
 
     @Override
     public int describeContents() {
