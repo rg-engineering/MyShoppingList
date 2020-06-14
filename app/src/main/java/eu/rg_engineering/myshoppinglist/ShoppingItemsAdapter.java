@@ -26,14 +26,14 @@ public class ShoppingItemsAdapter extends
         RecyclerView.Adapter<ShoppingItemsAdapter.ViewHolder> implements
         ItemTouchHelperAdapter,
         OnEditListener1
-    {
+{
 
-        private  String TAG = "ShoppingItemsAdapter";
+    private  String TAG = "ShoppingItemsAdapter";
     // Store a member variable for the contacts
     private List<ShoppingItem> mItems;
     private ItemTouchHelper mTouchHelper;
 
-        private OnEditListener editListener;
+    private OnEditListener editListener;
     // Pass in the contact array into the constructor
     public ShoppingItemsAdapter(List<ShoppingItem> items,  OnEditListener editListener) {
         mItems = items;
@@ -79,40 +79,40 @@ public class ShoppingItemsAdapter extends
         return mItems.size();
     }
 
-        @Override
-        public void onItemMoved(int fromPosition, int toPosition) {
-            ShoppingItem item = mItems.get(fromPosition);
-            mItems.remove(item);
+    @Override
+    public void onItemMoved(int fromPosition, int toPosition) {
+        ShoppingItem item = mItems.get(fromPosition);
+        mItems.remove(item);
 
-            mItems.add(toPosition,item);
+        mItems.add(toPosition,item);
 
-            notifyItemMoved(fromPosition,toPosition);
-        }
+        notifyItemMoved(fromPosition,toPosition);
+    }
 
-        @Override
-        public void onItemSwiped(int position) {
-            mItems.remove(position);
-            notifyItemRemoved(position);
-        }
+    @Override
+    public void onItemSwiped(int position) {
+        mItems.remove(position);
+        notifyItemRemoved(position);
+    }
 
 
-        public void setTouchHelper (ItemTouchHelper touchHelper)
-        {
-            this.mTouchHelper = touchHelper;
-        }
+    public void setTouchHelper (ItemTouchHelper touchHelper)
+    {
+        this.mTouchHelper = touchHelper;
+    }
 
-        @Override
-        public void editItem(int index) {
-            editListener.editItem(mItems.get(index), index);
-        }
+    @Override
+    public void editItem(int index) {
+        editListener.editItem(mItems.get(index), index);
+    }
 
-        // Provide a direct reference to each of the views within a data item
+    // Provide a direct reference to each of the views within a data item
     // Used to cache the views within the item layout for fast access
     public class ViewHolder extends RecyclerView.ViewHolder implements
-                View.OnTouchListener,
+            View.OnTouchListener,
 
-                GestureDetector.OnGestureListener
-        {
+            GestureDetector.OnGestureListener
+    {
         // Your holder should contain a member variable
         // for any view that will be set as you render a row
         public TextView nameTextView;
@@ -137,48 +137,48 @@ public class ShoppingItemsAdapter extends
             itemView.setOnTouchListener(this);
         }
 
-            @Override
-            public boolean onDown(MotionEvent e) {
-                return false;
-            }
-
-            @Override
-            public void onShowPress(MotionEvent e) {
-
-            }
-
-            @Override
-            public boolean onSingleTapUp(MotionEvent e) {
-
-                Log.d(TAG,"onSingleTapUp position " + this.getAdapterPosition());
-                //todo hier fehlt etwas, alternativ ClickEvent
-
-                editListener.editItem(getAdapterPosition());
-                return true;
-            }
-
-            @Override
-            public boolean onScroll(MotionEvent e1, MotionEvent e2, float distanceX, float distanceY) {
-                return false;
-            }
-
-            @Override
-            public void onLongPress(MotionEvent e) {
-                mTouchHelper.startDrag(this);
-            }
-
-            @Override
-            public boolean onFling(MotionEvent e1, MotionEvent e2, float velocityX, float velocityY) {
-                return false;
-            }
-
-
-
-            @Override
-            public boolean onTouch(View v, MotionEvent event) {
-                mGestureDetector.onTouchEvent(event);
-                return true;
-            }
+        @Override
+        public boolean onDown(MotionEvent e) {
+            return false;
         }
+
+        @Override
+        public void onShowPress(MotionEvent e) {
+
+        }
+
+        @Override
+        public boolean onSingleTapUp(MotionEvent e) {
+
+            Log.d(TAG,"onSingleTapUp position " + this.getAdapterPosition());
+            //todo hier fehlt etwas, alternativ ClickEvent
+
+            editListener.editItem(getAdapterPosition());
+            return true;
+        }
+
+        @Override
+        public boolean onScroll(MotionEvent e1, MotionEvent e2, float distanceX, float distanceY) {
+            return false;
+        }
+
+        @Override
+        public void onLongPress(MotionEvent e) {
+            mTouchHelper.startDrag(this);
+        }
+
+        @Override
+        public boolean onFling(MotionEvent e1, MotionEvent e2, float velocityX, float velocityY) {
+            return false;
+        }
+
+
+
+        @Override
+        public boolean onTouch(View v, MotionEvent event) {
+            mGestureDetector.onTouchEvent(event);
+            return true;
+        }
+    }
 
 }

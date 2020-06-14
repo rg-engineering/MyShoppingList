@@ -1,3 +1,6 @@
+
+
+
 package eu.rg_engineering.myshoppinglist.utils;
 
 import android.graphics.Color;
