@@ -1,4 +1,4 @@
-package eu.rg_engineering.myshoppinglist.ui.gallery;
+package eu.rg_engineering.myshoppinglist.ui.shops;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -14,17 +14,17 @@ import androidx.lifecycle.ViewModelProviders;
 
 import eu.rg_engineering.myshoppinglist.R;
 
-public class GalleryFragment extends Fragment {
+public class ShopsFragment extends Fragment {
 
-    private GalleryViewModel galleryViewModel;
+    private ShopsViewModel shopsViewModel;
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
-        galleryViewModel =
-                ViewModelProviders.of(this).get(GalleryViewModel.class);
-        View root = inflater.inflate(R.layout.fragment_gallery, container, false);
-        final TextView textView = root.findViewById(R.id.text_gallery);
-        galleryViewModel.getText().observe(getViewLifecycleOwner(), new Observer<String>() {
+        shopsViewModel =
+                ViewModelProviders.of(this).get(ShopsViewModel.class);
+        View root = inflater.inflate(R.layout.fragment_shops, container, false);
+        final TextView textView = root.findViewById(R.id.text_slideshow);
+        shopsViewModel.getText().observe(getViewLifecycleOwner(), new Observer<String>() {
             @Override
             public void onChanged(@Nullable String s) {
                 textView.setText(s);

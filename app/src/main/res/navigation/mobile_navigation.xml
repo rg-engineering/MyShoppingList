@@ -13,13 +13,13 @@
 
     <fragment
         android:id="@+id/nav_gallery"
-        android:name="eu.rg_engineering.myshoppinglist.ui.gallery.GalleryFragment"
-        android:label="@string/menu_gallery"
-        tools:layout="@layout/fragment_gallery" />
+        android:name="eu.rg_engineering.myshoppinglist.ui.categories.CategoriesFragment"
+        android:label="@string/menu_categories"
+        tools:layout="@layout/fragment_categories" />
 
     <fragment
         android:id="@+id/nav_slideshow"
-        android:name="eu.rg_engineering.myshoppinglist.ui.slideshow.SlideshowFragment"
-        android:label="@string/menu_slideshow"
-        tools:layout="@layout/fragment_slideshow" />
+        android:name="eu.rg_engineering.myshoppinglist.ui.shops.ShopsFragment"
+        android:label="@string/menu_shops"
+        tools:layout="@layout/fragment_shops" />
 </navigation>
