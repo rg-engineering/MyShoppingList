@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Meine Einkaufsliste</string>
+    <string name="button_add">hinzufügen</string>
+    <string name="button_edit">bearbeiten</string>
+    <string name="button_cancel">abbrechen</string>
+    <string name="hint_name">Bezeichnung</string>
+    <string name="hint_count">Anzahl</string>
+    <string name="menu_shops">Läden</string>
+    <string name="menu_categories">Kategorien</string>
+    <string name="menu_home">Einkaufsliste</string>
+    <string name="my_logo">my logo</string>
+    <string name="my_shopping_list_by_rg_engineering">Meine Einkaufsliste von rg-engineering</string>
+</resources>

@@ -2,8 +2,8 @@
     <string name="app_name">MyShoppingList</string>
     <string name="navigation_drawer_open">Open navigation drawer</string>
     <string name="navigation_drawer_close">Close navigation drawer</string>
-    <string name="nav_header_title">Android Studio</string>
-    <string name="nav_header_subtitle">android.studio@android.com</string>
+    <string name="nav_header_title" translatable="false">Android Studio</string>
+    <string name="nav_header_subtitle" translatable="false">android.studio@android.com</string>
     <string name="nav_header_desc">Navigation header</string>
     <string name="action_settings">Settings</string>
 
@@ -17,4 +17,8 @@
     <string name="button_cancel">Cancel</string>
     <string name="hint_name">name</string>
     <string name="hint_count">count</string>
+    <string name="my_logo">my logo</string>
+    <string name="my_shopping_list_by_rg_engineering">My Shopping List by rg-engineering</string>
+    <string name="v_0_0_0" translatable="false">V 0.0.0</string>
+    <string name="info_rg_engineering_eu" translatable="false">info@rg-engineering.eu</string>
 </resources>
