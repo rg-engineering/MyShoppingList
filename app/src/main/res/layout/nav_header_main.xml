@@ -20,7 +20,7 @@
         android:paddingTop="@dimen/nav_header_vertical_spacing"
         android:scaleType="fitCenter"
         android:visibility="visible"
-        app:srcCompat="@drawable/ic_mylogo1" />
+        app:srcCompat="@drawable/ic_logo" />
 
     <TextView
         android:layout_width="match_parent"
