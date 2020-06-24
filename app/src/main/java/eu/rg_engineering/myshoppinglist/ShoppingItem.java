@@ -13,6 +13,7 @@ public class ShoppingItem implements Parcelable {
     private Date mAdded;
     private String mAddedBy;
 
+
     private String TAG = "ShoppingItem";
 
     public ShoppingItem(String name, int count) {
@@ -20,6 +21,7 @@ public class ShoppingItem implements Parcelable {
         mCount = count;
         mAdded = new Date();
         mAddedBy = "";
+
     }
 
     public ShoppingItem(String serialised) {
@@ -35,6 +37,7 @@ public class ShoppingItem implements Parcelable {
         }
         mAdded = new Date();
         mAddedBy = "";
+
     }
 
     protected ShoppingItem(Parcel in) {
@@ -61,9 +64,11 @@ public class ShoppingItem implements Parcelable {
         return mCount;
     }
 
+
     public void setName(String name) {mName=name;}
     public void setCount(String count) {mCount = Integer.parseInt(count);}
     public void setCount(Integer count) {mCount = count;}
+
 
     private static int lastItemId = 0;
 
@@ -91,5 +96,6 @@ public class ShoppingItem implements Parcelable {
     public void writeToParcel(Parcel dest, int flags) {
         dest.writeString(mName);
         dest.writeInt(mCount);
+
     }
 }

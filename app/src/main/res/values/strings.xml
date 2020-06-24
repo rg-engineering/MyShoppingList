@@ -10,7 +10,7 @@
     <string name="menu_home">Shopping List</string>
     <string name="menu_categories">Categories</string>
     <string name="menu_shops">Shops</string>
-
+    <string name="menu_settings">settings</string>
 
     <string name="button_add">Add</string>
     <string name="button_edit">Edit</string>
@@ -21,4 +21,21 @@
     <string name="my_shopping_list_by_rg_engineering">My Shopping List by rg-engineering</string>
     <string name="v_0_0_0" translatable="false">V 0.0.0</string>
     <string name="info_rg_engineering_eu" translatable="false">info@rg-engineering.eu</string>
+    <!-- Preference Titles -->
+    <string name="messages_header">Messages</string>
+    <string name="sync_header">Sync</string>
+
+    <!-- Messages Preferences -->
+    <string name="signature_title">Your signature</string>
+    <string name="reply_title">Default reply action</string>
+    <string name="share_title">Default share application</string>
+
+
+
+    <!-- Sync Preferences -->
+    <string name="sync_title">Sync email periodically</string>
+    <string name="attachment_title">Download incoming attachments</string>
+    <string name="attachment_summary_on">Automatically download attachments for incoming emails
+    </string>
+    <string name="attachment_summary_off">Only download attachments when manually requested</string>
 </resources>

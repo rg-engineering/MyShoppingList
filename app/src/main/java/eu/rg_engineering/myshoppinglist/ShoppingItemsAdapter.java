@@ -8,6 +8,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -66,6 +67,8 @@ public class ShoppingItemsAdapter extends
         TextView counttextView = viewHolder.countTextView;
         counttextView.setText(String.valueOf(item.getCount()));
 
+
+
         /*
         personViewHolder.getView().setOnClickListener(e -> {
             editListener.editItem(mItems.get(position), position);
@@ -117,6 +120,7 @@ public class ShoppingItemsAdapter extends
         // for any view that will be set as you render a row
         public TextView nameTextView;
         public TextView countTextView;
+
         private OnEditListener1 editListener;
         GestureDetector mGestureDetector;
 
@@ -129,6 +133,7 @@ public class ShoppingItemsAdapter extends
 
             nameTextView = (TextView) itemView.findViewById(R.id.item_name);
             countTextView = (TextView) itemView.findViewById(R.id.item_count);
+
 
             mGestureDetector = new GestureDetector(itemView.getContext(),this);
 

@@ -3,19 +3,19 @@ package eu.rg_engineering.myshoppinglist.ui.home;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.Parcelable;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProviders;
+import androidx.preference.PreferenceManager;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -38,13 +38,21 @@ import eu.rg_engineering.myshoppinglist.ShoppingItemsAdapter;
 import eu.rg_engineering.myshoppinglist.utils.MyItemTouchHelper;
 import eu.rg_engineering.myshoppinglist.utils.OnEditListener;
 
+
 public class HomeFragment extends Fragment implements OnEditListener  {
 
+    //todo save in google cloud and locally
+    //todo freigabe version google cloud für andere
+
+
+    //todo kategorie und shops hinufügen
+    //todo filtern der liste nach shops und kategorie
     private HomeViewModel homeViewModel;
     ArrayList<ShoppingItem> items;
     private RecyclerView rvShoppingItems;
     private ShoppingItemsAdapter ShoppingItemsAdapter;
     private FloatingActionButton btnAddItem;
+    private FloatingActionButton btnShare;
     private String filename = "ShoppingList";
     private String TAG = "HomeFragment";
 
@@ -62,6 +70,7 @@ public class HomeFragment extends Fragment implements OnEditListener  {
         // Lookup the recyclerview in activity layout
         rvShoppingItems = (RecyclerView) root.findViewById(R.id.rvItems);
         btnAddItem = root.findViewById(R.id.addItem);
+        btnShare = root.findViewById(R.id.share);
 
         // Initialize contacts
         items = ShoppingItem.createItemsList(0);
@@ -80,6 +89,7 @@ public class HomeFragment extends Fragment implements OnEditListener  {
         // That's all!
 
         setAddItemButtonListener();
+        setShareButtonListener();
 
 
 
@@ -98,12 +108,103 @@ public class HomeFragment extends Fragment implements OnEditListener  {
         btnAddItem.setOnClickListener(e -> {
             Intent intent = new Intent(getActivity(), EditActivity.class);
             intent.putExtra(Constants.ITEM_INTENT_EDIT, false);
-            startActivityForResult(intent, REQUEST_CODE_EDIT);
+            try {
+                startActivityForResult(intent, REQUEST_CODE_EDIT);
+            } catch (android.content.ActivityNotFoundException ex) {
+                // Toast.makeText(MainActivity.this, "There is no email client installed.", Toast.LENGTH_SHORT).show();
+            }
         });
     }
 
+    //liste per email versenden
+    //https://www.tutorialspoint.com/android/android_sending_email.htm
+    private void SendEmail() {
+
+        Log.i(TAG, "Send shopping list by email");
+
+        String[] CC = {""};
+        Intent emailIntent = new Intent(Intent.ACTION_SEND);
+
+        emailIntent.setData(Uri.parse("mailto:"));
+        emailIntent.setType("text/plain");
+
+        SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(getActivity());
+        String email_receiver = sharedPreferences.getString("emailTo", "");
+
+        //todo noch übersetzen
+        if (email_receiver.length() > 0) {
+            String email_content = "Bitte bringe beim nächsten Einkauf mit:";
+
+            for (ShoppingItem item : items) {
+                email_content += item.Serialize();
+            }
+
+            emailIntent.putExtra(Intent.EXTRA_EMAIL, email_receiver);
+            emailIntent.putExtra(Intent.EXTRA_CC, CC);
+            emailIntent.putExtra(Intent.EXTRA_SUBJECT, "shoppinglist");
+            emailIntent.putExtra(Intent.EXTRA_TEXT, email_content);
+
+            try {
+                startActivity(Intent.createChooser(emailIntent, "Send mail..."));
+
+            } catch (android.content.ActivityNotFoundException ex) {
+                // Toast.makeText(MainActivity.this, "There is no email client installed.", Toast.LENGTH_SHORT).show();
+            }
+        }
+    }
 
 
+    //liste per whatsapp verschicken
+    //https://faq.whatsapp.com/android/im-an-android-developer-how-can-i-integrate-whatsapp-with-my-app
+    private void SendShare(String type) {
+
+        Log.i(TAG, "Share shopping list");
+
+        String[] CC = {""};
+        Intent shareIntent = new Intent(Intent.ACTION_SEND);
+
+
+        //todo noch übersetzen
+
+        String share_content = "Bitte bringe beim nächsten Einkauf mit:";
+
+        for (ShoppingItem item : items) {
+            share_content += item.Serialize();
+        }
+
+        shareIntent.putExtra(Intent.EXTRA_TEXT, share_content);
+        shareIntent.setType("text/plain");
+
+        if (type.compareTo("whatsapp")==0) {
+            shareIntent.setPackage("com.whatsapp");
+        }
+        try {
+            startActivity(Intent.createChooser(shareIntent, "share shoppinglist..."));
+
+        } catch (android.content.ActivityNotFoundException ex) {
+            // Toast.makeText(MainActivity.this, "There is no email client installed.", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void setShareButtonListener() {
+        btnShare.setOnClickListener(e -> {
+
+            SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(getActivity());
+            String shareApp = sharedPreferences.getString("share", "");
+
+            if (shareApp.compareTo("whatsapp")==0) {
+                SendShare(shareApp);
+            }
+            else if (shareApp.compareTo("email")==0) {
+                SendEmail();
+            }
+            else {
+                SendShare("always_ask");
+            }
+
+
+        });
+    }
 
     @Override
     public void editItem(ShoppingItem item, int index) {
@@ -114,7 +215,7 @@ public class HomeFragment extends Fragment implements OnEditListener  {
         startActivityForResult(intent, REQUEST_CODE_EDIT);
     }
 
-
+//todo save nach delete item fehlt noch
     private void SaveData() {
         String Contents = "";
         try {
