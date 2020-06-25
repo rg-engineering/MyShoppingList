@@ -1,7 +1,9 @@
 package eu.rg_engineering.myshoppinglist;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
 
@@ -27,6 +29,11 @@ public class EditActivity extends AppCompatActivity {
         initItem();
         setButtonCancelListener();
         setButtonEditListener();
+        
+        editTextItemName.requestFocus();
+        InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+        imm.showSoftInput(editTextItemName, InputMethodManager.SHOW_IMPLICIT);
+
     }
 
     private void setupViews() {
