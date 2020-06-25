@@ -154,9 +154,7 @@ public class ShoppingItemsAdapter extends
 
         @Override
         public boolean onSingleTapUp(MotionEvent e) {
-
             Log.d(TAG,"onSingleTapUp position " + this.getAdapterPosition());
-            //todo hier fehlt etwas, alternativ ClickEvent
 
             editListener.editItem(getAdapterPosition());
             return true;

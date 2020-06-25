@@ -37,6 +37,11 @@
     <string name="always_ask">always ask</string>
     <string name="whatsapp" translatable="false">WhatsApp</string>
 
+
+    <string name="email_start"></string>
+    <string name="whatsapp_start"></string>
+    Bitte bringe beim nächsten Einkauf mit:
+
     <!-- Sync Preferences -->
     <string name="sync_title">Sync email periodically</string>
     <string name="attachment_title">Download incoming attachments</string>

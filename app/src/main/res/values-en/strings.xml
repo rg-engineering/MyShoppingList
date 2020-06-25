@@ -18,5 +18,7 @@
     <string name="send_email_to">send email to</string>
     <string name="share_title">Default share application</string>
     <string name="always_ask">always ask</string>
+    <string name="email_start">Please bring with you the next time you shop</string>
+    <string name="whatsapp_start">Please bring with you the next time you shop</string>
 
 </resources>

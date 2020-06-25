@@ -29,7 +29,7 @@ public class EditActivity extends AppCompatActivity {
         initItem();
         setButtonCancelListener();
         setButtonEditListener();
-        
+
         editTextItemName.requestFocus();
         InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
         imm.showSoftInput(editTextItemName, InputMethodManager.SHOW_IMPLICIT);

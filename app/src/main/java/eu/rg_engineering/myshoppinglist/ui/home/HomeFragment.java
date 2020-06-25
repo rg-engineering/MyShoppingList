@@ -132,9 +132,9 @@ public class HomeFragment extends Fragment implements OnEditListener  {
         SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(getActivity());
         String email_receiver = sharedPreferences.getString("emailTo", "");
 
-        //todo noch übersetzen
+
         if (email_receiver.length() > 0) {
-            String email_content = "Bitte bringe beim nächsten Einkauf mit: "+ System.getProperty("line.separator");
+            String email_content = R.string.email_start + System.getProperty("line.separator");
 
             for (ShoppingItem item : items) {
                 email_content += item.Serialize();
@@ -169,9 +169,9 @@ public class HomeFragment extends Fragment implements OnEditListener  {
         Intent shareIntent = new Intent(Intent.ACTION_SEND);
 
 
-        //todo noch übersetzen
 
-        String share_content = "Bitte bringe beim nächsten Einkauf mit: " + System.getProperty("line.separator");
+
+        String share_content = R.string.whatsapp_start + System.getProperty("line.separator");
 
         for (ShoppingItem item : items) {
             share_content += item.Serialize();

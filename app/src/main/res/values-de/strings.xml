@@ -18,4 +18,6 @@
     <string name="send_email_to">E-Mail senden an</string>
     <string name="share_title">Standard-App für Teilen</string>
     <string name="always_ask">immer fragen</string>
+    <string name="email_start">"Bitte bringe beim nächsten Einkauf mit: "</string>
+    <string name="whatsapp_start">"Bitte bringe beim nächsten Einkauf mit: "</string>
 </resources>
