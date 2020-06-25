@@ -21,14 +21,6 @@
         android:paddingBottom="10dp">
 
         <TextView
-            android:id="@+id/item_name"
-            android:layout_width="150dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
-        <TextView
             android:id="@+id/item_count"
             android:layout_width="5dp"
             android:layout_height="wrap_content"
@@ -36,6 +28,13 @@
             android:textSize="18sp"
             android:textStyle="bold" />
 
+        <TextView
+            android:id="@+id/item_name"
+            android:layout_width="150dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="8"
+            android:textSize="18sp"
+            android:textStyle="bold" />
 
 
 
