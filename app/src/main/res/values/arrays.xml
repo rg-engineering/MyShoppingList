@@ -11,9 +11,9 @@
     </string-array>
 
     <string-array name="share_entries">
-        <item>always_ask</item>
-        <item>email</item>
-        <item>whatsapp</item>
+        <item>@string/always_ask</item>
+        <item>@string/email</item>
+        <item>@string/whatsapp</item>
     </string-array>
 
     <string-array name="share_values">
