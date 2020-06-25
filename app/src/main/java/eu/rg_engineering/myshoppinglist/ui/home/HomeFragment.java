@@ -112,6 +112,7 @@ public class HomeFragment extends Fragment implements OnEditListener  {
                 startActivityForResult(intent, REQUEST_CODE_EDIT);
             } catch (android.content.ActivityNotFoundException ex) {
                 // Toast.makeText(MainActivity.this, "There is no email client installed.", Toast.LENGTH_SHORT).show();
+                Log.e(TAG,"error " + ex.toString());
             }
         });
     }
@@ -125,30 +126,34 @@ public class HomeFragment extends Fragment implements OnEditListener  {
         String[] CC = {""};
         Intent emailIntent = new Intent(Intent.ACTION_SEND);
 
-        emailIntent.setData(Uri.parse("mailto:"));
-        emailIntent.setType("text/plain");
+        //emailIntent.setData(Uri.parse("mailto:"));
+        //emailIntent.setType("text/plain");
 
         SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(getActivity());
         String email_receiver = sharedPreferences.getString("emailTo", "");
 
         //todo noch übersetzen
         if (email_receiver.length() > 0) {
-            String email_content = "Bitte bringe beim nächsten Einkauf mit:";
+            String email_content = "Bitte bringe beim nächsten Einkauf mit: "+ System.getProperty("line.separator");
 
             for (ShoppingItem item : items) {
                 email_content += item.Serialize();
             }
 
-            emailIntent.putExtra(Intent.EXTRA_EMAIL, email_receiver);
+            emailIntent.putExtra(Intent.EXTRA_EMAIL, new String[]{email_receiver});
             emailIntent.putExtra(Intent.EXTRA_CC, CC);
             emailIntent.putExtra(Intent.EXTRA_SUBJECT, "shoppinglist");
             emailIntent.putExtra(Intent.EXTRA_TEXT, email_content);
+
+            //need this to prompts email client only
+            emailIntent.setType("message/rfc822");
 
             try {
                 startActivity(Intent.createChooser(emailIntent, "Send mail..."));
 
             } catch (android.content.ActivityNotFoundException ex) {
                 // Toast.makeText(MainActivity.this, "There is no email client installed.", Toast.LENGTH_SHORT).show();
+                Log.e(TAG,"There is no email client installed. " + ex.toString());
             }
         }
     }
@@ -166,7 +171,7 @@ public class HomeFragment extends Fragment implements OnEditListener  {
 
         //todo noch übersetzen
 
-        String share_content = "Bitte bringe beim nächsten Einkauf mit:";
+        String share_content = "Bitte bringe beim nächsten Einkauf mit: " + System.getProperty("line.separator");
 
         for (ShoppingItem item : items) {
             share_content += item.Serialize();
@@ -183,6 +188,7 @@ public class HomeFragment extends Fragment implements OnEditListener  {
 
         } catch (android.content.ActivityNotFoundException ex) {
             // Toast.makeText(MainActivity.this, "There is no email client installed.", Toast.LENGTH_SHORT).show();
+            Log.e(TAG,"error. " + ex.toString());
         }
     }
 
