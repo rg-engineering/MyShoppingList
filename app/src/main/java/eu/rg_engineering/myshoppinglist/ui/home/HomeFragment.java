@@ -36,10 +36,13 @@ import eu.rg_engineering.myshoppinglist.R;
 import eu.rg_engineering.myshoppinglist.ShoppingItem;
 import eu.rg_engineering.myshoppinglist.ShoppingItemsAdapter;
 import eu.rg_engineering.myshoppinglist.utils.MyItemTouchHelper;
+import eu.rg_engineering.myshoppinglist.utils.OnDeleteListener;
 import eu.rg_engineering.myshoppinglist.utils.OnEditListener;
 
 
-public class HomeFragment extends Fragment implements OnEditListener  {
+public class HomeFragment extends Fragment implements
+        OnEditListener,
+        OnDeleteListener {
 
     //todo save in google cloud and locally
     //todo freigabe version google cloud für andere
@@ -76,7 +79,7 @@ public class HomeFragment extends Fragment implements OnEditListener  {
         items = ShoppingItem.createItemsList(0);
         LoadData();
         // Create adapter passing in the sample user data
-        ShoppingItemsAdapter = new ShoppingItemsAdapter(items,this);
+        ShoppingItemsAdapter = new ShoppingItemsAdapter(items,this, this);
 
         ItemTouchHelper.Callback callback = new MyItemTouchHelper(ShoppingItemsAdapter);
         ItemTouchHelper itemTouchHelper = new ItemTouchHelper(callback);
@@ -221,7 +224,7 @@ public class HomeFragment extends Fragment implements OnEditListener  {
         startActivityForResult(intent, REQUEST_CODE_EDIT);
     }
 
-//todo save nach delete item fehlt noch
+
     private void SaveData() {
         String Contents = "";
         try {
@@ -325,4 +328,9 @@ public class HomeFragment extends Fragment implements OnEditListener  {
     }
 
 
+    //save nach delete item
+    @Override
+    public void ItemDeleted() {
+        SaveData();
+    }
 }

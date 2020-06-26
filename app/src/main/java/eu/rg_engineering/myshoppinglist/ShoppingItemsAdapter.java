@@ -18,6 +18,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.List;
 
 import eu.rg_engineering.myshoppinglist.utils.ItemTouchHelperAdapter;
+import eu.rg_engineering.myshoppinglist.utils.OnDeleteListener;
 import eu.rg_engineering.myshoppinglist.utils.OnEditListener;
 import eu.rg_engineering.myshoppinglist.utils.OnEditListener1;
 
@@ -35,10 +36,13 @@ public class ShoppingItemsAdapter extends
     private ItemTouchHelper mTouchHelper;
 
     private OnEditListener editListener;
+    private OnDeleteListener deleteListener;
+
     // Pass in the contact array into the constructor
-    public ShoppingItemsAdapter(List<ShoppingItem> items,  OnEditListener editListener) {
+    public ShoppingItemsAdapter(List<ShoppingItem> items, OnEditListener editListener, OnDeleteListener deleteListener) {
         mItems = items;
         this.editListener = editListener;
+        this.deleteListener = deleteListener;
     }
 
 
@@ -96,6 +100,8 @@ public class ShoppingItemsAdapter extends
     public void onItemSwiped(int position) {
         mItems.remove(position);
         notifyItemRemoved(position);
+        //just inform parent class
+        deleteListener.ItemDeleted();
     }
 
 
