@@ -38,8 +38,8 @@
     <string name="whatsapp" translatable="false">WhatsApp</string>
 
 
-    <string name="email_start"></string>
-    <string name="whatsapp_start"></string>
+    <string name="email_start">Please bring with you the next time you shop</string>
+    <string name="whatsapp_start">Please bring with you the next time you shop</string>
     Bitte bringe beim nächsten Einkauf mit:
 
     <!-- Sync Preferences -->

@@ -20,7 +20,11 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".EditActivity">
+        <activity android:name=".EditShopitemActivity">
+        </activity>
+        <activity android:name=".EditShopActivity">
+        </activity>
+        <activity android:name=".EditCategoryActivity">
         </activity>
     </application>
 

@@ -9,7 +9,7 @@ import android.widget.EditText;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-public class EditActivity extends AppCompatActivity {
+public class EditShopitemActivity extends AppCompatActivity {
 
     private EditText editTextItemName;
     private EditText editTextItemCount;
@@ -23,7 +23,7 @@ public class EditActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_edit);
+        setContentView(R.layout.activity_edit_shoppingitem);
 
         setupViews();
         initItem();

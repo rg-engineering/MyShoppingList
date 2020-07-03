@@ -31,24 +31,26 @@ import java.io.OutputStreamWriter;
 import java.util.ArrayList;
 
 import eu.rg_engineering.myshoppinglist.Constants;
-import eu.rg_engineering.myshoppinglist.EditActivity;
+import eu.rg_engineering.myshoppinglist.EditShopitemActivity;
 import eu.rg_engineering.myshoppinglist.R;
 import eu.rg_engineering.myshoppinglist.ShoppingItem;
 import eu.rg_engineering.myshoppinglist.ShoppingItemsAdapter;
 import eu.rg_engineering.myshoppinglist.utils.MyItemTouchHelper;
-import eu.rg_engineering.myshoppinglist.utils.OnDeleteListener;
-import eu.rg_engineering.myshoppinglist.utils.OnEditListener;
+import eu.rg_engineering.myshoppinglist.utils.OnDeleteShopitemListener;
+import eu.rg_engineering.myshoppinglist.utils.OnEditShopitemListener;
 
 
 public class HomeFragment extends Fragment implements
-        OnEditListener,
-        OnDeleteListener {
+        OnEditShopitemListener,
+        OnDeleteShopitemListener {
 
     //todo save in google cloud and locally
     //todo freigabe version google cloud für andere
+    //todo open keyboard geht noch nicht
+    //todo email client wird nicht automatisch geöffnet
 
-
-    //todo kategorie und shops hinufügen
+    //todo standard werte für Kategorie und shops
+    //todo in item verlinkung auf kategorie und shop
     //todo filtern der liste nach shops und kategorie
     private HomeViewModel homeViewModel;
     ArrayList<ShoppingItem> items;
@@ -75,7 +77,7 @@ public class HomeFragment extends Fragment implements
         btnAddItem = root.findViewById(R.id.addItem);
         btnShare = root.findViewById(R.id.share);
 
-        // Initialize contacts
+        // Initialize items
         items = ShoppingItem.createItemsList(0);
         LoadData();
         // Create adapter passing in the sample user data
@@ -109,7 +111,7 @@ public class HomeFragment extends Fragment implements
 */
     private void setAddItemButtonListener() {
         btnAddItem.setOnClickListener(e -> {
-            Intent intent = new Intent(getActivity(), EditActivity.class);
+            Intent intent = new Intent(getActivity(), EditShopitemActivity.class);
             intent.putExtra(Constants.ITEM_INTENT_EDIT, false);
             try {
                 startActivityForResult(intent, REQUEST_CODE_EDIT);
@@ -137,19 +139,21 @@ public class HomeFragment extends Fragment implements
 
 
         if (email_receiver.length() > 0) {
-            String email_content = R.string.email_start + System.getProperty("line.separator");
+            String email_content = getResources().getString(R.string.email_start) + System.getProperty("line.separator");
 
             for (ShoppingItem item : items) {
                 email_content += item.Serialize();
             }
 
+            emailIntent.setData(Uri.parse("mailto:"));
+            emailIntent.setType("text/plain");
             emailIntent.putExtra(Intent.EXTRA_EMAIL, new String[]{email_receiver});
             emailIntent.putExtra(Intent.EXTRA_CC, CC);
             emailIntent.putExtra(Intent.EXTRA_SUBJECT, "shoppinglist");
             emailIntent.putExtra(Intent.EXTRA_TEXT, email_content);
 
             //need this to prompts email client only
-            emailIntent.setType("message/rfc822");
+            //emailIntent.setType("message/rfc822");
 
             try {
                 startActivity(Intent.createChooser(emailIntent, "Send mail..."));
@@ -171,10 +175,7 @@ public class HomeFragment extends Fragment implements
         String[] CC = {""};
         Intent shareIntent = new Intent(Intent.ACTION_SEND);
 
-
-
-
-        String share_content = R.string.whatsapp_start + System.getProperty("line.separator");
+        String share_content = getResources().getString(R.string.whatsapp_start)  + System.getProperty("line.separator");
 
         for (ShoppingItem item : items) {
             share_content += item.Serialize();
@@ -217,7 +218,7 @@ public class HomeFragment extends Fragment implements
 
     @Override
     public void editItem(ShoppingItem item, int index) {
-        Intent intent = new Intent(getActivity(), EditActivity.class);
+        Intent intent = new Intent(getActivity(), EditShopitemActivity.class);
         intent.putExtra(Constants.ITEM_INTENT_EDIT, true);
         intent.putExtra(Constants.ITEM_INTENT_INDEX, index);
         intent.putExtra(Constants.ITEM_INTENT_OBJECT, (Parcelable) item);

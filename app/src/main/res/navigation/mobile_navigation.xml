@@ -12,6 +12,18 @@
         tools:layout="@layout/fragment_home" />
 
     <fragment
+        android:id="@+id/nav_categories"
+        android:name="eu.rg_engineering.myshoppinglist.ui.categories.CategoriesFragment"
+        android:label="@string/menu_categories"
+        tools:layout="@layout/fragment_categories" />
+
+    <fragment
+        android:id="@+id/nav_shops"
+        android:name="eu.rg_engineering.myshoppinglist.ui.shops.ShopsFragment"
+        android:label="@string/menu_shops"
+        tools:layout="@layout/fragment_shops" />
+
+    <fragment
         android:id="@+id/nav_settings"
         android:name="eu.rg_engineering.myshoppinglist.ui.settings.SettingsFragment"
         android:label="@string/menu_settings"

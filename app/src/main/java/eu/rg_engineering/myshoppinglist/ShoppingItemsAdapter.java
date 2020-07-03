@@ -7,8 +7,6 @@ import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
-import android.widget.CheckBox;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -18,16 +16,16 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.List;
 
 import eu.rg_engineering.myshoppinglist.utils.ItemTouchHelperAdapter;
-import eu.rg_engineering.myshoppinglist.utils.OnDeleteListener;
-import eu.rg_engineering.myshoppinglist.utils.OnEditListener;
-import eu.rg_engineering.myshoppinglist.utils.OnEditListener1;
+import eu.rg_engineering.myshoppinglist.utils.OnDeleteShopitemListener;
+import eu.rg_engineering.myshoppinglist.utils.OnEditShopitemListener;
+import eu.rg_engineering.myshoppinglist.utils.OnEditShopitemListener1;
 
 // Create the basic adapter extending from RecyclerView.Adapter
 // Note that we specify the custom ViewHolder which gives us access to our views
 public class ShoppingItemsAdapter extends
         RecyclerView.Adapter<ShoppingItemsAdapter.ViewHolder> implements
         ItemTouchHelperAdapter,
-        OnEditListener1
+        OnEditShopitemListener1
 {
 
     private  String TAG = "ShoppingItemsAdapter";
@@ -35,11 +33,11 @@ public class ShoppingItemsAdapter extends
     private List<ShoppingItem> mItems;
     private ItemTouchHelper mTouchHelper;
 
-    private OnEditListener editListener;
-    private OnDeleteListener deleteListener;
+    private OnEditShopitemListener editListener;
+    private OnDeleteShopitemListener deleteListener;
 
     // Pass in the contact array into the constructor
-    public ShoppingItemsAdapter(List<ShoppingItem> items, OnEditListener editListener, OnDeleteListener deleteListener) {
+    public ShoppingItemsAdapter(List<ShoppingItem> items, OnEditShopitemListener editListener, OnDeleteShopitemListener deleteListener) {
         mItems = items;
         this.editListener = editListener;
         this.deleteListener = deleteListener;
@@ -127,12 +125,12 @@ public class ShoppingItemsAdapter extends
         public TextView nameTextView;
         public TextView countTextView;
 
-        private OnEditListener1 editListener;
+        private OnEditShopitemListener1 editListener;
         GestureDetector mGestureDetector;
 
         // We also create a constructor that accepts the entire item row
         // and does the view lookups to find each subview
-        public ViewHolder(View itemView, OnEditListener1 editListener) {
+        public ViewHolder(View itemView, OnEditShopitemListener1 editListener) {
             // Stores the itemView in a public final member variable that can be used
             // to access the context from any ViewHolder instance.
             super(itemView);

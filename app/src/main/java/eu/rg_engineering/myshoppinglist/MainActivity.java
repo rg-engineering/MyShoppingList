@@ -55,10 +55,9 @@ public class MainActivity extends AppCompatActivity {
         // Passing each menu ID as a set of Ids because each
         // menu should be considered as top level destinations.
 
-        //todo fragments wieder rein: activity_main_drawer.xml und mobile_navigation.xml
+        //fragments wieder rein: activity_main_drawer.xml und mobile_navigation.xml
         mAppBarConfiguration = new AppBarConfiguration.Builder(
-                //R.id.nav_home, R.id.nav_categories, R.id.nav_shops)
-        R.id.nav_home,R.id.nav_settings)
+                R.id.nav_home,R.id.nav_categories, R.id.nav_shops,R.id.nav_settings)
                 .setDrawerLayout(drawer)
                 .build();
         NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment);
