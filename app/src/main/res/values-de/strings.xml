@@ -20,4 +20,6 @@
     <string name="always_ask">immer fragen</string>
     <string name="email_start">"Bitte bringe beim nächsten Einkauf mit: "</string>
     <string name="whatsapp_start">"Bitte bringe beim nächsten Einkauf mit: "</string>
+    <string name="hint_shop">Laden</string>
+    <string name="hint_category">Kategorie</string>
 </resources>

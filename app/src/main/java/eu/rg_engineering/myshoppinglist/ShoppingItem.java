@@ -2,7 +2,10 @@ package eu.rg_engineering.myshoppinglist;
 
 import android.os.Parcel;
 import android.os.Parcelable;
+import android.util.Log;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 
@@ -33,21 +36,54 @@ public class ShoppingItem implements Parcelable {
         //Item 1,12
         String[] separated = serialised.split(",");
 
-        if (separated.length == 2) {
+        if (separated.length >= 2) {
             mName = separated[0];
             mCount = Integer.parseInt(separated[1]);
+
+            if (separated.length >= 4) {
+
+                mAdded = ConvertString2Date(separated[2]);
+
+                mAddedBy = separated[3];
+
+                if (separated.length >= 6) {
+                    mShop = separated[4];
+                    mCategory = separated[5];
+                }
+            }
         } else {
             mName = "unbekannt";
             mCount = 1;
         }
-        mAdded = new Date();
-        mAddedBy = "";
+
 
     }
 
     protected ShoppingItem(Parcel in) {
         mName = in.readString();
         mCount = in.readInt();
+
+        mAdded = ConvertString2Date(in.readString());
+
+        mAddedBy = in.readString();
+
+
+        mShop = in.readString();
+        mCategory =  in.readString();
+
+    }
+
+    private Date ConvertString2Date(String sDate)
+    {
+        Date oDate= new Date();
+        try {
+            SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm");
+            oDate = dateFormat.parse(sDate);
+        } catch (ParseException ex) {
+            Log.v("Exception", ex.getLocalizedMessage());
+        }
+
+        return oDate;
     }
 
     public static final Creator<ShoppingItem> CREATOR = new Creator<ShoppingItem>() {
@@ -62,15 +98,19 @@ public class ShoppingItem implements Parcelable {
         }
     };
 
-    public String getName() {
-        return mName;
-    }
-    public int getCount() {
-        return mCount;
-    }
+    public String getName() {return mName;}
+    public String getShop() {return mShop;}
+    public String getCategory() { return mCategory;}
+    public int getCount() {return mCount;}
+    public Date getAdded() { return mAdded;}
+    public String getAddedBy() { return mAddedBy;}
 
 
     public void setName(String name) {mName=name;}
+    public void setShop(String name) {mShop=name;}
+    public void setcategory(String name) {mCategory=name;}
+    public void setAdded(Date added) {mAdded=added;}
+    public void setAddedBy(String addedBy) {mAddedBy=addedBy;}
 
     public void setCount(String count) {
         try {
@@ -97,8 +137,16 @@ public class ShoppingItem implements Parcelable {
         return items;
     }
 
-    public String Serialize(){
-        return mName + "," + String.valueOf(mCount)+System.getProperty("line.separator");
+    public String Serialize() {
+        String sRet=mName;
+        sRet += "," + String.valueOf(mCount);
+        sRet += "," + mAdded;
+        sRet += "," + mAddedBy;
+        sRet += "," + mShop;
+        sRet += "," + mCategory;
+        sRet += System.getProperty("line.separator");
+
+        return sRet ;
     }
 
     @Override
@@ -110,6 +158,16 @@ public class ShoppingItem implements Parcelable {
     public void writeToParcel(Parcel dest, int flags) {
         dest.writeString(mName);
         dest.writeInt(mCount);
+        if (mAdded!=null) {
+            dest.writeString(mAdded.toString());
+        }
+        else {
+            dest.writeString("");
+        }
+        dest.writeString(mAddedBy);
+
+        dest.writeString(mShop);
+        dest.writeString(mCategory);
 
     }
 }

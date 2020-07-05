@@ -9,16 +9,25 @@ import android.widget.EditText;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.util.Date;
+
 public class EditShopitemActivity extends AppCompatActivity {
 
     private EditText editTextItemName;
     private EditText editTextItemCount;
+
+    private EditText editTextItemShop;
+    private EditText editTextItemCategory;
+
     private Button buttonEdit;
     private Button buttonCancel;
 
     private ShoppingItem item;
     private int index = -1;
     private boolean isEdit = false;
+
+    private String mAddedBy;
+    private Date mAdded;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -39,6 +48,11 @@ public class EditShopitemActivity extends AppCompatActivity {
     private void setupViews() {
         editTextItemName = findViewById(R.id.editTextItemName);
         editTextItemCount = findViewById(R.id.editTextItemCount);
+
+        editTextItemShop = findViewById(R.id.editTextItemShop);
+        editTextItemCategory = findViewById(R.id.editTextItemCategory);
+
+
         buttonEdit = findViewById(R.id.buttonEdit);
         buttonCancel = findViewById(R.id.buttonCancel);
     }
@@ -56,6 +70,13 @@ public class EditShopitemActivity extends AppCompatActivity {
                 }
                 editTextItemName.setText(item.getName());
                 editTextItemCount.setText(String.valueOf(item.getCount()));
+                editTextItemShop.setText(item.getShop());
+                editTextItemCategory.setText(item.getCategory());
+
+                mAdded=item.getAdded();
+                mAddedBy=item.getAddedBy();
+
+
                 buttonEdit.setText(getString(R.string.button_edit));
             } else {
                 item = new ShoppingItem("new Item", 0);
@@ -75,8 +96,16 @@ public class EditShopitemActivity extends AppCompatActivity {
         buttonEdit.setOnClickListener(e -> {
             String name = editTextItemName.getText().toString().trim();
             String count = editTextItemCount.getText().toString().trim();
+            String shop = editTextItemShop.getText().toString().trim();
+            String category = editTextItemCategory.getText().toString().trim();
+
             item.setName(name);
             item.setCount(count);
+            item.setShop(shop);
+            item.setcategory(category);
+            item.setAdded(mAdded);
+            item.setAddedBy(mAddedBy);
+
 
             Intent intent = new Intent();
             Bundle bundle = new Bundle();
