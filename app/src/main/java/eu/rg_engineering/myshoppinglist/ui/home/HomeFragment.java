@@ -1,7 +1,6 @@
 package eu.rg_engineering.myshoppinglist.ui.home;
 
 import android.app.Activity;
-import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
@@ -9,10 +8,15 @@ import android.os.Bundle;
 import android.os.Parcelable;
 import android.util.Log;
 import android.view.LayoutInflater;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.EditText;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.widget.SearchView;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProviders;
 import androidx.preference.PreferenceManager;
@@ -21,14 +25,6 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
-
-import java.io.BufferedReader;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.io.OutputStreamWriter;
-import java.util.ArrayList;
 
 import eu.rg_engineering.myshoppinglist.Constants;
 import eu.rg_engineering.myshoppinglist.EditShopitemActivity;
@@ -48,21 +44,64 @@ public class HomeFragment extends Fragment implements
     //todo freigabe version google cloud für andere
     //todo open keyboard geht noch nicht
     //todo email client wird nicht automatisch geöffnet
+    //todo Listen umbauen auf SortedList
+    //todo listen im adapter halten und nicht im fragment
+    //todo suchen in Shoppingitems
+    //todo shop und Kategory im ShoppingItm hinzufügen, editieren, speichern und laden (nur in edit anzeigen)
 
     //todo standard werte für Kategorie und shops
     //todo in item verlinkung auf kategorie und shop
-    //todo filtern der liste nach shops und kategorie
+    //todo filtern der Shoppingitems nach shops und kategorie
     private HomeViewModel homeViewModel;
-    ArrayList<ShoppingItem> items;
-    private RecyclerView rvShoppingItems;
-    private ShoppingItemsAdapter ShoppingItemsAdapter;
-    private FloatingActionButton btnAddItem;
-    private FloatingActionButton btnShare;
-    private String filename = "ShoppingList";
+
+
+    //ArrayList<ShoppingItem> items;
+    //SortedList<ShoppingItem> items;
+
+    private RecyclerView rvShoppingItems= null;;
+    private ShoppingItemsAdapter ShoppingItemsAdapter= null;;
+    private FloatingActionButton btnAddItem= null;;
+    private FloatingActionButton btnShare= null;;
+
+    private SearchView searchView= null;;
     private String TAG = "HomeFragment";
+
 
     private final int REQUEST_CODE_EDIT = 101;
 
+
+    @Override
+    public void onCreateOptionsMenu(@NonNull Menu menu, @NonNull MenuInflater inflater) {
+
+        inflater.inflate(R.menu.main_menu, menu);
+        MenuItem item = null;
+        item = menu.findItem(R.id.action_item_search);
+
+        if (item != null) {
+            searchView = (SearchView) item.getActionView();
+        }
+
+        if (searchView!=null) {
+            searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+                @Override
+                public boolean onQueryTextSubmit(String query) {
+                    return false;
+                }
+
+                @Override
+                public boolean onQueryTextChange(String newText) {
+
+                    Log.d(TAG, "filter text changed " + newText);
+
+                    ShoppingItemsAdapter.getFilter().filter(newText);
+                    return false;
+                }
+            });
+        }
+
+
+        super.onCreateOptionsMenu(menu, inflater);
+    }
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
@@ -77,11 +116,17 @@ public class HomeFragment extends Fragment implements
         btnAddItem = root.findViewById(R.id.addItem);
         btnShare = root.findViewById(R.id.share);
 
+
+
+
+
         // Initialize items
-        items = ShoppingItem.createItemsList(0);
-        LoadData();
+        //items = ShoppingItem.createItemsList(0);
+
         // Create adapter passing in the sample user data
-        ShoppingItemsAdapter = new ShoppingItemsAdapter(items,this, this);
+        ShoppingItemsAdapter = new ShoppingItemsAdapter(getActivity(),this, this);
+        ShoppingItemsAdapter.LoadData();
+
 
         ItemTouchHelper.Callback callback = new MyItemTouchHelper(ShoppingItemsAdapter);
         ItemTouchHelper itemTouchHelper = new ItemTouchHelper(callback);
@@ -97,8 +142,11 @@ public class HomeFragment extends Fragment implements
         setShareButtonListener();
 
 
+        setHasOptionsMenu(true);
 
         return root;
+
+        //return inflater.inflate(R.layout.fragment_home, container, false);
     }
 
     /*
@@ -122,6 +170,9 @@ public class HomeFragment extends Fragment implements
         });
     }
 
+
+
+
     //liste per email versenden
     //https://www.tutorialspoint.com/android/android_sending_email.htm
     private void SendEmail() {
@@ -141,10 +192,13 @@ public class HomeFragment extends Fragment implements
         if (email_receiver.length() > 0) {
             String email_content = getResources().getString(R.string.email_start) + System.getProperty("line.separator");
 
+            email_content += ShoppingItemsAdapter.GetSerializedData();
+
+            /*
             for (ShoppingItem item : items) {
                 email_content += item.Serialize();
             }
-
+            */
             emailIntent.setData(Uri.parse("mailto:"));
             emailIntent.setType("text/plain");
             emailIntent.putExtra(Intent.EXTRA_EMAIL, new String[]{email_receiver});
@@ -177,10 +231,13 @@ public class HomeFragment extends Fragment implements
 
         String share_content = getResources().getString(R.string.whatsapp_start)  + System.getProperty("line.separator");
 
+        share_content += ShoppingItemsAdapter.GetSerializedData();
+
+        /*
         for (ShoppingItem item : items) {
             share_content += item.Serialize();
         }
-
+        */
         shareIntent.putExtra(Intent.EXTRA_TEXT, share_content);
         shareIntent.setType("text/plain");
 
@@ -225,83 +282,6 @@ public class HomeFragment extends Fragment implements
         startActivityForResult(intent, REQUEST_CODE_EDIT);
     }
 
-
-    private void SaveData() {
-        String Contents = "";
-        try {
-
-            //File oriFile = new File(getFilesDir(), filename);
-
-            //OutputStream outStream = new FileOutputStream(oriFile);
-
-            for (ShoppingItem item:items) {
-                Contents += item.Serialize();
-            }
-
-            writeToFile(Contents,filename);
-
-        }
-        catch (Exception ex){
-            Log.d(TAG,"exception in read file " + ex.toString());
-        }
-    }
-
-    private void LoadData() {
-        readFromFile(filename);
-    }
-
-    private void writeToFile(String data,String filename) {
-        try {
-            OutputStreamWriter outputStreamWriter = new OutputStreamWriter(getActivity().openFileOutput(filename, Context.MODE_PRIVATE));
-            outputStreamWriter.write(data);
-            outputStreamWriter.close();
-        }
-        catch (IOException e) {
-            Log.e("Exception", "File write failed: " + e.toString());
-        }
-
-
-    }
-
-    private String readFromFile(String filename) {
-
-        String ret = "";
-
-        try {
-            InputStream inputStream = getActivity().openFileInput(filename);
-
-            if ( inputStream != null ) {
-                InputStreamReader inputStreamReader = new InputStreamReader(inputStream);
-                BufferedReader bufferedReader = new BufferedReader(inputStreamReader);
-                String receiveString = "";
-                //StringBuilder stringBuilder = new StringBuilder();
-
-                while ( (receiveString = bufferedReader.readLine()) != null ) {
-                    //stringBuilder.append("\n").append(receiveString);
-
-                    ShoppingItem item = new ShoppingItem(receiveString);
-                    items.add(item);
-                }
-
-                inputStream.close();
-                //ret = stringBuilder.toString();
-            }
-        }
-        catch (FileNotFoundException e) {
-            Log.e(TAG, "File not found: " + e.toString());
-        } catch (IOException e) {
-            Log.e(TAG, "Can not read file: " + e.toString());
-        }
-
-
-
-        return ret;
-    }
-
-
-
-
-
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
@@ -317,13 +297,14 @@ public class HomeFragment extends Fragment implements
                     if(index == -1){
                         return;
                     }
-                    items.set(index, item);
+                    ShoppingItemsAdapter.ChangeItem(index, item);
                     ShoppingItemsAdapter.notifyDataSetChanged();
                 }else{
-                    items.add(item);
+                    //items.add(item);
+                    ShoppingItemsAdapter.AddItem(item);
                     ShoppingItemsAdapter.notifyDataSetChanged();
                 }
-                SaveData();
+                ShoppingItemsAdapter.SaveData();
             }
         }
     }
@@ -332,6 +313,6 @@ public class HomeFragment extends Fragment implements
     //save nach delete item
     @Override
     public void ItemDeleted() {
-        SaveData();
+        ShoppingItemsAdapter.SaveData();
     }
 }

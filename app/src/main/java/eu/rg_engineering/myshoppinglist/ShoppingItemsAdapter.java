@@ -7,13 +7,25 @@ import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Filter;
+import android.widget.Filterable;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.io.BufferedReader;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
+
 
 import eu.rg_engineering.myshoppinglist.utils.ItemTouchHelperAdapter;
 import eu.rg_engineering.myshoppinglist.utils.OnDeleteShopitemListener;
@@ -24,23 +36,32 @@ import eu.rg_engineering.myshoppinglist.utils.OnEditShopitemListener1;
 // Note that we specify the custom ViewHolder which gives us access to our views
 public class ShoppingItemsAdapter extends
         RecyclerView.Adapter<ShoppingItemsAdapter.ViewHolder> implements
+        Filterable,
         ItemTouchHelperAdapter,
         OnEditShopitemListener1
 {
-
+    private String filename = "ShoppingList";
     private  String TAG = "ShoppingItemsAdapter";
-    // Store a member variable for the contacts
+
     private List<ShoppingItem> mItems;
+    private List<ShoppingItem> mItemsAll;
+
     private ItemTouchHelper mTouchHelper;
 
     private OnEditShopitemListener editListener;
     private OnDeleteShopitemListener deleteListener;
 
+    private FragmentActivity myParentActivity;
+
     // Pass in the contact array into the constructor
-    public ShoppingItemsAdapter(List<ShoppingItem> items, OnEditShopitemListener editListener, OnDeleteShopitemListener deleteListener) {
-        mItems = items;
+    public ShoppingItemsAdapter(FragmentActivity parent, OnEditShopitemListener editListener, OnDeleteShopitemListener deleteListener) {
         this.editListener = editListener;
         this.deleteListener = deleteListener;
+        this.myParentActivity = parent;
+
+        mItems = ShoppingItem.createItemsList(0);
+
+        mItemsAll = new ArrayList<>(mItems);
     }
 
 
@@ -112,6 +133,53 @@ public class ShoppingItemsAdapter extends
     public void editItem(int index) {
         editListener.editItem(mItems.get(index), index);
     }
+
+    @Override
+    public Filter getFilter() {
+        Log.d(TAG,"getFilter ");
+        return filter;
+    }
+
+    Filter filter = new Filter() {
+        @Override
+        protected FilterResults performFiltering(CharSequence constraint) {
+
+            List<ShoppingItem> filteredList = new ArrayList<>();
+
+            if (constraint.toString().isEmpty()){
+
+                Log.d(TAG,"no filter set " + mItemsAll.size());
+
+                filteredList.addAll(mItemsAll);
+
+            } else {
+
+                Log.d(TAG,"filter set " + constraint.toString() + " " + mItemsAll.size() );
+
+                for (ShoppingItem item:mItemsAll) {
+
+                    Log.d(TAG,"compare " +  item.getName().toLowerCase()  + " ?= " + constraint.toString().toLowerCase());
+
+                    if (item.getName().toLowerCase().contains(constraint.toString().toLowerCase())){
+                        filteredList.add(item);
+                    }
+                }
+            }
+
+            FilterResults filterResults = new FilterResults();
+            filterResults.values = filteredList;
+            return filterResults;
+        }
+
+        @Override
+        protected void publishResults(CharSequence constraint, FilterResults results) {
+            mItems.clear();
+
+            mItems.addAll((Collection<? extends ShoppingItem>) results.values);
+
+            notifyDataSetChanged();
+        }
+    };
 
     // Provide a direct reference to each of the views within a data item
     // Used to cache the views within the item layout for fast access
@@ -186,6 +254,101 @@ public class ShoppingItemsAdapter extends
             mGestureDetector.onTouchEvent(event);
             return true;
         }
+    }
+
+
+    public void LoadData() {
+
+        readFromFile(filename);
+    }
+
+    public void SaveData() {
+        String Contents = "";
+        try {
+
+            //File oriFile = new File(getFilesDir(), filename);
+
+            //OutputStream outStream = new FileOutputStream(oriFile);
+
+            for (int i =0; i< mItems.size(); i++) {
+                Contents += mItems.get(i).Serialize();
+            }
+
+            writeToFile(Contents,filename);
+
+        }
+        catch (Exception ex){
+            Log.d(TAG,"exception in read file " + ex.toString());
+        }
+    }
+
+
+    private void writeToFile(String data,String filename) {
+        try {
+            OutputStreamWriter outputStreamWriter = new OutputStreamWriter(myParentActivity.openFileOutput(filename, Context.MODE_PRIVATE));
+            outputStreamWriter.write(data);
+            outputStreamWriter.close();
+        }
+        catch (IOException e) {
+            Log.e("Exception", "File write failed: " + e.toString());
+        }
+
+
+    }
+
+    private String readFromFile(String filename) {
+
+        String ret = "";
+
+        try {
+            InputStream inputStream = myParentActivity.openFileInput(filename);
+
+            if ( inputStream != null ) {
+                InputStreamReader inputStreamReader = new InputStreamReader(inputStream);
+                BufferedReader bufferedReader = new BufferedReader(inputStreamReader);
+                String receiveString = "";
+                //StringBuilder stringBuilder = new StringBuilder();
+
+                while ( (receiveString = bufferedReader.readLine()) != null ) {
+                    //stringBuilder.append("\n").append(receiveString);
+
+                    ShoppingItem item = new ShoppingItem(receiveString);
+                    mItems.add(item);
+                }
+
+                inputStream.close();
+                //ret = stringBuilder.toString();
+            }
+        }
+        catch (FileNotFoundException e) {
+            Log.e(TAG, "File not found: " + e.toString());
+        } catch (IOException e) {
+            Log.e(TAG, "Can not read file: " + e.toString());
+        }
+
+        mItemsAll = mItems;
+
+        return ret;
+    }
+
+    public String GetSerializedData()
+    {
+        String sRet="";
+
+        for (int i =0; i< mItems.size(); i++) {
+            sRet += mItems.get(i).Serialize();
+        }
+        return sRet;
+    }
+
+    public void ChangeItem(int index, ShoppingItem item)
+    {
+        mItems.set(index, item);
+    }
+
+    public void AddItem(ShoppingItem item)
+    {
+        mItems.add(item);
     }
 
 }

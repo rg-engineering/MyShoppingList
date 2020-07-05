@@ -12,6 +12,9 @@ public class ShoppingItem implements Parcelable {
     private int mCount;
     private Date mAdded;
     private String mAddedBy;
+    private String mShop;
+    private String mCategory;
+
 
 
     private String TAG = "ShoppingItem";
@@ -21,6 +24,8 @@ public class ShoppingItem implements Parcelable {
         mCount = count;
         mAdded = new Date();
         mAddedBy = "";
+        mShop = "";
+        mCategory="";
 
     }
 
@@ -66,7 +71,16 @@ public class ShoppingItem implements Parcelable {
 
 
     public void setName(String name) {mName=name;}
-    public void setCount(String count) {mCount = Integer.parseInt(count);}
+
+    public void setCount(String count) {
+        try {
+            mCount = Integer.parseInt(count);
+        } catch (NumberFormatException e) {
+            mCount = 1;
+        }
+    }
+
+
     public void setCount(Integer count) {mCount = count;}
 
 
