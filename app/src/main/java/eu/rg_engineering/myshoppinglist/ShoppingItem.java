@@ -77,13 +77,27 @@ public class ShoppingItem implements Parcelable {
     {
         Date oDate= new Date();
         try {
-            SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm");
+            SimpleDateFormat dateFormat = new SimpleDateFormat("dd.MM.yyyy'T'HH:mm");
             oDate = dateFormat.parse(sDate);
         } catch (ParseException ex) {
-            Log.v("Exception", ex.getLocalizedMessage());
+            Log.v(TAG, "Exception in ConvertString2Date " + ex.getLocalizedMessage());
         }
 
         return oDate;
+    }
+
+    private String ConvertDate2String(Date oDate) {
+        String sDate = "";
+        //try {
+        oDate.toString();
+        SimpleDateFormat dateFormat = new SimpleDateFormat("dd.MM.yyyy'T'HH:mm");
+        sDate = dateFormat.format(oDate);
+
+        //} catch (ParseException ex) {
+        //    Log.v(TAG, "Exception in ConvertString2Date " + ex.getLocalizedMessage());
+        //}
+
+        return sDate;
     }
 
     public static final Creator<ShoppingItem> CREATOR = new Creator<ShoppingItem>() {
@@ -137,15 +151,17 @@ public class ShoppingItem implements Parcelable {
         return items;
     }
 
-    public String Serialize() {
+    public String Serialize(Boolean all) {
         String sRet=mName;
         sRet += "," + String.valueOf(mCount);
-        sRet += "," + mAdded;
-        sRet += "," + mAddedBy;
-        sRet += "," + mShop;
-        sRet += "," + mCategory;
-        sRet += System.getProperty("line.separator");
 
+        if (all) {
+            sRet += "," + ConvertDate2String(mAdded);
+            sRet += "," + mAddedBy;
+            sRet += "," + mShop;
+            sRet += "," + mCategory;
+        }
+        sRet += System.getProperty("line.separator");
         return sRet ;
     }
 
@@ -159,7 +175,7 @@ public class ShoppingItem implements Parcelable {
         dest.writeString(mName);
         dest.writeInt(mCount);
         if (mAdded!=null) {
-            dest.writeString(mAdded.toString());
+            dest.writeString(ConvertDate2String(mAdded));
         }
         else {
             dest.writeString("");

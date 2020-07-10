@@ -13,7 +13,10 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.EditText;
+import android.widget.Spinner;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.widget.SearchView;
@@ -58,10 +61,12 @@ public class HomeFragment extends Fragment implements
     //ArrayList<ShoppingItem> items;
     //SortedList<ShoppingItem> items;
 
-    private RecyclerView rvShoppingItems= null;;
-    private ShoppingItemsAdapter ShoppingItemsAdapter= null;;
-    private FloatingActionButton btnAddItem= null;;
-    private FloatingActionButton btnShare= null;;
+    private RecyclerView rvShoppingItems= null;
+    private ShoppingItemsAdapter ShoppingItemsAdapter= null;
+    private FloatingActionButton btnAddItem= null;
+    private FloatingActionButton btnShare= null;
+    private Spinner spinnerShop= null;
+    private Spinner spinnerCategories= null;
 
     private SearchView searchView= null;;
     private String TAG = "HomeFragment";
@@ -93,6 +98,7 @@ public class HomeFragment extends Fragment implements
 
                     Log.d(TAG, "filter text changed " + newText);
 
+                    ShoppingItemsAdapter.setFilterIdx(0);
                     ShoppingItemsAdapter.getFilter().filter(newText);
                     return false;
                 }
@@ -116,8 +122,8 @@ public class HomeFragment extends Fragment implements
         btnAddItem = root.findViewById(R.id.addItem);
         btnShare = root.findViewById(R.id.share);
 
-
-
+        spinnerShop = (Spinner) root.findViewById(R.id.filter_shops);
+        spinnerCategories= (Spinner) root.findViewById(R.id.filter_categorie);
 
 
         // Initialize items
@@ -143,6 +149,9 @@ public class HomeFragment extends Fragment implements
 
 
         setHasOptionsMenu(true);
+
+
+        FillSpinners();
 
         return root;
 
@@ -170,8 +179,54 @@ public class HomeFragment extends Fragment implements
         });
     }
 
+    private void FillSpinners() {
+        String[] arrayShops = new String[]{
+                "alle", "Lidl", "Netto", "Kaufland", "Aldi", "Hellweg", "Bäcker", "Edeka"
+        };
+
+        ArrayAdapter<String> adapterShops = new ArrayAdapter<String>(getActivity(), android.R.layout.simple_spinner_item, arrayShops);
+        adapterShops.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinnerShop.setAdapter(adapterShops);
+        spinnerShop.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                Log.d(TAG, "spinnerShop item selected " + position);
+
+                ShoppingItemsAdapter.setFilterIdx(1);
+                ShoppingItemsAdapter.getFilter().filter(position > 0 ? arrayShops[position] : "");
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+                Log.d(TAG, "spinnerShop nothing selected ");
+            }
+        });
 
 
+        String[] arrayCategories = new String[]{
+                "alle", "Lebensmittel", "Kleidung", "Garten", "Spielzeug", "Bad", "Kosmetik"
+        };
+
+        ArrayAdapter<String> adapterCategories = new ArrayAdapter<String>(getActivity(), android.R.layout.simple_spinner_item, arrayCategories);
+        adapterCategories.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinnerCategories.setAdapter(adapterCategories);
+        spinnerCategories.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                Log.e(TAG, "spinnerCategories item selected " + position);
+
+
+                ShoppingItemsAdapter.setFilterIdx(2);
+                ShoppingItemsAdapter.getFilter().filter(position > 0 ? arrayCategories[position] : "");
+
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+                Log.e(TAG, "spinnerCategories nothing selected ");
+            }
+        });
+    }
 
     //liste per email versenden
     //https://www.tutorialspoint.com/android/android_sending_email.htm

@@ -52,6 +52,7 @@ public class ShoppingItemsAdapter extends
     private OnDeleteShopitemListener deleteListener;
 
     private FragmentActivity myParentActivity;
+    private int mFilterIdx=0;
 
     // Pass in the contact array into the constructor
     public ShoppingItemsAdapter(FragmentActivity parent, OnEditShopitemListener editListener, OnDeleteShopitemListener deleteListener) {
@@ -60,8 +61,7 @@ public class ShoppingItemsAdapter extends
         this.myParentActivity = parent;
 
         mItems = ShoppingItem.createItemsList(0);
-
-        mItemsAll = new ArrayList<>(mItems);
+        mItemsAll = ShoppingItem.createItemsList(0);
     }
 
 
@@ -90,7 +90,11 @@ public class ShoppingItemsAdapter extends
         TextView counttextView = viewHolder.countTextView;
         counttextView.setText(String.valueOf(item.getCount()));
 
+        TextView shoptextView = viewHolder.shopTextView;
+        shoptextView.setText(item.getShop());
 
+        TextView categorytextView = viewHolder.categoryTextView;
+        categorytextView.setText(item.getCategory());
 
         /*
         personViewHolder.getView().setOnClickListener(e -> {
@@ -107,16 +111,22 @@ public class ShoppingItemsAdapter extends
 
     @Override
     public void onItemMoved(int fromPosition, int toPosition) {
+
+        Log.d(TAG, "item moved, from " + fromPosition + " to " + toPosition);
+
         ShoppingItem item = mItems.get(fromPosition);
         mItems.remove(item);
 
-        mItems.add(toPosition,item);
+        mItems.add(toPosition, item);
 
-        notifyItemMoved(fromPosition,toPosition);
+        notifyItemMoved(fromPosition, toPosition);
     }
 
     @Override
     public void onItemSwiped(int position) {
+
+        Log.d(TAG,"item swiped, position " + position);
+
         mItems.remove(position);
         notifyItemRemoved(position);
         //just inform parent class
@@ -134,13 +144,36 @@ public class ShoppingItemsAdapter extends
         editListener.editItem(mItems.get(index), index);
     }
 
-    @Override
-    public Filter getFilter() {
-        Log.d(TAG,"getFilter ");
-        return filter;
+
+    public void setFilterIdx(int idx){
+        mFilterIdx=idx;
     }
 
-    Filter filter = new Filter() {
+    @Override
+    public Filter getFilter() {
+        Log.d(TAG,"getFilter #" + mFilterIdx );
+
+        Filter oRet = null;
+
+        switch (mFilterIdx)
+        {
+            case 1:
+                oRet= filterShop;
+                break;
+            case 2:
+                oRet= filterCategories;
+                break;
+            case 3:
+            default:
+                oRet= filterItemname;
+                break;
+
+        }
+
+        return oRet;
+    }
+
+    Filter filterItemname = new Filter() {
         @Override
         protected FilterResults performFiltering(CharSequence constraint) {
 
@@ -171,6 +204,90 @@ public class ShoppingItemsAdapter extends
             return filterResults;
         }
 
+
+
+
+
+        @Override
+        protected void publishResults(CharSequence constraint, FilterResults results) {
+            mItems.clear();
+
+            mItems.addAll((Collection<? extends ShoppingItem>) results.values);
+
+            notifyDataSetChanged();
+        }
+    };
+
+    Filter filterShop = new Filter() {
+        @Override
+        protected FilterResults performFiltering(CharSequence constraint) {
+
+            List<ShoppingItem> filteredList = new ArrayList<>();
+
+            if (constraint.toString().isEmpty()) {
+
+                Log.d(TAG, "no filter set " + mItemsAll.size());
+
+                filteredList.addAll(mItemsAll);
+
+            } else {
+
+                Log.d(TAG, "filter set " + constraint.toString() + " " + mItemsAll.size());
+
+                for (ShoppingItem item : mItemsAll) {
+
+                    Log.d(TAG, "compare " + item.getShop().toLowerCase() + " ?= " + constraint.toString().toLowerCase());
+
+                    if (item.getShop().toLowerCase().contains(constraint.toString().toLowerCase())) {
+                        filteredList.add(item);
+                    }
+                }
+            }
+
+            FilterResults filterResults = new FilterResults();
+            filterResults.values = filteredList;
+            return filterResults;
+        }
+        @Override
+        protected void publishResults(CharSequence constraint, FilterResults results) {
+            mItems.clear();
+
+            mItems.addAll((Collection<? extends ShoppingItem>) results.values);
+
+            notifyDataSetChanged();
+        }
+    };
+
+    Filter filterCategories = new Filter() {
+        @Override
+        protected FilterResults performFiltering(CharSequence constraint) {
+
+            List<ShoppingItem> filteredList = new ArrayList<>();
+
+            if (constraint.toString().isEmpty()) {
+
+                Log.d(TAG, "no filter set " + mItemsAll.size());
+
+                filteredList.addAll(mItemsAll);
+
+            } else {
+
+                Log.d(TAG, "filter set " + constraint.toString() + " " + mItemsAll.size());
+
+                for (ShoppingItem item : mItemsAll) {
+
+                    Log.d(TAG, "compare " + item.getCategory().toLowerCase() + " ?= " + constraint.toString().toLowerCase());
+
+                    if (item.getCategory().toLowerCase().contains(constraint.toString().toLowerCase())) {
+                        filteredList.add(item);
+                    }
+                }
+            }
+
+            FilterResults filterResults = new FilterResults();
+            filterResults.values = filteredList;
+            return filterResults;
+        }
         @Override
         protected void publishResults(CharSequence constraint, FilterResults results) {
             mItems.clear();
@@ -192,6 +309,8 @@ public class ShoppingItemsAdapter extends
         // for any view that will be set as you render a row
         public TextView nameTextView;
         public TextView countTextView;
+        public TextView shopTextView;
+        public TextView categoryTextView;
 
         private OnEditShopitemListener1 editListener;
         GestureDetector mGestureDetector;
@@ -205,6 +324,8 @@ public class ShoppingItemsAdapter extends
 
             nameTextView = (TextView) itemView.findViewById(R.id.item_name);
             countTextView = (TextView) itemView.findViewById(R.id.item_count);
+            shopTextView = (TextView) itemView.findViewById(R.id.item_shop);
+            categoryTextView = (TextView) itemView.findViewById(R.id.item_category);
 
 
             mGestureDetector = new GestureDetector(itemView.getContext(),this);
@@ -259,10 +380,15 @@ public class ShoppingItemsAdapter extends
 
     public void LoadData() {
 
+        Log.d(TAG,"load data ");
+
         readFromFile(filename);
+
+        Log.d(TAG,"data loaded,  " + mItemsAll.size() + " entries");
     }
 
     public void SaveData() {
+        Log.d(TAG,"save date ");
         String Contents = "";
         try {
 
@@ -270,15 +396,15 @@ public class ShoppingItemsAdapter extends
 
             //OutputStream outStream = new FileOutputStream(oriFile);
 
-            for (int i =0; i< mItems.size(); i++) {
-                Contents += mItems.get(i).Serialize();
+            for (int i =0; i< mItemsAll.size(); i++) {
+                Contents += mItemsAll.get(i).Serialize(true);
             }
 
             writeToFile(Contents,filename);
 
         }
         catch (Exception ex){
-            Log.d(TAG,"exception in read file " + ex.toString());
+            Log.d(TAG,"exception in save file " + ex.toString());
         }
     }
 
@@ -314,6 +440,7 @@ public class ShoppingItemsAdapter extends
 
                     ShoppingItem item = new ShoppingItem(receiveString);
                     mItems.add(item);
+                    mItemsAll.add(item);
                 }
 
                 inputStream.close();
@@ -326,7 +453,6 @@ public class ShoppingItemsAdapter extends
             Log.e(TAG, "Can not read file: " + e.toString());
         }
 
-        mItemsAll = mItems;
 
         return ret;
     }
@@ -336,19 +462,24 @@ public class ShoppingItemsAdapter extends
         String sRet="";
 
         for (int i =0; i< mItems.size(); i++) {
-            sRet += mItems.get(i).Serialize();
+            sRet += mItems.get(i).Serialize(false);
         }
         return sRet;
     }
 
     public void ChangeItem(int index, ShoppingItem item)
     {
+        Log.d(TAG,"change item " + item.getName());
+        mItemsAll.set(index, item);
         mItems.set(index, item);
     }
 
     public void AddItem(ShoppingItem item)
     {
+        Log.d(TAG,"add item " + item.getName());
+
         mItems.add(item);
+        mItemsAll.add(item);
     }
 
 }
