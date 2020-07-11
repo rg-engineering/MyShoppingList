@@ -11,6 +11,8 @@ import android.widget.TextView;
 import com.google.android.material.navigation.NavigationView;
 
 import androidx.annotation.NonNull;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 import androidx.navigation.ui.AppBarConfiguration;
@@ -19,6 +21,12 @@ import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
+import java.util.List;
+
+import eu.rg_engineering.myshoppinglist.ui.categories.CategoriesFragment;
+import eu.rg_engineering.myshoppinglist.ui.home.HomeFragment;
+import eu.rg_engineering.myshoppinglist.ui.shops.ShopsFragment;
+
 //basis von hier
 //https://guides.codepath.com/android/using-the-recyclerview
 //dann drag and drop von hier
@@ -26,7 +34,9 @@ import androidx.appcompat.widget.Toolbar;
 //add and edit from here
 //https://mobiledevhub.com/2018/09/15/android-add-remove-and-edit-recyclerview-items/
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends AppCompatActivity implements
+        ShopsFragment.ShopFragmentListener,
+        CategoriesFragment.CategoryFragmentListener {
 
     private AppBarConfiguration mAppBarConfiguration;
 
@@ -39,16 +49,6 @@ public class MainActivity extends AppCompatActivity {
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 
-        /*
-        FloatingActionButton fab = findViewById(R.id.fab);
-        fab.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Snackbar.make(view, "Replace with your own action", Snackbar.LENGTH_LONG)
-                        .setAction("Action", null).show();
-            }
-        });
-        */
 
         DrawerLayout drawer = findViewById(R.id.drawer_layout);
         NavigationView navigationView = findViewById(R.id.nav_view);
@@ -57,14 +57,13 @@ public class MainActivity extends AppCompatActivity {
 
         //fragments wieder rein: activity_main_drawer.xml und mobile_navigation.xml
         mAppBarConfiguration = new AppBarConfiguration.Builder(
-                R.id.nav_home,R.id.nav_categories, R.id.nav_shops,R.id.nav_settings)
+                //R.id.nav_home, R.id.nav_categories, R.id.nav_shops, R.id.nav_settings)
+        R.id.nav_home, R.id.nav_settings)
                 .setDrawerLayout(drawer)
                 .build();
         NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment);
         NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
         NavigationUI.setupWithNavController(navigationView, navController);
-
-
 
         //show version info
         PackageInfo packageinfo = null;
@@ -78,6 +77,9 @@ public class MainActivity extends AppCompatActivity {
         View header = navigationView.getHeaderView(0);
         TextView text = (TextView) header.findViewById(R.id.VersionView);
         text.setText(Version);
+
+
+        FindHomeFragment();
     }
 
     @Override
@@ -95,7 +97,6 @@ public class MainActivity extends AppCompatActivity {
     }
 
 
-
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
@@ -103,6 +104,50 @@ public class MainActivity extends AppCompatActivity {
         //SaveData();
     }
 
+    private HomeFragment FindHomeFragment() {
 
+        HomeFragment homeFragment = null;
+        FragmentManager manager = getSupportFragmentManager();
+        if (manager != null) {
+            Fragment mainFragment = (Fragment) manager.findFragmentById(R.id.nav_host_fragment);
+            if (mainFragment != null) {
+                FragmentManager subManager = mainFragment.getChildFragmentManager();
+                if (subManager != null) {
+
+                    List<Fragment> allFrag = subManager.getFragments();
+                     homeFragment = (HomeFragment) subManager.findFragmentById(R.id.nav_home);
+                }
+            }
+        }
+        return homeFragment;
+    }
+
+    @Override
+    public void messageFromShopFragment(String msg) {
+
+        Log.d(TAG, "got message from shops " + msg);
+
+        HomeFragment homeFragment = FindHomeFragment();
+
+        if (homeFragment != null) {
+            homeFragment.setShops(msg);
+        } else {
+            Log.d(TAG, "messageFromShopFragment; homefragment is null ");
+        }
+    }
+
+    @Override
+    public void messageFromCategoryFragment(String msg) {
+
+        Log.d(TAG, "got message categories " + msg);
+
+        HomeFragment homeFragment = FindHomeFragment();
+
+        if (homeFragment != null) {
+            homeFragment.setCategories(msg);
+        } else {
+            Log.d(TAG, "messageFromCategoryFragment; homefragment is null ");
+        }
+    }
 
 }

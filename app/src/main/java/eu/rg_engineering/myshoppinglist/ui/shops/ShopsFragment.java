@@ -51,6 +51,25 @@ public class ShopsFragment extends Fragment implements
 
     private final int REQUEST_CODE_EDIT = 101;
 
+    ShopFragmentListener mCommunication;
+    public ShopsFragment() {}// Required empty public constructor
+
+    //Interface for communication
+    public interface ShopFragmentListener {
+        void messageFromShopFragment(String msg);
+    }
+    @Override
+    public void onAttach(Context context) {
+        super.onAttach(context);
+        mCommunication = (ShopFragmentListener) context;
+    }
+    @Override
+    public void onDetach() {
+        super.onDetach();
+        mCommunication = null;
+    }
+
+
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
@@ -121,11 +140,29 @@ public class ShopsFragment extends Fragment implements
         catch (Exception ex){
             Log.d(TAG,"exception in read file " + ex.toString());
         }
+
+        SendData2Shoppinglist();
     }
 
     private void LoadData() {
         readFromFile(filename);
+
+        SendData2Shoppinglist();
     }
+
+    private void SendData2Shoppinglist()
+    {
+        Log.d(TAG, "sending data ");
+
+        String msg ="";
+        for (Shop shop:shops) {
+            msg += shop.getName();
+            msg += ";";
+        }
+
+        mCommunication.messageFromShopFragment(msg);
+    }
+
 
     private void writeToFile(String data,String filename) {
         try {

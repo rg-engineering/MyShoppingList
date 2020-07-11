@@ -33,6 +33,8 @@ import eu.rg_engineering.myshoppinglist.Constants;
 import eu.rg_engineering.myshoppinglist.EditCategoryActivity;
 import eu.rg_engineering.myshoppinglist.EditShopitemActivity;
 import eu.rg_engineering.myshoppinglist.R;
+import eu.rg_engineering.myshoppinglist.Shop;
+import eu.rg_engineering.myshoppinglist.ui.shops.ShopsFragment;
 import eu.rg_engineering.myshoppinglist.utils.MyItemTouchHelper;
 import eu.rg_engineering.myshoppinglist.utils.OnDeleteCategoryListener;
 import eu.rg_engineering.myshoppinglist.utils.OnEditCategoryListener;
@@ -50,6 +52,24 @@ public class CategoriesFragment extends Fragment implements
     private String filename = "Categories";
 
     private final int REQUEST_CODE_EDIT = 101;
+
+    CategoriesFragment.CategoryFragmentListener mCommunication;
+    public CategoriesFragment() {}// Required empty public constructor
+
+    //Interface for communication
+    public interface CategoryFragmentListener {
+        void messageFromCategoryFragment(String msg);
+    }
+    @Override
+    public void onAttach(Context context) {
+        super.onAttach(context);
+        mCommunication = (CategoriesFragment.CategoryFragmentListener) context;
+    }
+    @Override
+    public void onDetach() {
+        super.onDetach();
+        mCommunication = null;
+    }
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
@@ -122,10 +142,28 @@ public class CategoriesFragment extends Fragment implements
         catch (Exception ex){
             Log.d(TAG,"exception in read file " + ex.toString());
         }
+        SendData2Shoppinglist();
     }
 
     private void LoadData() {
+
         readFromFile(filename);
+
+        SendData2Shoppinglist();
+    }
+
+
+    private void SendData2Shoppinglist()
+    {
+        Log.d(TAG, "sending data ");
+
+        String msg ="";
+        for (Category category:categories) {
+            msg += category.getName();
+            msg += ";";
+        }
+
+        mCommunication.messageFromCategoryFragment(msg);
     }
 
     private void writeToFile(String data,String filename) {

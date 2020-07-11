@@ -11,12 +11,15 @@
             app:useSimpleSummaryProvider="true" />
     </PreferenceCategory>
 
-<PreferenceCategory app:title="@string/email">
-    <EditTextPreference
-        app:key="emailTo"
-        app:title="@string/send_email_to"
-        app:useSimpleSummaryProvider="true"/>
-</PreferenceCategory>
+    <PreferenceCategory app:title="@string/email">
+        <EditTextPreference
+            app:key="emailTo"
+            app:title="@string/send_email_to"
+            app:useSimpleSummaryProvider="true"/>
+    </PreferenceCategory>
+
+
+
 
 
 </PreferenceScreen>
