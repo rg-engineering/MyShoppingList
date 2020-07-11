@@ -17,6 +17,8 @@ public class ShoppingItem implements Parcelable {
     private String mAddedBy;
     private String mShop;
     private String mCategory;
+    private String mUnit;
+
 
 
 
@@ -29,7 +31,7 @@ public class ShoppingItem implements Parcelable {
         mAddedBy = "";
         mShop = "";
         mCategory="";
-
+        mUnit="";
     }
 
     public ShoppingItem(String serialised) {
@@ -49,6 +51,11 @@ public class ShoppingItem implements Parcelable {
                 if (separated.length >= 6) {
                     mShop = separated[4];
                     mCategory = separated[5];
+
+                    if (separated.length >= 7) {
+                        mUnit = separated[6];
+                    }
+
                 }
             }
         } else {
@@ -70,6 +77,7 @@ public class ShoppingItem implements Parcelable {
 
         mShop = in.readString();
         mCategory =  in.readString();
+        mUnit = in.readString();
 
     }
 
@@ -113,8 +121,30 @@ public class ShoppingItem implements Parcelable {
     };
 
     public String getName() {return mName;}
-    public String getShop() {return mShop;}
-    public String getCategory() { return mCategory;}
+    public String getShop() {
+        if (mShop!=null){
+            return mShop;
+        }
+        else {
+            return "";
+        }
+    }
+    public String getCategory() {
+        if (mCategory!=null){
+            return mCategory;
+        }
+        else {
+            return "";
+        }
+    }
+    public String getUnit() {
+        if (mUnit!=null) {
+            return mUnit;
+        }
+        else {
+            return "";
+        }
+    }
     public int getCount() {return mCount;}
     public Date getAdded() { return mAdded;}
     public String getAddedBy() { return mAddedBy;}
@@ -122,7 +152,8 @@ public class ShoppingItem implements Parcelable {
 
     public void setName(String name) {mName=name;}
     public void setShop(String name) {mShop=name;}
-    public void setcategory(String name) {mCategory=name;}
+    public void setCategory(String name) {mCategory=name;}
+    public void setUnit(String name) {mUnit=name;}
     public void setAdded(Date added) {mAdded=added;}
     public void setAddedBy(String addedBy) {mAddedBy=addedBy;}
 
@@ -160,6 +191,7 @@ public class ShoppingItem implements Parcelable {
             sRet += "," + mAddedBy;
             sRet += "," + mShop;
             sRet += "," + mCategory;
+            sRet += "," + mUnit;
         }
         sRet += System.getProperty("line.separator");
         return sRet ;
@@ -184,6 +216,7 @@ public class ShoppingItem implements Parcelable {
 
         dest.writeString(mShop);
         dest.writeString(mCategory);
+        dest.writeString(mUnit);
 
     }
 }

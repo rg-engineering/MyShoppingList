@@ -29,6 +29,9 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import eu.rg_engineering.myshoppinglist.Constants;
 import eu.rg_engineering.myshoppinglist.EditShopitemActivity;
 import eu.rg_engineering.myshoppinglist.R;
@@ -179,11 +182,29 @@ public class HomeFragment extends Fragment implements
     }
 
     private void FillSpinners() {
-        String[] arrayShops = new String[]{
-                "alle", "Lidl", "Netto", "Kaufland", "Aldi", "Hellweg", "Bäcker", "Edeka"
-        };
 
-        ArrayAdapter<String> adapterShops = new ArrayAdapter<String>(getActivity(), android.R.layout.simple_spinner_item, arrayShops);
+        SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(getActivity());
+        String shops = sharedPreferences.getString("shops", "");
+        String categories = sharedPreferences.getString("categories", "");
+
+        String[] aShops = shops.split(",");
+        String[] aCategories = categories.split(",");
+
+        ArrayList<String> listShops = new ArrayList<String>();
+        //todo 'alle' übersetzen
+        listShops.add("alle");
+        for (String shop:aShops){
+            listShops.add(shop);
+        }
+
+        ArrayList<String> listCategories = new ArrayList<String>();
+        //todo 'alle' übersetzen
+        listCategories.add("alle");
+        for (String category:aCategories){
+            listCategories.add(category);
+        }
+
+        ArrayAdapter<String> adapterShops = new ArrayAdapter<String>(getActivity(), android.R.layout.simple_spinner_item, listShops);
         adapterShops.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinnerShop.setAdapter(adapterShops);
         spinnerShop.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
@@ -192,7 +213,7 @@ public class HomeFragment extends Fragment implements
                 Log.d(TAG, "spinnerShop item selected " + position);
 
                 ShoppingItemsAdapter.setFilterIdx(1);
-                ShoppingItemsAdapter.getFilter().filter(position > 0 ? arrayShops[position] : "");
+                ShoppingItemsAdapter.getFilter().filter(position > 0 ? listShops.get(position) : "");
             }
 
             @Override
@@ -202,11 +223,7 @@ public class HomeFragment extends Fragment implements
         });
 
 
-        String[] arrayCategories = new String[]{
-                "alle", "Lebensmittel", "Kleidung", "Garten", "Spielzeug", "Bad", "Kosmetik"
-        };
-
-        ArrayAdapter<String> adapterCategories = new ArrayAdapter<String>(getActivity(), android.R.layout.simple_spinner_item, arrayCategories);
+        ArrayAdapter<String> adapterCategories = new ArrayAdapter<String>(getActivity(), android.R.layout.simple_spinner_item, listCategories);
         adapterCategories.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinnerCategories.setAdapter(adapterCategories);
         spinnerCategories.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
@@ -216,7 +233,7 @@ public class HomeFragment extends Fragment implements
 
 
                 ShoppingItemsAdapter.setFilterIdx(2);
-                ShoppingItemsAdapter.getFilter().filter(position > 0 ? arrayCategories[position] : "");
+                ShoppingItemsAdapter.getFilter().filter(position > 0 ? listCategories.get(position) : "");
 
             }
 

@@ -19,7 +19,26 @@
     </PreferenceCategory>
 
 
+    <PreferenceCategory app:title="@string/lists">
+        <EditTextPreference
+            app:key="shops"
+            app:title="@string/shops"
+            app:useSimpleSummaryProvider="true"
+            app:defaultValue="Lidl,Netto,Kaufland,Aldi,Hellweg,Bäcker,Edeka"/>
 
+        <EditTextPreference
+            app:key="categories"
+            app:title="@string/categories"
+            app:useSimpleSummaryProvider="true"
+            app:defaultValue="Lebensmittel,Kleidung,Garten,Spielzeug,Bad,Kosmetik"/>
+
+        <EditTextPreference
+            app:key="units"
+            app:title="@string/units"
+            app:useSimpleSummaryProvider="true"
+            app:defaultValue="Stk,Pkg,Sack,l,m,kg,g"/>
+
+    </PreferenceCategory>
 
 
 </PreferenceScreen>

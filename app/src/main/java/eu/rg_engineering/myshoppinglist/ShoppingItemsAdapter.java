@@ -90,6 +90,9 @@ public class ShoppingItemsAdapter extends
         TextView counttextView = viewHolder.countTextView;
         counttextView.setText(String.valueOf(item.getCount()));
 
+        TextView unittextView = viewHolder.unitTextView;
+        unittextView.setText(String.valueOf(item.getUnit()));
+
         TextView shoptextView = viewHolder.shopTextView;
         shoptextView.setText(item.getShop());
 
@@ -309,6 +312,7 @@ public class ShoppingItemsAdapter extends
         // for any view that will be set as you render a row
         public TextView nameTextView;
         public TextView countTextView;
+        public TextView unitTextView;
         public TextView shopTextView;
         public TextView categoryTextView;
 
@@ -324,6 +328,7 @@ public class ShoppingItemsAdapter extends
 
             nameTextView = (TextView) itemView.findViewById(R.id.item_name);
             countTextView = (TextView) itemView.findViewById(R.id.item_count);
+            unitTextView = (TextView) itemView.findViewById(R.id.item_unit);
             shopTextView = (TextView) itemView.findViewById(R.id.item_shop);
             categoryTextView = (TextView) itemView.findViewById(R.id.item_category);
 

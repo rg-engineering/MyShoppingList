@@ -43,6 +43,12 @@
     <string name="email">email</string>
     <string name="send_email_to">send email to</string>
 
+    <string name="lists">lists</string>
+    <string name="shops">shops</string>
+    <string name="categories">categories</string>
+    <string name="units">units</string>
+
+
     <string name="always_ask">always ask</string>
     <string name="whatsapp" translatable="false">WhatsApp</string>
 

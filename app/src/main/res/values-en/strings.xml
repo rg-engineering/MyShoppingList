@@ -22,5 +22,9 @@
     <string name="whatsapp_start">Please bring with you the next time you shop</string>
     <string name="hint_shop">shop</string>
     <string name="hint_category">category</string>
+    <string name="shops">shops</string>
+    <string name="categories">categories</string>
+    <string name="lists">lists</string>
+    <string name="units">units</string>
 
 </resources>

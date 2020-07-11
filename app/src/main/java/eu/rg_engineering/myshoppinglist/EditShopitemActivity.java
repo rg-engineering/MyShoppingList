@@ -2,22 +2,38 @@ package eu.rg_engineering.myshoppinglist;
 
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Spinner;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.preference.PreferenceManager;
 
+import java.util.ArrayList;
 import java.util.Date;
 
 public class EditShopitemActivity extends AppCompatActivity {
 
+    private String TAG = "EditShopitem";
+
     private EditText editTextItemName;
     private EditText editTextItemCount;
 
-    private EditText editTextItemShop;
-    private EditText editTextItemCategory;
+    private Spinner selectItemShop;
+    private Spinner SelectItemCategory;
+    private Spinner SelectItemUnit;
+
+    String selectedShop = "";
+    String selectedCategory = "";
+    String selectedUnit = "";
+
 
     private Button buttonEdit;
     private Button buttonCancel;
@@ -43,14 +59,17 @@ public class EditShopitemActivity extends AppCompatActivity {
         InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
         imm.showSoftInput(editTextItemName, InputMethodManager.SHOW_IMPLICIT);
 
+
+        FillSpinners();
     }
 
     private void setupViews() {
         editTextItemName = findViewById(R.id.editTextItemName);
         editTextItemCount = findViewById(R.id.editTextItemCount);
 
-        editTextItemShop = findViewById(R.id.editTextItemShop);
-        editTextItemCategory = findViewById(R.id.editTextItemCategory);
+        selectItemShop = findViewById(R.id.selectItemShop);
+        SelectItemCategory = findViewById(R.id.selectItemCategory);
+        SelectItemUnit = findViewById(R.id.selectItemUnit);
 
 
         buttonEdit = findViewById(R.id.buttonEdit);
@@ -70,11 +89,13 @@ public class EditShopitemActivity extends AppCompatActivity {
                 }
                 editTextItemName.setText(item.getName());
                 editTextItemCount.setText(String.valueOf(item.getCount()));
-                editTextItemShop.setText(item.getShop());
-                editTextItemCategory.setText(item.getCategory());
 
-                mAdded=item.getAdded();
-                mAddedBy=item.getAddedBy();
+                selectedShop = item.getShop();
+                selectedCategory = item.getCategory();
+                selectedUnit = item.getUnit();
+
+                mAdded = item.getAdded();
+                mAddedBy = item.getAddedBy();
 
 
                 buttonEdit.setText(getString(R.string.button_edit));
@@ -83,6 +104,110 @@ public class EditShopitemActivity extends AppCompatActivity {
                 buttonEdit.setText(getString(R.string.button_add));
             }
         }
+    }
+
+
+    private void FillSpinners() {
+
+        SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(this);
+        String shops = sharedPreferences.getString("shops", "");
+        String categories = sharedPreferences.getString("categories", "");
+        String units = sharedPreferences.getString("units", "");
+
+        String[] aShops = shops.split(",");
+        String[] aCategories = categories.split(",");
+        String[] aUnits = units.split(",");
+
+        ArrayList<String> listShops = new ArrayList<String>();
+        //todo 'egal' übersetzen
+        listShops.add("egal");
+        int idx=1;
+        int idxSelectedShop=0;
+        for (String shop : aShops) {
+            listShops.add(shop);
+            if (selectedShop!=null && shop.toLowerCase().contains(selectedShop.toLowerCase())){
+                idxSelectedShop=idx;
+            }
+            idx++;
+        }
+
+        ArrayList<String> listCategories = new ArrayList<String>();
+        //todo 'egal' übersetzen
+        listCategories.add("egal");
+        int idxSelectedCategory=0;
+        idx=1;
+        for (String category : aCategories) {
+            listCategories.add(category);
+            if (selectedCategory!=null && category.toLowerCase().contains(selectedCategory.toLowerCase())){
+                idxSelectedCategory=idx;
+            }
+            idx++;
+        }
+
+        ArrayList<String> listUnits = new ArrayList<String>();
+
+        int idxSelectedUnit=0;
+        idx=0;
+        for (String unit : aUnits) {
+            listUnits.add(unit);
+            if (selectedUnit!=null && unit.toLowerCase().contains(selectedUnit.toLowerCase())){
+                idxSelectedUnit=idx;
+            }
+            idx++;
+        }
+
+        ArrayAdapter<String> adapterShops = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, listShops);
+        adapterShops.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        selectItemShop.setAdapter(adapterShops);
+        selectItemShop.setSelection(idxSelectedShop);
+        selectItemShop.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                Log.d(TAG, "spinnerShop item selected " + position);
+
+                selectedShop = listShops.get(position);
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+                Log.d(TAG, "spinnerShop nothing selected ");
+            }
+        });
+        ArrayAdapter<String> adapterCategories = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, listCategories);
+        adapterCategories.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        SelectItemCategory.setAdapter(adapterCategories);
+        SelectItemCategory.setSelection(idxSelectedCategory);
+        SelectItemCategory.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                Log.d(TAG, "spinnerCategories item selected " + position);
+
+                selectedCategory = listCategories.get(position);
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+                Log.e(TAG, "spinnerCategories nothing selected ");
+            }
+        });
+
+        ArrayAdapter<String> adapterUnits = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, listUnits);
+        adapterUnits.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        SelectItemUnit.setAdapter(adapterUnits);
+        SelectItemUnit.setSelection(idxSelectedUnit);
+        SelectItemUnit.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                Log.d(TAG, "spinnerUnits item selected " + position);
+
+                selectedUnit = listUnits.get(position);
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+                Log.e(TAG, "spinnerUnits nothing selected ");
+            }
+        });
     }
 
     private void setButtonCancelListener() {
@@ -96,13 +221,13 @@ public class EditShopitemActivity extends AppCompatActivity {
         buttonEdit.setOnClickListener(e -> {
             String name = editTextItemName.getText().toString().trim();
             String count = editTextItemCount.getText().toString().trim();
-            String shop = editTextItemShop.getText().toString().trim();
-            String category = editTextItemCategory.getText().toString().trim();
+
 
             item.setName(name);
             item.setCount(count);
-            item.setShop(shop);
-            item.setcategory(category);
+            item.setShop(selectedShop);
+            item.setCategory(selectedCategory);
+            item.setUnit(selectedUnit);
             item.setAdded(mAdded);
             item.setAddedBy(mAddedBy);
 

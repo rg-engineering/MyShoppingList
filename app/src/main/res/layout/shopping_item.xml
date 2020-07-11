@@ -28,9 +28,19 @@
             android:layout_marginTop="10dp"
             android:layout_weight="1"
             android:textSize="18sp"
-
             android:textStyle="bold"
             card_view:layout_constraintStart_toStartOf="parent"
+            card_view:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/item_unit"
+            android:layout_width="50dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:layout_weight="1"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            card_view:layout_constraintStart_toEndOf="@+id/item_count"
             card_view:layout_constraintTop_toTopOf="parent" />
 
         <TextView
@@ -41,7 +51,7 @@
             android:layout_weight="8"
             android:textSize="18sp"
             android:textStyle="bold"
-            card_view:layout_constraintStart_toEndOf="@+id/item_count"
+            card_view:layout_constraintStart_toEndOf="@+id/item_unit"
             card_view:layout_constraintTop_toTopOf="parent" />
 
 
