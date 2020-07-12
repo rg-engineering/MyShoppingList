@@ -50,13 +50,11 @@ public class HomeFragment extends Fragment implements
     //todo freigabe version google cloud für andere
     //todo open keyboard geht noch nicht
     //todo email client wird nicht automatisch geöffnet
-    //todo listen im adapter halten und nicht im fragment
-    //todo shop und Kategory im ShoppingItm hinzufügen, editieren, speichern und laden (nur in edit anzeigen)
 
-    //todo standard werte für Kategorie und shops
-    //todo in item verlinkung auf kategorie und shop
 
-    //todo shops und category in settings, anstatt in separaten fragments
+    //todo kombinierter filter (shop und kategorie)
+
+
     private HomeViewModel homeViewModel;
 
 
@@ -212,8 +210,9 @@ public class HomeFragment extends Fragment implements
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 Log.d(TAG, "spinnerShop item selected " + position);
 
-                ShoppingItemsAdapter.setFilterIdx(1);
-                ShoppingItemsAdapter.getFilter().filter(position > 0 ? listShops.get(position) : "");
+                ShoppingItemsAdapter.setFilterIdx(3);
+                ShoppingItemsAdapter.setFilterShop(position > 0 ? listShops.get(position) : "");
+                ShoppingItemsAdapter.getFilter().filter("");
             }
 
             @Override
@@ -232,8 +231,9 @@ public class HomeFragment extends Fragment implements
                 Log.d(TAG, "spinnerCategories item selected " + position);
 
 
-                ShoppingItemsAdapter.setFilterIdx(2);
-                ShoppingItemsAdapter.getFilter().filter(position > 0 ? listCategories.get(position) : "");
+                ShoppingItemsAdapter.setFilterIdx(3);
+                ShoppingItemsAdapter.setFilterCategories(position > 0 ? listCategories.get(position) : "");
+                ShoppingItemsAdapter.getFilter().filter("");
 
             }
 

@@ -147,9 +147,17 @@ public class ShoppingItemsAdapter extends
         editListener.editItem(mItems.get(index), index);
     }
 
-
     public void setFilterIdx(int idx){
         mFilterIdx=idx;
+    }
+
+    private String mFilterTextShop="";
+    private String mFilterTextCategories="";
+    public void setFilterShop(String text){
+        mFilterTextShop=text;
+    }
+    public void setFilterCategories(String text){
+        mFilterTextCategories=text;
     }
 
     @Override
@@ -167,6 +175,8 @@ public class ShoppingItemsAdapter extends
                 oRet= filterCategories;
                 break;
             case 3:
+                oRet= filterShopCategories;
+                break;
             default:
                 oRet= filterItemname;
                 break;
@@ -206,10 +216,6 @@ public class ShoppingItemsAdapter extends
             filterResults.values = filteredList;
             return filterResults;
         }
-
-
-
-
 
         @Override
         protected void publishResults(CharSequence constraint, FilterResults results) {
@@ -300,6 +306,68 @@ public class ShoppingItemsAdapter extends
             notifyDataSetChanged();
         }
     };
+
+    Filter filterShopCategories = new Filter() {
+        @Override
+        protected FilterResults performFiltering(CharSequence constraint) {
+
+            List<ShoppingItem> filteredList1 = new ArrayList<>();
+            List<ShoppingItem> filteredList2 = new ArrayList<>();
+
+            if (mFilterTextShop.isEmpty() && mFilterTextCategories.isEmpty()) {
+
+                Log.d(TAG, "no filter set " + mItemsAll.size());
+
+                filteredList2.addAll(mItemsAll);
+
+            } else {
+
+                Log.d(TAG, "filter set " + mFilterTextShop + " " +  mFilterTextCategories);
+
+                if (!mFilterTextShop.isEmpty()) {
+                    for (ShoppingItem item : mItemsAll) {
+
+                        Log.d(TAG, "compare " + item.getShop().toLowerCase() + " ?= " + mFilterTextShop.toLowerCase());
+
+                        if (item.getShop().toLowerCase().contains(mFilterTextShop.toLowerCase())) {
+                            filteredList1.add(item);
+                        }
+                    }
+                }
+                else {
+                    filteredList1.addAll(mItemsAll);
+                }
+
+                if (!mFilterTextCategories.isEmpty()) {
+                    for (ShoppingItem item : filteredList1) {
+
+                        Log.d(TAG, "compare " + item.getCategory().toLowerCase() + " ?= " + mFilterTextCategories.toLowerCase());
+
+                        if (item.getCategory().toLowerCase().contains(mFilterTextCategories.toLowerCase())) {
+                            filteredList2.add(item);
+                        }
+                    }
+                }
+                else {
+                    filteredList2.addAll(filteredList1);
+                }
+
+            }
+
+            FilterResults filterResults = new FilterResults();
+            filterResults.values = filteredList2;
+            return filterResults;
+        }
+        @Override
+        protected void publishResults(CharSequence constraint, FilterResults results) {
+            mItems.clear();
+
+            mItems.addAll((Collection<? extends ShoppingItem>) results.values);
+
+            notifyDataSetChanged();
+        }
+    };
+
 
     // Provide a direct reference to each of the views within a data item
     // Used to cache the views within the item layout for fast access
