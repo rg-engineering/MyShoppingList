@@ -130,7 +130,13 @@ public class ShoppingItemsAdapter extends
 
         Log.d(TAG,"item swiped, position " + position);
 
+        int pos = FindItemInList(mItemsAll,mItems.get(position).getId());
+
+        if (pos>-1) {
+            mItemsAll.remove(pos);
+        }
         mItems.remove(position);
+
         notifyItemRemoved(position);
         //just inform parent class
         deleteListener.ItemDeleted();
@@ -201,6 +207,7 @@ public class ShoppingItemsAdapter extends
             } else {
 
                 Log.d(TAG,"filter set " + constraint.toString() + " " + mItemsAll.size() );
+                
 
                 for (ShoppingItem item:mItemsAll) {
 
@@ -512,6 +519,7 @@ public class ShoppingItemsAdapter extends
                     //stringBuilder.append("\n").append(receiveString);
 
                     ShoppingItem item = new ShoppingItem(receiveString);
+
                     mItems.add(item);
                     mItemsAll.add(item);
                 }
@@ -543,7 +551,6 @@ public class ShoppingItemsAdapter extends
     public void ChangeItem(int index, ShoppingItem item)
     {
         Log.d(TAG,"change item " + item.getName());
-        mItemsAll.set(index, item);
         mItems.set(index, item);
     }
 
@@ -553,6 +560,30 @@ public class ShoppingItemsAdapter extends
 
         mItems.add(item);
         mItemsAll.add(item);
+    }
+
+
+    private int FindItemInList(List<ShoppingItem> list, String id){
+        int nRet=-1;
+
+        try {
+            if (list != null) {
+                for (int i = 0; i < list.size(); i++) {
+
+                    Log.d(TAG, "check item " + list.get(i).getName() + " " + list.get(i).getId() + " =? " + id);
+
+                    if (list.get(i).getId().toLowerCase().contains(id.toLowerCase())) {
+
+                        Log.d(TAG, "item found at " + i);
+                        nRet = i;
+                    }
+                }
+            }
+        }
+        catch (Exception ex){
+            Log.e(TAG, "exception in FindItemInList " + ex.toString());
+        }
+        return nRet;
     }
 
 }

@@ -8,6 +8,8 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.UUID;
+
 
 public class ShoppingItem implements Parcelable {
 
@@ -18,6 +20,7 @@ public class ShoppingItem implements Parcelable {
     private String mShop;
     private String mCategory;
     private String mUnit;
+    private String mID;
 
 
 
@@ -32,12 +35,17 @@ public class ShoppingItem implements Parcelable {
         mShop = "";
         mCategory="";
         mUnit="";
+        mID = UUID.randomUUID().toString();
+
+
+
     }
 
     public ShoppingItem(String serialised) {
         //Item 1,12
         String[] separated = serialised.split(",");
 
+        mID="";
         if (separated.length >= 2) {
             mName = separated[0];
             mCount = Integer.parseInt(separated[1]);
@@ -56,6 +64,11 @@ public class ShoppingItem implements Parcelable {
                         mUnit = separated[6];
                     }
 
+                    if (separated.length >= 8) {
+                        mID = separated[7];
+                    }
+
+
                 }
             }
         } else {
@@ -63,7 +76,17 @@ public class ShoppingItem implements Parcelable {
             mCount = 1;
         }
 
+        if (mID == null || mID.isEmpty() || mID.length()<6){
+            mID = UUID.randomUUID().toString();
+        }
 
+    }
+
+
+
+    public String getId()
+    {
+        return mID;
     }
 
     protected ShoppingItem(Parcel in) {
@@ -192,6 +215,7 @@ public class ShoppingItem implements Parcelable {
             sRet += "," + mShop;
             sRet += "," + mCategory;
             sRet += "," + mUnit;
+            sRet += "," + mID;
         }
         sRet += System.getProperty("line.separator");
         return sRet ;
