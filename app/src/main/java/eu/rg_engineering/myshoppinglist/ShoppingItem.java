@@ -84,10 +84,7 @@ public class ShoppingItem implements Parcelable {
 
 
 
-    public String getId()
-    {
-        return mID;
-    }
+
 
     protected ShoppingItem(Parcel in) {
         mName = in.readString();
@@ -101,6 +98,7 @@ public class ShoppingItem implements Parcelable {
         mShop = in.readString();
         mCategory =  in.readString();
         mUnit = in.readString();
+        mID = in.readString();
 
     }
 
@@ -171,7 +169,7 @@ public class ShoppingItem implements Parcelable {
     public int getCount() {return mCount;}
     public Date getAdded() { return mAdded;}
     public String getAddedBy() { return mAddedBy;}
-
+    public String getId()  { return mID; }
 
     public void setName(String name) {mName=name;}
     public void setShop(String name) {mShop=name;}
@@ -188,6 +186,7 @@ public class ShoppingItem implements Parcelable {
         }
     }
 
+    public void setID(String id) {mID=id;}
 
     public void setCount(Integer count) {mCount = count;}
 
@@ -241,6 +240,7 @@ public class ShoppingItem implements Parcelable {
         dest.writeString(mShop);
         dest.writeString(mCategory);
         dest.writeString(mUnit);
+        dest.writeString(mID);
 
     }
 }

@@ -30,9 +30,12 @@ public class EditShopitemActivity extends AppCompatActivity {
     private Spinner SelectItemCategory;
     private Spinner SelectItemUnit;
 
-    String selectedShop = "";
-    String selectedCategory = "";
-    String selectedUnit = "";
+
+
+    private String selectedShop = "";
+    private String selectedCategory = "";
+    private String selectedUnit = "";
+
 
 
     private Button buttonEdit;
@@ -44,6 +47,7 @@ public class EditShopitemActivity extends AppCompatActivity {
 
     private String mAddedBy;
     private Date mAdded;
+    private String mID = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -96,7 +100,7 @@ public class EditShopitemActivity extends AppCompatActivity {
 
                 mAdded = item.getAdded();
                 mAddedBy = item.getAddedBy();
-
+                mID = item.getId();
 
                 buttonEdit.setText(getString(R.string.button_edit));
             } else {
@@ -222,7 +226,6 @@ public class EditShopitemActivity extends AppCompatActivity {
             String name = editTextItemName.getText().toString().trim();
             String count = editTextItemCount.getText().toString().trim();
 
-
             item.setName(name);
             item.setCount(count);
             item.setShop(selectedShop);
@@ -230,7 +233,7 @@ public class EditShopitemActivity extends AppCompatActivity {
             item.setUnit(selectedUnit);
             item.setAdded(mAdded);
             item.setAddedBy(mAddedBy);
-
+            item.setID(mID);
 
             Intent intent = new Intent();
             Bundle bundle = new Bundle();

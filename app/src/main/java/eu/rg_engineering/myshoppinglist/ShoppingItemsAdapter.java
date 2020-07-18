@@ -550,8 +550,16 @@ public class ShoppingItemsAdapter extends
 
     public void ChangeItem(int index, ShoppingItem item)
     {
-        Log.d(TAG,"change item " + item.getName());
+        Log.d(TAG,"change item " + item.getName() + " " + item.getId());
         mItems.set(index, item);
+
+        int pos = FindItemInList(mItemsAll, item.getId());
+
+        if (pos > -1) {
+            mItemsAll.set(pos, item);
+        }
+
+
     }
 
     public void AddItem(ShoppingItem item)
