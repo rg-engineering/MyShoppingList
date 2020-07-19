@@ -117,12 +117,19 @@ public class ShoppingItemsAdapter extends
 
         Log.d(TAG, "item moved, from " + fromPosition + " to " + toPosition);
 
+        //int posFromAll= FindItemInList(mItemsAll,mItems.get(fromPosition).getId());
+        int posToAll= FindItemInList(mItemsAll,mItems.get(toPosition).getId());
+
         ShoppingItem item = mItems.get(fromPosition);
         mItems.remove(item);
+        mItemsAll.remove(item);
 
         mItems.add(toPosition, item);
+        mItemsAll.add(posToAll, item);
 
         notifyItemMoved(fromPosition, toPosition);
+        //just inform parent class
+        deleteListener.ItemDeleted();
     }
 
     @Override
