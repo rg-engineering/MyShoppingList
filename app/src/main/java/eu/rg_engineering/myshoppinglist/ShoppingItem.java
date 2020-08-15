@@ -81,6 +81,10 @@ public class ShoppingItem implements Parcelable {
             mID = UUID.randomUUID().toString();
         }
 
+        if (mIsClosed==null){
+            mIsClosed=false;
+        }
+        
     }
 
 
