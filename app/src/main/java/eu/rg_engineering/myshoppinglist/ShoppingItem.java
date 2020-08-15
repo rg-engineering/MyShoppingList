@@ -21,9 +21,7 @@ public class ShoppingItem implements Parcelable {
     private String mCategory;
     private String mUnit;
     private String mID;
-
-
-
+    private Boolean mIsClosed;
 
     private String TAG = "ShoppingItem";
 
@@ -35,6 +33,7 @@ public class ShoppingItem implements Parcelable {
         mShop = "";
         mCategory="";
         mUnit="";
+        mIsClosed=false;
         mID = UUID.randomUUID().toString();
 
 
@@ -62,13 +61,15 @@ public class ShoppingItem implements Parcelable {
 
                     if (separated.length >= 7) {
                         mUnit = separated[6];
+
+                        if (separated.length >= 8) {
+                            mID = separated[7];
+
+                            if (separated.length >= 9) {
+                                mIsClosed = Boolean.parseBoolean( separated[8]);
+                            }
+                        }
                     }
-
-                    if (separated.length >= 8) {
-                        mID = separated[7];
-                    }
-
-
                 }
             }
         } else {
@@ -94,11 +95,12 @@ public class ShoppingItem implements Parcelable {
 
         mAddedBy = in.readString();
 
-
         mShop = in.readString();
         mCategory =  in.readString();
         mUnit = in.readString();
         mID = in.readString();
+
+        mIsClosed = Boolean.parseBoolean(in.readString());
 
     }
 
@@ -171,12 +173,16 @@ public class ShoppingItem implements Parcelable {
     public String getAddedBy() { return mAddedBy;}
     public String getId()  { return mID; }
 
+    public Boolean getIsClosed()  { return mIsClosed; }
+
     public void setName(String name) {mName=name;}
     public void setShop(String name) {mShop=name;}
     public void setCategory(String name) {mCategory=name;}
     public void setUnit(String name) {mUnit=name;}
     public void setAdded(Date added) {mAdded=added;}
     public void setAddedBy(String addedBy) {mAddedBy=addedBy;}
+
+    public void setIsClosed(Boolean val) {mIsClosed=val;}
 
     public void setCount(String count) {
         try {
@@ -215,6 +221,7 @@ public class ShoppingItem implements Parcelable {
             sRet += "," + mCategory;
             sRet += "," + mUnit;
             sRet += "," + mID;
+            sRet += "," + mIsClosed.toString();
         }
         sRet += System.getProperty("line.separator");
         return sRet ;
@@ -241,6 +248,7 @@ public class ShoppingItem implements Parcelable {
         dest.writeString(mCategory);
         dest.writeString(mUnit);
         dest.writeString(mID);
+        dest.writeString(mIsClosed.toString());
 
     }
 }

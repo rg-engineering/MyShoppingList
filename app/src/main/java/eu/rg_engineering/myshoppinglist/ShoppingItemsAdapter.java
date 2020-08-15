@@ -7,6 +7,7 @@ import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.CheckBox;
 import android.widget.Filter;
 import android.widget.Filterable;
 import android.widget.TextView;
@@ -104,6 +105,15 @@ public class ShoppingItemsAdapter extends
             editListener.editItem(mItems.get(position), position);
         });
         */
+
+        CheckBox cbisClosed = viewHolder.isClosed;
+        cbisClosed.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Log.d(TAG, "clicked 111 ");
+            }
+        });
+
 
     }
 
@@ -397,6 +407,7 @@ public class ShoppingItemsAdapter extends
         public TextView unitTextView;
         public TextView shopTextView;
         public TextView categoryTextView;
+        public CheckBox isClosed;
 
         private OnEditShopitemListener1 editListener;
         GestureDetector mGestureDetector;
@@ -413,7 +424,7 @@ public class ShoppingItemsAdapter extends
             unitTextView = (TextView) itemView.findViewById(R.id.item_unit);
             shopTextView = (TextView) itemView.findViewById(R.id.item_shop);
             categoryTextView = (TextView) itemView.findViewById(R.id.item_category);
-
+            isClosed = (CheckBox) itemView.findViewById((R.id.cbDone));
 
             mGestureDetector = new GestureDetector(itemView.getContext(),this);
 
@@ -462,6 +473,8 @@ public class ShoppingItemsAdapter extends
             mGestureDetector.onTouchEvent(event);
             return true;
         }
+
+
     }
 
 
