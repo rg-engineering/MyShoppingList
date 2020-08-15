@@ -26,4 +26,7 @@
     <string name="categories">Kategorien</string>
     <string name="lists">Listen</string>
     <string name="units">Einheiten</string>
+    <string name="design">Design</string>
+    <string name="useBackgroundColor">Hintergrundfarbe nutzen</string>
+    <string name="BackgroundColor">Hintergrundfarbe</string>
 </resources>

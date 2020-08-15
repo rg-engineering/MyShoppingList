@@ -44,9 +44,13 @@
     <string name="send_email_to">send email to</string>
 
     <string name="lists">lists</string>
+    <string name="design">design</string>
     <string name="shops">shops</string>
     <string name="categories">categories</string>
     <string name="units">units</string>
+    <string name="useBackgroundColor">useBackgroundColor</string>
+    <string name="BackgroundColor">BackgroundColor</string>
+    <string name="BackgroundImage">BackgroundImage</string>
 
 
     <string name="always_ask">always ask</string>

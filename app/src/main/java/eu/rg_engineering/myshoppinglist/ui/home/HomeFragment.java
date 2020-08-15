@@ -3,6 +3,8 @@ package eu.rg_engineering.myshoppinglist.ui.home;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Color;
+import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Parcelable;
@@ -29,6 +31,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
+import java.io.FileNotFoundException;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -52,7 +56,10 @@ public class HomeFragment extends Fragment implements
     //todo email client wird nicht automatisch geöffnet
 
 
-    //todo kombinierter filter (shop und kategorie)
+    //todo zwei RecyclerViews für neue und erledigte Items
+    //todo Hintergrundbild einstellbar
+    //todo text für email einstellbar
+    //todo mehrere Listen (Namen einstellbar, Button "Liste hinzufügen" -> wie bei todo
 
 
     private HomeViewModel homeViewModel;
@@ -81,6 +88,10 @@ public class HomeFragment extends Fragment implements
         inflater.inflate(R.menu.main_menu, menu);
         MenuItem item = null;
         item = menu.findItem(R.id.action_item_search);
+
+
+
+
 
         if (item != null) {
             searchView = (SearchView) item.getActionView();
@@ -143,6 +154,32 @@ public class HomeFragment extends Fragment implements
         // Set layout manager to position the items
         rvShoppingItems.setLayoutManager(new LinearLayoutManager(getActivity()));
         // That's all!
+
+
+        SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(getActivity());
+        String backGroundColor = sharedPreferences.getString("BackgroundColor", "");
+        String backGroundImage = sharedPreferences.getString("BackgroundImage", "");
+        Boolean useBackGroundColor = sharedPreferences.getBoolean("useBackgroundColor", false);
+
+        Log.d(TAG,"set background color to " + backGroundColor);
+
+        if (useBackGroundColor && backGroundColor!=null && backGroundColor.length()>1) {
+            rvShoppingItems.setBackgroundColor(Color.parseColor(backGroundColor));
+        }
+        else if (!useBackGroundColor && backGroundImage!=null && backGroundImage.length()>1){
+
+            try {
+                InputStream inputStream = getActivity().getContentResolver().openInputStream( Uri. parse( backGroundImage));
+                Drawable myPic = Drawable.createFromStream(inputStream, backGroundImage );
+
+                rvShoppingItems.setBackground(myPic);
+            } catch (FileNotFoundException e) {
+                Log.e(TAG,"image not found " + backGroundImage);
+            }
+
+
+
+        }
 
         setAddItemButtonListener();
         setShareButtonListener();
