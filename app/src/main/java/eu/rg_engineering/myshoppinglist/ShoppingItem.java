@@ -84,7 +84,7 @@ public class ShoppingItem implements Parcelable {
         if (mIsClosed==null){
             mIsClosed=false;
         }
-        
+
     }
 
 

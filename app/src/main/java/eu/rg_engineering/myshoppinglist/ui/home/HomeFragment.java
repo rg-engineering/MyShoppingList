@@ -55,11 +55,17 @@ public class HomeFragment extends Fragment implements
     //todo open keyboard geht noch nicht
     //todo email client wird nicht automatisch geöffnet
 
-
     //todo zwei RecyclerViews für neue und erledigte Items
-    //todo Hintergrundbild einstellbar
+
     //todo text für email einstellbar
+    //todo text für email mit Hinweis auf App-Name
+    //todo filte comboboxen größer machen
+
+    //todo nach move item wird Rundung entfernt
+    //todo eine filtered list wird nicht aktualsiert, wenn man ein item ändert (z.Bsp. bäcker zu bad)
+
     //todo mehrere Listen (Namen einstellbar, Button "Liste hinzufügen" -> wie bei todo
+    //todo items für whatsapp + co inkl. Unit und andere Reihenfolge
 
 
     private HomeViewModel homeViewModel;
