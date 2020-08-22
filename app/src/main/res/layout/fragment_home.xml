@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="fill_parent"
+    android:layout_height="wrap_content"
+    android:fillViewport="true">
+
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -6,16 +12,27 @@
     android:layout_height="match_parent"
     tools:context=".ui.home.HomeFragment">
 
+
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvItems"
         android:layout_width="0dp"
-        android:layout_height="0dp"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="@id/enable_rvdone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/filter_shops"
         app:layout_constraintVertical_bias="0.0" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvItemsClosed"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/enable_rvdone" />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/addItem"
@@ -48,7 +65,7 @@
     <Spinner
         android:id="@+id/filter_categorie"
         android:layout_width="wrap_content"
-        android:layout_height="36dp"
+        android:layout_height="42dp"
         android:layout_marginStart="100dp"
         android:layout_marginLeft="100dp"
         app:layout_constraintLeft_toLeftOf="parent"
@@ -58,12 +75,26 @@
     <Spinner
         android:id="@+id/filter_shops"
         android:layout_width="wrap_content"
-        android:layout_height="24dp"
+        android:layout_height="42dp"
         android:layout_marginStart="100dp"
         android:layout_marginLeft="100dp"
         app:layout_constraintLeft_toRightOf="@+id/filter_categorie"
         app:layout_constraintStart_toEndOf="@+id/filter_categorie"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <Button
+        android:id="@+id/enable_rvdone"
+        android:layout_width="100dp"
+        android:layout_height="50dp"
+        android:background="@android:color/transparent"
+        android:drawablePadding="5dp"
+        android:text="Start"
+        android:textColor="@android:color/black"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/rvItems"
+        android:drawableLeft="@drawable/ic_menu_camera"
+        android:drawableStart="@drawable/ic_menu_camera" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

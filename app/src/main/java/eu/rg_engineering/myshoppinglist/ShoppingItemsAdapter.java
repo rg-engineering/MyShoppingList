@@ -13,22 +13,16 @@ import android.widget.Filterable;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.fragment.app.FragmentActivity;
+
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.RecyclerView;
 
-import java.io.BufferedReader;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.io.OutputStreamWriter;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-
 import eu.rg_engineering.myshoppinglist.utils.ItemTouchHelperAdapter;
+import eu.rg_engineering.myshoppinglist.utils.OnChangeShopitemListener;
 import eu.rg_engineering.myshoppinglist.utils.OnDeleteShopitemListener;
 import eu.rg_engineering.myshoppinglist.utils.OnEditShopitemListener;
 import eu.rg_engineering.myshoppinglist.utils.OnEditShopitemListener1;
@@ -41,7 +35,7 @@ public class ShoppingItemsAdapter extends
         ItemTouchHelperAdapter,
         OnEditShopitemListener1
 {
-    private String filename = "ShoppingList";
+
     private  String TAG = "ShoppingItemsAdapter";
 
     private List<ShoppingItem> mItems;
@@ -51,20 +45,31 @@ public class ShoppingItemsAdapter extends
 
     private OnEditShopitemListener editListener;
     private OnDeleteShopitemListener deleteListener;
+    private OnChangeShopitemListener changeListener;
 
-    private FragmentActivity myParentActivity;
+
     private int mFilterIdx=0;
 
     // Pass in the contact array into the constructor
-    public ShoppingItemsAdapter(FragmentActivity parent, OnEditShopitemListener editListener, OnDeleteShopitemListener deleteListener) {
+    public ShoppingItemsAdapter(List<ShoppingItem> items, OnEditShopitemListener editListener, OnDeleteShopitemListener deleteListener, OnChangeShopitemListener changeListener) {
         this.editListener = editListener;
         this.deleteListener = deleteListener;
-        this.myParentActivity = parent;
+        this.changeListener = changeListener;
 
+        mItemsAll = items;
         mItems = ShoppingItem.createItemsList(0);
-        mItemsAll = ShoppingItem.createItemsList(0);
+        UpdateData();
+
     }
 
+
+    public void UpdateData(){
+
+        mItems.clear();
+        for (ShoppingItem item:mItemsAll) {
+            mItems.add(item);
+        }
+    }
 
     @NonNull
     @Override
@@ -107,10 +112,29 @@ public class ShoppingItemsAdapter extends
         */
 
         CheckBox cbisClosed = viewHolder.isClosed;
+        cbisClosed.setChecked(item.getIsClosed());
         cbisClosed.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Log.d(TAG, "clicked 111 ");
+                Log.d(TAG, "clicked 111 " + position);
+
+                boolean newValue;
+                if (mItems.get(position).getIsClosed()){
+                    newValue=false;
+                }
+                else {
+                    newValue=true;
+                }
+                cbisClosed.setChecked(newValue);
+                mItems.get(position).setIsClosed(newValue);
+                int pos= FindItemInList(mItemsAll,mItems.get(position).getId());
+
+                if (pos>-1) {
+                    mItemsAll.get(pos).setIsClosed(newValue);
+                }
+                if (changeListener!=null) {
+                    changeListener.itemClosed(pos, newValue);
+                }
             }
         });
 
@@ -119,7 +143,13 @@ public class ShoppingItemsAdapter extends
 
     @Override
     public int getItemCount() {
-        return mItems.size();
+        int cnt=0;
+
+        if (mItems!=null){
+            cnt=mItems.size();
+        }
+
+        return cnt;
     }
 
     @Override
@@ -139,7 +169,9 @@ public class ShoppingItemsAdapter extends
 
         notifyItemMoved(fromPosition, toPosition);
         //just inform parent class
-        deleteListener.ItemDeleted();
+        if (deleteListener!=null) {
+            deleteListener.ItemDeleted();
+        }
     }
 
     @Override
@@ -156,7 +188,9 @@ public class ShoppingItemsAdapter extends
 
         notifyItemRemoved(position);
         //just inform parent class
-        deleteListener.ItemDeleted();
+        if (deleteListener!=null) {
+            deleteListener.ItemDeleted();
+        }
     }
 
 
@@ -167,7 +201,9 @@ public class ShoppingItemsAdapter extends
 
     @Override
     public void editItem(int index) {
-        editListener.editItem(mItems.get(index), index);
+        if (editListener!=null) {
+            editListener.editItem(mItems.get(index), index);
+        }
     }
 
     public void setFilterIdx(int idx){
@@ -447,7 +483,9 @@ public class ShoppingItemsAdapter extends
         public boolean onSingleTapUp(MotionEvent e) {
             Log.d(TAG,"onSingleTapUp position " + this.getAdapterPosition());
 
-            editListener.editItem(getAdapterPosition());
+            if (editListener!=null) {
+                editListener.editItem(getAdapterPosition());
+            }
             return true;
         }
 
@@ -478,85 +516,7 @@ public class ShoppingItemsAdapter extends
     }
 
 
-    public void LoadData() {
 
-        Log.d(TAG,"load data ");
-
-        readFromFile(filename);
-
-        Log.d(TAG,"data loaded,  " + mItemsAll.size() + " entries");
-    }
-
-    public void SaveData() {
-        Log.d(TAG,"save date ");
-        String Contents = "";
-        try {
-
-            //File oriFile = new File(getFilesDir(), filename);
-
-            //OutputStream outStream = new FileOutputStream(oriFile);
-
-            for (int i =0; i< mItemsAll.size(); i++) {
-                Contents += mItemsAll.get(i).Serialize(true);
-            }
-
-            writeToFile(Contents,filename);
-
-        }
-        catch (Exception ex){
-            Log.d(TAG,"exception in save file " + ex.toString());
-        }
-    }
-
-
-    private void writeToFile(String data,String filename) {
-        try {
-            OutputStreamWriter outputStreamWriter = new OutputStreamWriter(myParentActivity.openFileOutput(filename, Context.MODE_PRIVATE));
-            outputStreamWriter.write(data);
-            outputStreamWriter.close();
-        }
-        catch (IOException e) {
-            Log.e("Exception", "File write failed: " + e.toString());
-        }
-
-
-    }
-
-    private String readFromFile(String filename) {
-
-        String ret = "";
-
-        try {
-            InputStream inputStream = myParentActivity.openFileInput(filename);
-
-            if ( inputStream != null ) {
-                InputStreamReader inputStreamReader = new InputStreamReader(inputStream);
-                BufferedReader bufferedReader = new BufferedReader(inputStreamReader);
-                String receiveString = "";
-                //StringBuilder stringBuilder = new StringBuilder();
-
-                while ( (receiveString = bufferedReader.readLine()) != null ) {
-                    //stringBuilder.append("\n").append(receiveString);
-
-                    ShoppingItem item = new ShoppingItem(receiveString);
-
-                    mItems.add(item);
-                    mItemsAll.add(item);
-                }
-
-                inputStream.close();
-                //ret = stringBuilder.toString();
-            }
-        }
-        catch (FileNotFoundException e) {
-            Log.e(TAG, "File not found: " + e.toString());
-        } catch (IOException e) {
-            Log.e(TAG, "Can not read file: " + e.toString());
-        }
-
-
-        return ret;
-    }
 
     public String GetSerializedData()
     {

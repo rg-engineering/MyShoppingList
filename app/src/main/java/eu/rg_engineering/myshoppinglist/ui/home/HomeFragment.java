@@ -1,6 +1,7 @@
 package eu.rg_engineering.myshoppinglist.ui.home;
 
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
@@ -17,7 +18,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
-import android.widget.EditText;
 import android.widget.Spinner;
 
 import androidx.annotation.NonNull;
@@ -31,10 +31,13 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
+import java.io.BufferedReader;
 import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
 import java.util.ArrayList;
-import java.util.List;
 
 import eu.rg_engineering.myshoppinglist.Constants;
 import eu.rg_engineering.myshoppinglist.EditShopitemActivity;
@@ -42,20 +45,21 @@ import eu.rg_engineering.myshoppinglist.R;
 import eu.rg_engineering.myshoppinglist.ShoppingItem;
 import eu.rg_engineering.myshoppinglist.ShoppingItemsAdapter;
 import eu.rg_engineering.myshoppinglist.utils.MyItemTouchHelper;
+import eu.rg_engineering.myshoppinglist.utils.OnChangeShopitemListener;
 import eu.rg_engineering.myshoppinglist.utils.OnDeleteShopitemListener;
 import eu.rg_engineering.myshoppinglist.utils.OnEditShopitemListener;
 
 
 public class HomeFragment extends Fragment implements
         OnEditShopitemListener,
-        OnDeleteShopitemListener {
+        OnDeleteShopitemListener,
+        OnChangeShopitemListener {
 
     //todo save in google cloud and locally
     //todo freigabe version google cloud für andere
     //todo open keyboard geht noch nicht
     //todo email client wird nicht automatisch geöffnet
-
-    //todo zwei RecyclerViews für neue und erledigte Items
+    
 
     //todo text für email einstellbar
     //todo text für email mit Hinweis auf App-Name
@@ -71,11 +75,14 @@ public class HomeFragment extends Fragment implements
     private HomeViewModel homeViewModel;
 
 
-    //ArrayList<ShoppingItem> items;
-    //SortedList<ShoppingItem> items;
+    ArrayList<ShoppingItem> items;
+
+    ArrayList<ShoppingItem> itemsClosed;
 
     private RecyclerView rvShoppingItems= null;
+    private RecyclerView rvShoppingItemsClosed= null;
     private ShoppingItemsAdapter ShoppingItemsAdapter= null;
+    private ShoppingItemsAdapter ShoppingItemsClosedAdapter= null;
     private FloatingActionButton btnAddItem= null;
     private FloatingActionButton btnShare= null;
     private Spinner spinnerShop= null;
@@ -84,7 +91,7 @@ public class HomeFragment extends Fragment implements
     private SearchView searchView= null;;
     private String TAG = "HomeFragment";
 
-
+    private String filename = "ShoppingList";
     private final int REQUEST_CODE_EDIT = 101;
 
 
@@ -136,6 +143,7 @@ public class HomeFragment extends Fragment implements
 
         // Lookup the recyclerview in activity layout
         rvShoppingItems = (RecyclerView) root.findViewById(R.id.rvItems);
+        rvShoppingItemsClosed = (RecyclerView) root.findViewById(R.id.rvItemsClosed);
         btnAddItem = root.findViewById(R.id.addItem);
         btnShare = root.findViewById(R.id.share);
 
@@ -144,11 +152,14 @@ public class HomeFragment extends Fragment implements
 
 
         // Initialize items
-        //items = ShoppingItem.createItemsList(0);
+        items = ShoppingItem.createItemsList(0);
+        itemsClosed = ShoppingItem.createItemsList(0);
+        LoadData();
 
         // Create adapter passing in the sample user data
-        ShoppingItemsAdapter = new ShoppingItemsAdapter(getActivity(),this, this);
-        ShoppingItemsAdapter.LoadData();
+        ShoppingItemsAdapter = new ShoppingItemsAdapter(items,this, this, this);
+        ShoppingItemsClosedAdapter = new ShoppingItemsAdapter(itemsClosed,null, this,this);
+
 
 
         ItemTouchHelper.Callback callback = new MyItemTouchHelper(ShoppingItemsAdapter);
@@ -157,8 +168,10 @@ public class HomeFragment extends Fragment implements
         itemTouchHelper.attachToRecyclerView(rvShoppingItems);
         // Attach the adapter to the recyclerview to populate items
         rvShoppingItems.setAdapter(ShoppingItemsAdapter);
+        rvShoppingItemsClosed.setAdapter(ShoppingItemsClosedAdapter);
         // Set layout manager to position the items
         rvShoppingItems.setLayoutManager(new LinearLayoutManager(getActivity()));
+        rvShoppingItemsClosed.setLayoutManager(new LinearLayoutManager(getActivity()));
         // That's all!
 
 
@@ -418,7 +431,7 @@ public class HomeFragment extends Fragment implements
                     ShoppingItemsAdapter.AddItem(item);
                     ShoppingItemsAdapter.notifyDataSetChanged();
                 }
-                ShoppingItemsAdapter.SaveData();
+                SaveData();
             }
         }
     }
@@ -427,7 +440,8 @@ public class HomeFragment extends Fragment implements
     //save nach delete item
     @Override
     public void ItemDeleted() {
-        ShoppingItemsAdapter.SaveData();
+        SaveData();
+        //ShoppingItemsAdapter.SaveData();
     }
 
     public void setShops(String msg){
@@ -439,5 +453,125 @@ public class HomeFragment extends Fragment implements
 
     }
 
+    public void LoadData() {
 
+        Log.d(TAG,"load data ");
+
+        readFromFile(filename);
+
+        Log.d(TAG,"data loaded,  " + items.size() + " items and " + itemsClosed.size() + " closed items");
+    }
+
+    public void SaveData() {
+        Log.d(TAG,"save date ");
+        String Contents = "";
+        try {
+
+            //File oriFile = new File(getFilesDir(), filename);
+
+            //OutputStream outStream = new FileOutputStream(oriFile);
+
+            for (int i =0; i< items.size(); i++) {
+                Contents += items.get(i).Serialize(true);
+            }
+
+            for (int i =0; i< itemsClosed.size(); i++) {
+                Contents += itemsClosed.get(i).Serialize(true);
+            }
+            writeToFile(Contents,filename);
+
+        }
+        catch (Exception ex){
+            Log.e(TAG,"exception in save file " + ex.toString());
+        }
+    }
+
+
+    private void writeToFile(String data,String filename) {
+        try {
+            OutputStreamWriter outputStreamWriter = new OutputStreamWriter(getActivity().openFileOutput(filename, Context.MODE_PRIVATE));
+            outputStreamWriter.write(data);
+            outputStreamWriter.close();
+        }
+        catch (IOException e) {
+            Log.e("Exception", "File write failed: " + e.toString());
+        }
+
+
+    }
+
+    private String readFromFile(String filename) {
+
+        String ret = "";
+
+        try {
+            InputStream inputStream = getActivity().openFileInput(filename);
+
+            if ( inputStream != null ) {
+                InputStreamReader inputStreamReader = new InputStreamReader(inputStream);
+                BufferedReader bufferedReader = new BufferedReader(inputStreamReader);
+                String receiveString = "";
+                //StringBuilder stringBuilder = new StringBuilder();
+
+                while ( (receiveString = bufferedReader.readLine()) != null ) {
+                    //stringBuilder.append("\n").append(receiveString);
+
+                    ShoppingItem item = new ShoppingItem(receiveString);
+
+                    if (item.getIsClosed()){
+                        itemsClosed.add(item);
+                    }
+                    else {
+                        items.add(item);
+                    }
+                }
+
+                inputStream.close();
+                //ret = stringBuilder.toString();
+            }
+        }
+        catch (FileNotFoundException e) {
+            Log.e(TAG, "File not found: " + e.toString());
+        } catch (IOException e) {
+            Log.e(TAG, "Can not read file: " + e.toString());
+        }
+
+
+        return ret;
+    }
+
+
+    @Override
+    public void itemClosed(int pos, boolean newValue) {
+        Log.d(TAG, "item closed on " + pos);
+        SaveData();
+
+        if (pos>-1){
+            ShoppingItem item;
+            if (newValue) {
+                item = items.get(pos);
+            }
+            else {
+                item = itemsClosed.get(pos);
+            }
+
+            if (item.getIsClosed()){
+                Log.d(TAG, "move from items to itemsClosed " + item.getName());
+                itemsClosed.add(item);
+                items.remove(item);
+            }
+            else {
+                Log.d(TAG, "move from itemsClosed to items"+ item.getName());
+                items.add(item);
+                itemsClosed.remove(item);
+            }
+        }
+
+        ShoppingItemsAdapter.UpdateData();
+        ShoppingItemsClosedAdapter.UpdateData();
+
+        ShoppingItemsAdapter.notifyDataSetChanged();
+        ShoppingItemsClosedAdapter.notifyDataSetChanged();
+
+    }
 }

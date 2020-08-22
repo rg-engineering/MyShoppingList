@@ -47,7 +47,12 @@ public class ShoppingItem implements Parcelable {
         mID="";
         if (separated.length >= 2) {
             mName = separated[0];
-            mCount = Integer.parseInt(separated[1]);
+            try {
+                mCount = Integer.parseInt(separated[1]);
+            } catch (NumberFormatException ex) {
+                Log.v(TAG, "Exception in ShoppingItem (parseInt) " + ex.getLocalizedMessage());
+                mCount=1;
+            }
 
             if (separated.length >= 4) {
 
@@ -66,7 +71,11 @@ public class ShoppingItem implements Parcelable {
                             mID = separated[7];
 
                             if (separated.length >= 9) {
-                                mIsClosed = Boolean.parseBoolean( separated[8]);
+                                try {
+                                    mIsClosed = Boolean.parseBoolean(separated[8]);
+                                } catch (Exception ex) {
+                                    Log.v(TAG, "Exception in ShoppingItem (parseBoolean) " + ex.getLocalizedMessage());
+                                }
                             }
                         }
                     }
@@ -76,15 +85,27 @@ public class ShoppingItem implements Parcelable {
             mName = "unbekannt";
             mCount = 1;
         }
-
         if (mID == null || mID.isEmpty() || mID.length()<6){
             mID = UUID.randomUUID().toString();
         }
-
         if (mIsClosed==null){
             mIsClosed=false;
         }
-
+        if (mUnit==null){
+            mUnit="Stk";
+        }
+        if (mShop==null){
+            mShop="egal";
+        }
+        if(mCategory==null){
+            mCategory="egal";
+        }
+        if(mCount<0){
+            mCount=0;
+        }
+        if(mAdded==null){
+            mAdded=new Date();
+        }
     }
 
 
@@ -100,12 +121,15 @@ public class ShoppingItem implements Parcelable {
         mAddedBy = in.readString();
 
         mShop = in.readString();
-        mCategory =  in.readString();
+        mCategory = in.readString();
         mUnit = in.readString();
         mID = in.readString();
 
-        mIsClosed = Boolean.parseBoolean(in.readString());
-
+        try {
+            mIsClosed = Boolean.parseBoolean(in.readString());
+        } catch (Exception ex) {
+            Log.v(TAG, "Exception in ShoppingItem (parseBoolean) " + ex.getLocalizedMessage());
+        }
     }
 
     private Date ConvertString2Date(String sDate)
@@ -123,14 +147,19 @@ public class ShoppingItem implements Parcelable {
 
     private String ConvertDate2String(Date oDate) {
         String sDate = "";
-        //try {
-        oDate.toString();
-        SimpleDateFormat dateFormat = new SimpleDateFormat("dd.MM.yyyy'T'HH:mm");
-        sDate = dateFormat.format(oDate);
+        try {
 
-        //} catch (ParseException ex) {
-        //    Log.v(TAG, "Exception in ConvertString2Date " + ex.getLocalizedMessage());
-        //}
+            if (oDate==null) {
+                oDate=new Date();
+                Log.e(TAG, "date is null, creating new date ");
+            }
+            oDate.toString();
+            SimpleDateFormat dateFormat = new SimpleDateFormat("dd.MM.yyyy'T'HH:mm");
+            sDate = dateFormat.format(oDate);
+
+        } catch (Exception ex) {
+            Log.e(TAG, "Exception in ConvertString2Date " + ex.getLocalizedMessage());
+        }
 
         return sDate;
     }
