@@ -29,5 +29,6 @@
     <string name="design">design</string>
     <string name="useBackgroundColor">use Background Color</string>
     <string name="BackgroundColor">Background Color</string>
+    <string name="enableclosed">show closed</string>
 
 </resources>

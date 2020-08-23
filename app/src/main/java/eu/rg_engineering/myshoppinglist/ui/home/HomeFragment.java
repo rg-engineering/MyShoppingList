@@ -18,6 +18,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.Button;
 import android.widget.Spinner;
 
 import androidx.annotation.NonNull;
@@ -59,17 +60,19 @@ public class HomeFragment extends Fragment implements
     //todo freigabe version google cloud für andere
     //todo open keyboard geht noch nicht
     //todo email client wird nicht automatisch geöffnet
-    
 
     //todo text für email einstellbar
     //todo text für email mit Hinweis auf App-Name
-    //todo filte comboboxen größer machen
 
     //todo nach move item wird Rundung entfernt
     //todo eine filtered list wird nicht aktualsiert, wenn man ein item ändert (z.Bsp. bäcker zu bad)
 
     //todo mehrere Listen (Namen einstellbar, Button "Liste hinzufügen" -> wie bei todo
     //todo items für whatsapp + co inkl. Unit und andere Reihenfolge
+
+    //todo zweiten recyclerview ausblenden
+    //todo scroll nur recycler view ohne floating buttons und spinner
+    //todo floating buttons auf ersten recyclerview
 
 
     private HomeViewModel homeViewModel;
@@ -85,6 +88,7 @@ public class HomeFragment extends Fragment implements
     private ShoppingItemsAdapter ShoppingItemsClosedAdapter= null;
     private FloatingActionButton btnAddItem= null;
     private FloatingActionButton btnShare= null;
+    private Button btnEnableClosed = null;
     private Spinner spinnerShop= null;
     private Spinner spinnerCategories= null;
 
@@ -146,6 +150,7 @@ public class HomeFragment extends Fragment implements
         rvShoppingItemsClosed = (RecyclerView) root.findViewById(R.id.rvItemsClosed);
         btnAddItem = root.findViewById(R.id.addItem);
         btnShare = root.findViewById(R.id.share);
+        btnEnableClosed = root.findViewById(R.id.enable_rvdone);
 
         spinnerShop = (Spinner) root.findViewById(R.id.filter_shops);
         spinnerCategories= (Spinner) root.findViewById(R.id.filter_categorie);
@@ -202,7 +207,7 @@ public class HomeFragment extends Fragment implements
 
         setAddItemButtonListener();
         setShareButtonListener();
-
+        setShowClosedButtonListener();
 
         setHasOptionsMenu(true);
 
@@ -400,6 +405,22 @@ public class HomeFragment extends Fragment implements
         });
     }
 
+    private void setShowClosedButtonListener() {
+        btnEnableClosed.setOnClickListener(e -> {
+
+            Log.d(TAG, "show closed items ");
+
+            if (rvShoppingItemsClosed.getVisibility()!=View.INVISIBLE) {
+                rvShoppingItemsClosed.setVisibility(View.INVISIBLE);
+            }
+            else {
+                rvShoppingItemsClosed.setVisibility(View.VISIBLE);
+            }
+
+        });
+    }
+
+
     @Override
     public void editItem(ShoppingItem item, int index) {
         Intent intent = new Intent(getActivity(), EditShopitemActivity.class);
@@ -546,22 +567,20 @@ public class HomeFragment extends Fragment implements
         Log.d(TAG, "item closed on " + pos);
         SaveData();
 
-        if (pos>-1){
+        if (pos>-1) {
             ShoppingItem item;
             if (newValue) {
                 item = items.get(pos);
-            }
-            else {
+            } else {
                 item = itemsClosed.get(pos);
             }
 
-            if (item.getIsClosed()){
+            if (item.getIsClosed()) {
                 Log.d(TAG, "move from items to itemsClosed " + item.getName());
                 itemsClosed.add(item);
                 items.remove(item);
-            }
-            else {
-                Log.d(TAG, "move from itemsClosed to items"+ item.getName());
+            } else {
+                Log.d(TAG, "move from itemsClosed to items " + item.getName());
                 items.add(item);
                 itemsClosed.remove(item);
             }

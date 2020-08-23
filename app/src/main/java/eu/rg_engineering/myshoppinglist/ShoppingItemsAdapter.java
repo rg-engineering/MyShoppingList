@@ -67,6 +67,8 @@ public class ShoppingItemsAdapter extends
 
         mItems.clear();
         for (ShoppingItem item:mItemsAll) {
+
+            //todo filter beachten???
             mItems.add(item);
         }
     }
@@ -78,10 +80,10 @@ public class ShoppingItemsAdapter extends
         LayoutInflater inflater = LayoutInflater.from(context);
 
         // Inflate the custom layout
-        View contactView = inflater.inflate(R.layout.shopping_item, parent, false);
+        View itemView = inflater.inflate(R.layout.shopping_item, parent, false);
 
         // Return a new holder instance
-        ViewHolder viewHolder = new ViewHolder(contactView,this);
+        ViewHolder viewHolder = new ViewHolder(itemView,this);
         return viewHolder;
     }
 
@@ -496,7 +498,9 @@ public class ShoppingItemsAdapter extends
 
         @Override
         public void onLongPress(MotionEvent e) {
-            mTouchHelper.startDrag(this);
+            if (mTouchHelper!=null) {
+                mTouchHelper.startDrag(this);
+            }
         }
 
         @Override
