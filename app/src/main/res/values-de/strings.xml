@@ -29,5 +29,6 @@
     <string name="design">Design</string>
     <string name="useBackgroundColor">Hintergrundfarbe nutzen</string>
     <string name="BackgroundColor">Hintergrundfarbe</string>
-    <string name="enableclosed">zeige erledigte</string>
+    <string name="enableclosed">zeige Erledigte</string>
+    <string name="disableclosed">verstecke Erledigte</string>
 </resources>

@@ -243,6 +243,19 @@ public class ShoppingItem implements Parcelable {
         return items;
     }
 
+    public String Serialize2() {
+        String sRet="";
+        sRet += String.valueOf(mCount);
+        sRet += " ";
+        if (mUnit!="null") {
+            sRet += mUnit;
+            sRet += " ";
+        }
+        sRet += mName;
+        sRet += System.getProperty("line.separator");
+        return sRet ;
+    }
+
     public String Serialize(Boolean all) {
         String sRet=mName;
         sRet += "," + String.valueOf(mCount);

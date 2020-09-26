@@ -62,17 +62,13 @@ public class HomeFragment extends Fragment implements
     //todo email client wird nicht automatisch geöffnet
 
     //todo text für email einstellbar
-    //todo text für email mit Hinweis auf App-Name
 
-    //todo nach move item wird Rundung entfernt
-    //todo eine filtered list wird nicht aktualsiert, wenn man ein item ändert (z.Bsp. bäcker zu bad)
+    //todo Icons überarbeiten
 
     //todo mehrere Listen (Namen einstellbar, Button "Liste hinzufügen" -> wie bei todo
-    //todo items für whatsapp + co inkl. Unit und andere Reihenfolge
 
-    //todo zweiten recyclerview ausblenden
-    //todo scroll nur recycler view ohne floating buttons und spinner
-    //todo floating buttons auf ersten recyclerview
+
+
 
 
     private HomeViewModel homeViewModel;
@@ -106,10 +102,6 @@ public class HomeFragment extends Fragment implements
         MenuItem item = null;
         item = menu.findItem(R.id.action_item_search);
 
-
-
-
-
         if (item != null) {
             searchView = (SearchView) item.getActionView();
         }
@@ -133,7 +125,6 @@ public class HomeFragment extends Fragment implements
             });
         }
 
-
         super.onCreateOptionsMenu(menu, inflater);
     }
 
@@ -142,8 +133,6 @@ public class HomeFragment extends Fragment implements
         homeViewModel =
                 ViewModelProviders.of(this).get(HomeViewModel.class);
         View root = inflater.inflate(R.layout.fragment_home, container, false);
-
-
 
         // Lookup the recyclerview in activity layout
         rvShoppingItems = (RecyclerView) root.findViewById(R.id.rvItems);
@@ -155,7 +144,6 @@ public class HomeFragment extends Fragment implements
         spinnerShop = (Spinner) root.findViewById(R.id.filter_shops);
         spinnerCategories= (Spinner) root.findViewById(R.id.filter_categorie);
 
-
         // Initialize items
         items = ShoppingItem.createItemsList(0);
         itemsClosed = ShoppingItem.createItemsList(0);
@@ -164,8 +152,6 @@ public class HomeFragment extends Fragment implements
         // Create adapter passing in the sample user data
         ShoppingItemsAdapter = new ShoppingItemsAdapter(items,this, this, this);
         ShoppingItemsClosedAdapter = new ShoppingItemsAdapter(itemsClosed,null, this,this);
-
-
 
         ItemTouchHelper.Callback callback = new MyItemTouchHelper(ShoppingItemsAdapter);
         ItemTouchHelper itemTouchHelper = new ItemTouchHelper(callback);
@@ -179,7 +165,6 @@ public class HomeFragment extends Fragment implements
         rvShoppingItemsClosed.setLayoutManager(new LinearLayoutManager(getActivity()));
         // That's all!
 
-
         SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(getActivity());
         String backGroundColor = sharedPreferences.getString("BackgroundColor", "");
         String backGroundImage = sharedPreferences.getString("BackgroundImage", "");
@@ -189,6 +174,7 @@ public class HomeFragment extends Fragment implements
 
         if (useBackGroundColor && backGroundColor!=null && backGroundColor.length()>1) {
             rvShoppingItems.setBackgroundColor(Color.parseColor(backGroundColor));
+            rvShoppingItemsClosed.setBackgroundColor(Color.parseColor(backGroundColor));
         }
         else if (!useBackGroundColor && backGroundImage!=null && backGroundImage.length()>1){
 
@@ -197,12 +183,10 @@ public class HomeFragment extends Fragment implements
                 Drawable myPic = Drawable.createFromStream(inputStream, backGroundImage );
 
                 rvShoppingItems.setBackground(myPic);
+                rvShoppingItemsClosed.setBackground(myPic);
             } catch (FileNotFoundException e) {
                 Log.e(TAG,"image not found " + backGroundImage);
             }
-
-
-
         }
 
         setAddItemButtonListener();
@@ -210,7 +194,6 @@ public class HomeFragment extends Fragment implements
         setShowClosedButtonListener();
 
         setHasOptionsMenu(true);
-
 
         FillSpinners();
 
@@ -326,6 +309,7 @@ public class HomeFragment extends Fragment implements
 
             email_content += ShoppingItemsAdapter.GetSerializedData();
 
+            email_content += AddDisclaimer();
             /*
             for (ShoppingItem item : items) {
                 email_content += item.Serialize();
@@ -365,6 +349,7 @@ public class HomeFragment extends Fragment implements
 
         share_content += ShoppingItemsAdapter.GetSerializedData();
 
+        share_content += AddDisclaimer();
         /*
         for (ShoppingItem item : items) {
             share_content += item.Serialize();
@@ -383,6 +368,13 @@ public class HomeFragment extends Fragment implements
             // Toast.makeText(MainActivity.this, "There is no email client installed.", Toast.LENGTH_SHORT).show();
             Log.e(TAG,"error. " + ex.toString());
         }
+    }
+
+
+    private String AddDisclaimer() {
+        String sRet = System.getProperty("line.separator") + "sent by myShoppingList by rg-engineering" + System.getProperty("line.separator");
+
+        return sRet;
     }
 
     private void setShareButtonListener() {
@@ -412,9 +404,14 @@ public class HomeFragment extends Fragment implements
 
             if (rvShoppingItemsClosed.getVisibility()!=View.INVISIBLE) {
                 rvShoppingItemsClosed.setVisibility(View.INVISIBLE);
+
+                btnEnableClosed.setCompoundDrawablesWithIntrinsicBounds(R.drawable.ic_collapse, 0, 0, 0);
+                btnEnableClosed.setText(R.string.enableclosed);
             }
             else {
                 rvShoppingItemsClosed.setVisibility(View.VISIBLE);
+                btnEnableClosed.setCompoundDrawablesWithIntrinsicBounds(R.drawable.ic_expand, 0, 0, 0);
+                btnEnableClosed.setText(R.string.disableclosed);
             }
 
         });
@@ -447,11 +444,15 @@ public class HomeFragment extends Fragment implements
                     }
                     ShoppingItemsAdapter.ChangeItem(index, item);
                     ShoppingItemsAdapter.notifyDataSetChanged();
+
                 }else{
                     //items.add(item);
                     ShoppingItemsAdapter.AddItem(item);
                     ShoppingItemsAdapter.notifyDataSetChanged();
                 }
+
+                ShoppingItemsAdapter.getFilter().filter("");
+
                 SaveData();
             }
         }
@@ -576,13 +577,15 @@ public class HomeFragment extends Fragment implements
             }
 
             if (item.getIsClosed()) {
-                Log.d(TAG, "move from items to itemsClosed " + item.getName());
+                Log.d(TAG, "move from items to itemsClosed " + item.getName() + " size before " + items.size() + " / " + itemsClosed.size());
                 itemsClosed.add(item);
                 items.remove(item);
+                Log.d(TAG, "move from items to itemsClosed " + item.getName() + " size after " + items.size() + " / " + itemsClosed.size());
             } else {
-                Log.d(TAG, "move from itemsClosed to items " + item.getName());
+                Log.d(TAG, "move from itemsClosed to items " + item.getName()+ " size before " + items.size() + " / " + itemsClosed.size());
                 items.add(item);
                 itemsClosed.remove(item);
+                Log.d(TAG, "move from items to itemsClosed " + item.getName() + " size after " + items.size() + " / " + itemsClosed.size());
             }
         }
 

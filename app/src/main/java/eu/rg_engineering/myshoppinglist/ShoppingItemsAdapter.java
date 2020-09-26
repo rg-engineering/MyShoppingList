@@ -515,19 +515,14 @@ public class ShoppingItemsAdapter extends
             mGestureDetector.onTouchEvent(event);
             return true;
         }
-
-
     }
-
-
-
 
     public String GetSerializedData()
     {
         String sRet="";
 
         for (int i =0; i< mItems.size(); i++) {
-            sRet += mItems.get(i).Serialize(false);
+            sRet += mItems.get(i).Serialize2();
         }
         return sRet;
     }
@@ -552,6 +547,9 @@ public class ShoppingItemsAdapter extends
 
         mItems.add(item);
         mItemsAll.add(item);
+
+        getFilter().filter("");
+
     }
 
 

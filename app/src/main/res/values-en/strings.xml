@@ -30,5 +30,6 @@
     <string name="useBackgroundColor">use Background Color</string>
     <string name="BackgroundColor">Background Color</string>
     <string name="enableclosed">show closed</string>
+    <string name="disableclosed">hide closed</string>
 
 </resources>

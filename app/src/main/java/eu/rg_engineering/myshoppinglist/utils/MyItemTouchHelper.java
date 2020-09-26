@@ -4,10 +4,12 @@
 package eu.rg_engineering.myshoppinglist.utils;
 
 import android.graphics.Color;
+import android.nfc.cardemulation.CardEmulation;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.cardview.widget.CardView;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.RecyclerView;
@@ -37,9 +39,12 @@ public class MyItemTouchHelper extends ItemTouchHelper.Callback {
     public void clearView(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder) {
         super.clearView(recyclerView, viewHolder);
         Log.d(TAG,"clearView");
-        viewHolder.itemView.setBackgroundColor(
+
+        CardView card = (CardView)  viewHolder.itemView;
+        card.setCardBackgroundColor(
                 ContextCompat.getColor(viewHolder.itemView.getContext(), R.color.AliceBlue)
         );
+
     }
 
     @Override
@@ -48,7 +53,8 @@ public class MyItemTouchHelper extends ItemTouchHelper.Callback {
         if (actionState==ItemTouchHelper.ACTION_STATE_DRAG)
         {
             Log.d(TAG,"start drag in onSelectedChanged");
-            viewHolder.itemView.setBackgroundColor(Color.LTGRAY);
+            CardView card = (CardView)  viewHolder.itemView;
+            card.setCardBackgroundColor(Color.LTGRAY);
         }
 
     }
@@ -74,7 +80,4 @@ public class MyItemTouchHelper extends ItemTouchHelper.Callback {
     public void onSwiped(@NonNull RecyclerView.ViewHolder viewHolder, int direction) {
         mAdapter.onItemSwiped(viewHolder.getAdapterPosition());
     }
-
-
-
 }
