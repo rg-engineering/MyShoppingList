@@ -134,69 +134,71 @@ public class HomeFragment extends Fragment implements
                 ViewModelProviders.of(this).get(HomeViewModel.class);
         View root = inflater.inflate(R.layout.fragment_home, container, false);
 
-        // Lookup the recyclerview in activity layout
-        rvShoppingItems = (RecyclerView) root.findViewById(R.id.rvItems);
-        rvShoppingItemsClosed = (RecyclerView) root.findViewById(R.id.rvItemsClosed);
-        btnAddItem = root.findViewById(R.id.addItem);
-        btnShare = root.findViewById(R.id.share);
-        btnEnableClosed = root.findViewById(R.id.enable_rvdone);
+        try {
+            // Lookup the recyclerview in activity layout
+            rvShoppingItems = (RecyclerView) root.findViewById(R.id.rvItems);
+            rvShoppingItemsClosed = (RecyclerView) root.findViewById(R.id.rvItemsClosed);
+            btnAddItem = root.findViewById(R.id.addItem);
+            btnShare = root.findViewById(R.id.share);
+            btnEnableClosed = root.findViewById(R.id.enable_rvdone);
 
-        spinnerShop = (Spinner) root.findViewById(R.id.filter_shops);
-        spinnerCategories= (Spinner) root.findViewById(R.id.filter_categorie);
+            spinnerShop = (Spinner) root.findViewById(R.id.filter_shops);
+            spinnerCategories = (Spinner) root.findViewById(R.id.filter_categorie);
 
-        // Initialize items
-        items = ShoppingItem.createItemsList(0);
-        itemsClosed = ShoppingItem.createItemsList(0);
-        LoadData();
+            // Initialize items
+            items = ShoppingItem.createItemsList(0);
+            itemsClosed = ShoppingItem.createItemsList(0);
+            LoadData();
 
-        // Create adapter passing in the sample user data
-        ShoppingItemsAdapter = new ShoppingItemsAdapter(items,this, this, this);
-        ShoppingItemsClosedAdapter = new ShoppingItemsAdapter(itemsClosed,null, this,this);
+            // Create adapter passing in the sample user data
+            ShoppingItemsAdapter = new ShoppingItemsAdapter(items, this, this, this);
+            ShoppingItemsClosedAdapter = new ShoppingItemsAdapter(itemsClosed, null, this, this);
 
-        ItemTouchHelper.Callback callback = new MyItemTouchHelper(ShoppingItemsAdapter);
-        ItemTouchHelper itemTouchHelper = new ItemTouchHelper(callback);
-        ShoppingItemsAdapter.setTouchHelper(itemTouchHelper);
-        itemTouchHelper.attachToRecyclerView(rvShoppingItems);
-        // Attach the adapter to the recyclerview to populate items
-        rvShoppingItems.setAdapter(ShoppingItemsAdapter);
-        rvShoppingItemsClosed.setAdapter(ShoppingItemsClosedAdapter);
-        // Set layout manager to position the items
-        rvShoppingItems.setLayoutManager(new LinearLayoutManager(getActivity()));
-        rvShoppingItemsClosed.setLayoutManager(new LinearLayoutManager(getActivity()));
-        // That's all!
+            ItemTouchHelper.Callback callback = new MyItemTouchHelper(ShoppingItemsAdapter);
+            ItemTouchHelper itemTouchHelper = new ItemTouchHelper(callback);
+            ShoppingItemsAdapter.setTouchHelper(itemTouchHelper);
+            itemTouchHelper.attachToRecyclerView(rvShoppingItems);
+            // Attach the adapter to the recyclerview to populate items
+            rvShoppingItems.setAdapter(ShoppingItemsAdapter);
+            rvShoppingItemsClosed.setAdapter(ShoppingItemsClosedAdapter);
+            // Set layout manager to position the items
+            rvShoppingItems.setLayoutManager(new LinearLayoutManager(getActivity()));
+            rvShoppingItemsClosed.setLayoutManager(new LinearLayoutManager(getActivity()));
+            // That's all!
 
-        SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(getActivity());
-        String backGroundColor = sharedPreferences.getString("BackgroundColor", "");
-        String backGroundImage = sharedPreferences.getString("BackgroundImage", "");
-        Boolean useBackGroundColor = sharedPreferences.getBoolean("useBackgroundColor", false);
+            SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(getActivity());
+            String backGroundColor = sharedPreferences.getString("BackgroundColor", "");
+            String backGroundImage = sharedPreferences.getString("BackgroundImage", "");
+            Boolean useBackGroundColor = sharedPreferences.getBoolean("useBackgroundColor", false);
 
-        Log.d(TAG,"set background color to " + backGroundColor);
+            Log.d(TAG, "set background color to " + backGroundColor);
 
-        if (useBackGroundColor && backGroundColor!=null && backGroundColor.length()>1) {
-            rvShoppingItems.setBackgroundColor(Color.parseColor(backGroundColor));
-            rvShoppingItemsClosed.setBackgroundColor(Color.parseColor(backGroundColor));
-        }
-        else if (!useBackGroundColor && backGroundImage!=null && backGroundImage.length()>1){
+            if (useBackGroundColor && backGroundColor != null && backGroundColor.length() > 1) {
+                rvShoppingItems.setBackgroundColor(Color.parseColor(backGroundColor));
+                rvShoppingItemsClosed.setBackgroundColor(Color.parseColor(backGroundColor));
+            } else if (!useBackGroundColor && backGroundImage != null && backGroundImage.length() > 1) {
 
-            try {
-                InputStream inputStream = getActivity().getContentResolver().openInputStream( Uri. parse( backGroundImage));
-                Drawable myPic = Drawable.createFromStream(inputStream, backGroundImage );
+                try {
+                    InputStream inputStream = getActivity().getContentResolver().openInputStream(Uri.parse(backGroundImage));
+                    Drawable myPic = Drawable.createFromStream(inputStream, backGroundImage);
 
-                rvShoppingItems.setBackground(myPic);
-                rvShoppingItemsClosed.setBackground(myPic);
-            } catch (FileNotFoundException e) {
-                Log.e(TAG,"image not found " + backGroundImage);
+                    rvShoppingItems.setBackground(myPic);
+                    rvShoppingItemsClosed.setBackground(myPic);
+                } catch (FileNotFoundException e) {
+                    Log.e(TAG, "image not found " + backGroundImage);
+                }
             }
+
+            setAddItemButtonListener();
+            setShareButtonListener();
+            setShowClosedButtonListener();
+
+            setHasOptionsMenu(true);
+
+            FillSpinners();
+        } catch (Exception ex) {
+            Log.e(TAG, "exception in onCreateView " + ex.toString());
         }
-
-        setAddItemButtonListener();
-        setShareButtonListener();
-        setShowClosedButtonListener();
-
-        setHasOptionsMenu(true);
-
-        FillSpinners();
-
         return root;
 
         //return inflater.inflate(R.layout.fragment_home, container, false);
@@ -443,13 +445,12 @@ public class HomeFragment extends Fragment implements
                         return;
                     }
                     ShoppingItemsAdapter.ChangeItem(index, item);
-                    ShoppingItemsAdapter.notifyDataSetChanged();
 
                 }else{
                     //items.add(item);
                     ShoppingItemsAdapter.AddItem(item);
-                    ShoppingItemsAdapter.notifyDataSetChanged();
                 }
+                ShoppingItemsAdapter.notifyDataSetChanged();
 
                 ShoppingItemsAdapter.getFilter().filter("");
 
@@ -595,5 +596,7 @@ public class HomeFragment extends Fragment implements
         ShoppingItemsAdapter.notifyDataSetChanged();
         ShoppingItemsClosedAdapter.notifyDataSetChanged();
 
+        //filter wieder setzen
+        ShoppingItemsAdapter.getFilter().filter("");
     }
 }
