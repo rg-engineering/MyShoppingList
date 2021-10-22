@@ -32,5 +32,8 @@
     <string name="enableclosed">show closed</string>
     <string name="disableclosed">hide closed</string>
     <string name="BackgroundImage">Background Image</string>
+    <string name="menu_about" >About</string>
+    <string name="ShowDataPrivacy">Data protection</string>
+    <string name="menu_search" >Search</string>
 
 </resources>
