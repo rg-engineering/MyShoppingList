@@ -1,5 +1,6 @@
 package eu.rg_engineering.myshoppinglist.ui.about;
 
+
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
