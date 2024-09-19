@@ -4,13 +4,12 @@ android {
     compileSdkVersion 34
     namespace = "eu.rg_engineering.myshoppinglist"
 
-            defaultConfig {
+    defaultConfig {
         applicationId "eu.rg_engineering.myshoppinglist"
         minSdkVersion 27
         targetSdkVersion 33
         versionCode 160
         versionName '0.16.0'
-
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
