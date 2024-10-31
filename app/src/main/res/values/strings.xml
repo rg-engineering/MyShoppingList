@@ -64,6 +64,10 @@
 
     <string name="disableclosed">DisableClosed</string>
     <string name="menu_search" >Search</string>
+    <string name="add_item">add item</string>
+    <string name="shop">shop</string>
+    <string name="category">category</string>
+    <string name="share_item">share item</string>
 
 
 </resources>

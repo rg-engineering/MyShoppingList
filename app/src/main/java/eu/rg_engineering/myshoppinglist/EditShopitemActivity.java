@@ -76,7 +76,7 @@ public class EditShopitemActivity extends AppCompatActivity {
         SelectItemUnit = findViewById(R.id.selectItemUnit);
 
 
-        buttonEdit = findViewById(R.id.buttonEdit);
+        buttonEdit = findViewById(R.id.buttonSave);
         buttonCancel = findViewById(R.id.buttonCancel);
     }
 
