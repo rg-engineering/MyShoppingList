@@ -23,7 +23,7 @@ public class ShoppingItem implements Parcelable {
     private String mID;
     private Boolean mIsClosed;
 
-    private String TAG = "ShoppingItem";
+    private final String TAG = "ShoppingItem";
 
     public ShoppingItem(String name, int count) {
         mName = name;
@@ -153,7 +153,7 @@ public class ShoppingItem implements Parcelable {
                 oDate=new Date();
                 Log.e(TAG, "date is null, creating new date ");
             }
-            oDate.toString();
+            //oDate.toString();
             SimpleDateFormat dateFormat = new SimpleDateFormat("dd.MM.yyyy'T'HH:mm");
             sDate = dateFormat.format(oDate);
 
@@ -227,13 +227,13 @@ public class ShoppingItem implements Parcelable {
 
     public void setID(String id) {mID=id;}
 
-    public void setCount(Integer count) {mCount = count;}
+    //public void setCount(Integer count) {mCount = count;}
 
 
     private static int lastItemId = 0;
 
     public static ArrayList<ShoppingItem> createItemsList(int numItems) {
-        ArrayList<ShoppingItem> items = new ArrayList<ShoppingItem>();
+        ArrayList<ShoppingItem> items = new ArrayList<>();
 
 
         for (int i = 1; i <= numItems; i++) {
@@ -247,18 +247,18 @@ public class ShoppingItem implements Parcelable {
         String sRet="";
         sRet += String.valueOf(mCount);
         sRet += " ";
-        if (mUnit!="null") {
+        if (!mUnit.equals("null")) {
             sRet += mUnit;
             sRet += " ";
         }
         sRet += mName;
-        sRet += System.getProperty("line.separator");
+        sRet += System.lineSeparator();
         return sRet ;
     }
 
     public String Serialize(Boolean all) {
         String sRet=mName;
-        sRet += "," + String.valueOf(mCount);
+        sRet += "," + mCount;
 
         if (all) {
             sRet += "," + ConvertDate2String(mAdded);
@@ -269,7 +269,7 @@ public class ShoppingItem implements Parcelable {
             sRet += "," + mID;
             sRet += "," + mIsClosed.toString();
         }
-        sRet += System.getProperty("line.separator");
+        sRet += System.lineSeparator();
         return sRet ;
     }
 

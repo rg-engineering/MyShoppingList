@@ -18,7 +18,7 @@ import eu.rg_engineering.myshoppinglist.R;
 
 public class MyItemTouchHelper extends ItemTouchHelper.Callback {
 
-    private  String TAG = "MyItemTouchHelper";
+    private final String TAG = "MyItemTouchHelper";
     private final ItemTouchHelperAdapter mAdapter;
 
     public MyItemTouchHelper(ItemTouchHelperAdapter mAdapter) {

@@ -25,13 +25,13 @@ public class ShopsAdapter extends
         ItemTouchHelperAdapter,
         OnEditShopListener1 {
 
-    private  String TAG = "ShopsAdapter";
+    private final String TAG = "ShopsAdapter";
     // Store a member variable for the contacts
-    private List<Shop> mShops;
+    private final List<Shop> mShops;
     private ItemTouchHelper mTouchHelper;
 
-    private OnEditShopListener editShopListener;
-    private OnDeleteShopListener deleteShopListener;
+    private final OnEditShopListener editShopListener;
+    private final OnDeleteShopListener deleteShopListener;
 
     // Pass in the contact array into the constructor
     public ShopsAdapter(List<Shop> shops, OnEditShopListener editShopListener, OnDeleteShopListener deleteShopListener) {
@@ -51,8 +51,7 @@ public class ShopsAdapter extends
         View contactView = inflater.inflate(R.layout.shop, parent, false);
 
         // Return a new holder instance
-        ShopsAdapter.ViewHolder viewHolder = new ShopsAdapter.ViewHolder(contactView,this);
-        return viewHolder;
+        return new ViewHolder(contactView, this);
     }
 
 
@@ -122,7 +121,7 @@ public class ShopsAdapter extends
         public TextView nameTextView;
 
 
-        private OnEditShopListener1 editListener;
+        private final OnEditShopListener1 editListener;
         GestureDetector mGestureDetector;
 
         // We also create a constructor that accepts the entire item row
@@ -132,7 +131,7 @@ public class ShopsAdapter extends
             // to access the context from any ViewHolder instance.
             super(itemView);
 
-            nameTextView = (TextView) itemView.findViewById(R.id.shop_name);
+            nameTextView = itemView.findViewById(R.id.shop_name);
 
 
 
@@ -144,17 +143,17 @@ public class ShopsAdapter extends
         }
 
         @Override
-        public boolean onDown(MotionEvent e) {
+        public boolean onDown(@NonNull MotionEvent e) {
             return false;
         }
 
         @Override
-        public void onShowPress(MotionEvent e) {
+        public void onShowPress(@NonNull MotionEvent e) {
 
         }
 
         @Override
-        public boolean onSingleTapUp(MotionEvent e) {
+        public boolean onSingleTapUp(@NonNull MotionEvent e) {
             Log.d(TAG,"onSingleTapUp position " + this.getAdapterPosition());
 
             editListener.editShop(getAdapterPosition());
@@ -162,17 +161,17 @@ public class ShopsAdapter extends
         }
 
         @Override
-        public boolean onScroll(MotionEvent e1, MotionEvent e2, float distanceX, float distanceY) {
+        public boolean onScroll(MotionEvent e1, @NonNull MotionEvent e2, float distanceX, float distanceY) {
             return false;
         }
 
         @Override
-        public void onLongPress(MotionEvent e) {
+        public void onLongPress(@NonNull MotionEvent e) {
             mTouchHelper.startDrag(this);
         }
 
         @Override
-        public boolean onFling(MotionEvent e1, MotionEvent e2, float velocityX, float velocityY) {
+        public boolean onFling(MotionEvent e1, @NonNull MotionEvent e2, float velocityX, float velocityY) {
             return false;
         }
 

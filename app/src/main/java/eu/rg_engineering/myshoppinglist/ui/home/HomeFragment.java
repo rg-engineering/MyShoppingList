@@ -8,7 +8,6 @@ import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
-import android.os.Parcelable;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -24,7 +23,6 @@ import android.widget.Spinner;
 import androidx.annotation.NonNull;
 import androidx.appcompat.widget.SearchView;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.ViewModelProviders;
 import androidx.preference.PreferenceManager;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -68,17 +66,10 @@ public class HomeFragment extends Fragment implements
     //todo mehrere Listen (Namen einstellbar, Button "Liste hinzufügen" -> wie bei todo
 
 
-
-
-
-    private HomeViewModel homeViewModel;
-
-
     ArrayList<ShoppingItem> items;
 
     ArrayList<ShoppingItem> itemsClosed;
 
-    private RecyclerView rvShoppingItems= null;
     private RecyclerView rvShoppingItemsClosed= null;
     private ShoppingItemsAdapter ShoppingItemsAdapter= null;
     private ShoppingItemsAdapter ShoppingItemsClosedAdapter= null;
@@ -88,10 +79,10 @@ public class HomeFragment extends Fragment implements
     private Spinner spinnerShop= null;
     private Spinner spinnerCategories= null;
 
-    private SearchView searchView= null;;
-    private String TAG = "HomeFragment";
+    private SearchView searchView= null;
+    private final String TAG = "HomeFragment";
 
-    private String filename = "ShoppingList";
+    private final String filename = "ShoppingList";
     private final int REQUEST_CODE_EDIT = 101;
 
 
@@ -99,7 +90,7 @@ public class HomeFragment extends Fragment implements
     public void onCreateOptionsMenu(@NonNull Menu menu, @NonNull MenuInflater inflater) {
 
         inflater.inflate(R.menu.main_menu, menu);
-        MenuItem item = null;
+        MenuItem item;
         item = menu.findItem(R.id.action_item_search);
 
         if (item != null) {
@@ -130,20 +121,19 @@ public class HomeFragment extends Fragment implements
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
-        homeViewModel =
-                ViewModelProviders.of(this).get(HomeViewModel.class);
+        //HomeViewModel homeViewModel = ViewModelProviders.of(this).get(HomeViewModel.class);
         View root = inflater.inflate(R.layout.fragment_home, container, false);
 
         try {
             // Lookup the recyclerview in activity layout
-            rvShoppingItems = (RecyclerView) root.findViewById(R.id.rvItems);
-            rvShoppingItemsClosed = (RecyclerView) root.findViewById(R.id.rvItemsClosed);
+            RecyclerView rvShoppingItems = root.findViewById(R.id.rvItems);
+            rvShoppingItemsClosed = root.findViewById(R.id.rvItemsClosed);
             btnAddItem = root.findViewById(R.id.addItem);
             btnShare = root.findViewById(R.id.share);
             btnEnableClosed = root.findViewById(R.id.enable_rvdone);
 
-            spinnerShop = (Spinner) root.findViewById(R.id.filter_shops);
-            spinnerCategories = (Spinner) root.findViewById(R.id.filter_categorie);
+            spinnerShop = root.findViewById(R.id.filter_shops);
+            spinnerCategories = root.findViewById(R.id.filter_categorie);
 
             // Initialize items
             items = ShoppingItem.createItemsList(0);
@@ -166,20 +156,20 @@ public class HomeFragment extends Fragment implements
             rvShoppingItemsClosed.setLayoutManager(new LinearLayoutManager(getActivity()));
             // That's all!
 
-            SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(getActivity());
+            SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(requireActivity());
             String backGroundColor = sharedPreferences.getString("BackgroundColor", "");
             String backGroundImage = sharedPreferences.getString("BackgroundImage", "");
-            Boolean useBackGroundColor = sharedPreferences.getBoolean("useBackgroundColor", false);
+            boolean useBackGroundColor = sharedPreferences.getBoolean("useBackgroundColor", false);
 
             Log.d(TAG, "set background color to " + backGroundColor);
 
-            if (useBackGroundColor && backGroundColor != null && backGroundColor.length() > 1) {
+            if (useBackGroundColor && backGroundColor.length() > 1) {
                 rvShoppingItems.setBackgroundColor(Color.parseColor(backGroundColor));
                 rvShoppingItemsClosed.setBackgroundColor(Color.parseColor(backGroundColor));
-            } else if (!useBackGroundColor && backGroundImage != null && backGroundImage.length() > 1) {
+            } else if (!useBackGroundColor && backGroundImage.length() > 1) {
 
                 try {
-                    InputStream inputStream = getActivity().getContentResolver().openInputStream(Uri.parse(backGroundImage));
+                    InputStream inputStream = requireActivity().getContentResolver().openInputStream(Uri.parse(backGroundImage));
                     Drawable myPic = Drawable.createFromStream(inputStream, backGroundImage);
 
                     rvShoppingItems.setBackground(myPic);
@@ -197,7 +187,7 @@ public class HomeFragment extends Fragment implements
 
             FillSpinners();
         } catch (Exception ex) {
-            Log.e(TAG, "exception in onCreateView " + ex.toString());
+            Log.e(TAG, "exception in onCreateView " + ex);
         }
         return root;
 
@@ -220,35 +210,35 @@ public class HomeFragment extends Fragment implements
                 startActivityForResult(intent, REQUEST_CODE_EDIT);
             } catch (android.content.ActivityNotFoundException ex) {
                 // Toast.makeText(MainActivity.this, "There is no email client installed.", Toast.LENGTH_SHORT).show();
-                Log.e(TAG,"error " + ex.toString());
+                Log.e(TAG,"error " + ex);
             }
         });
     }
 
     private void FillSpinners() {
 
-        SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(getActivity());
+        SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(requireActivity());
         String shops = sharedPreferences.getString("shops", "");
         String categories = sharedPreferences.getString("categories", "");
 
         String[] aShops = shops.split(",");
         String[] aCategories = categories.split(",");
 
-        ArrayList<String> listShops = new ArrayList<String>();
+        ArrayList<String> listShops = new ArrayList<>();
         //todo 'alle' übersetzen
         listShops.add("alle");
         for (String shop:aShops){
             listShops.add(shop);
         }
 
-        ArrayList<String> listCategories = new ArrayList<String>();
+        ArrayList<String> listCategories = new ArrayList<>();
         //todo 'alle' übersetzen
         listCategories.add("alle");
         for (String category:aCategories){
             listCategories.add(category);
         }
 
-        ArrayAdapter<String> adapterShops = new ArrayAdapter<String>(getActivity(), android.R.layout.simple_spinner_item, listShops);
+        ArrayAdapter<String> adapterShops = new ArrayAdapter<>(requireActivity(), android.R.layout.simple_spinner_item, listShops);
         adapterShops.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinnerShop.setAdapter(adapterShops);
         spinnerShop.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
@@ -268,7 +258,7 @@ public class HomeFragment extends Fragment implements
         });
 
 
-        ArrayAdapter<String> adapterCategories = new ArrayAdapter<String>(getActivity(), android.R.layout.simple_spinner_item, listCategories);
+        ArrayAdapter<String> adapterCategories = new ArrayAdapter<>(requireActivity(), android.R.layout.simple_spinner_item, listCategories);
         adapterCategories.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinnerCategories.setAdapter(adapterCategories);
         spinnerCategories.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
@@ -302,12 +292,12 @@ public class HomeFragment extends Fragment implements
         //emailIntent.setData(Uri.parse("mailto:"));
         //emailIntent.setType("text/plain");
 
-        SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(getActivity());
+        SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(requireActivity());
         String email_receiver = sharedPreferences.getString("emailTo", "");
 
 
-        if (email_receiver.length() > 0) {
-            String email_content = getResources().getString(R.string.email_start) + System.getProperty("line.separator");
+        if (!email_receiver.isEmpty()) {
+            String email_content = getResources().getString(R.string.email_start) + System.lineSeparator();
 
             email_content += ShoppingItemsAdapter.GetSerializedData();
 
@@ -317,8 +307,9 @@ public class HomeFragment extends Fragment implements
                 email_content += item.Serialize();
             }
             */
-            emailIntent.setData(Uri.parse("mailto:"));
             emailIntent.setType("text/plain");
+            emailIntent.setData(Uri.parse("mailto:"));
+
             emailIntent.putExtra(Intent.EXTRA_EMAIL, new String[]{email_receiver});
             emailIntent.putExtra(Intent.EXTRA_CC, CC);
             emailIntent.putExtra(Intent.EXTRA_SUBJECT, "shoppinglist");
@@ -332,7 +323,7 @@ public class HomeFragment extends Fragment implements
 
             } catch (android.content.ActivityNotFoundException ex) {
                 // Toast.makeText(MainActivity.this, "There is no email client installed.", Toast.LENGTH_SHORT).show();
-                Log.e(TAG,"There is no email client installed. " + ex.toString());
+                Log.e(TAG,"There is no email client installed. " + ex);
             }
         }
     }
@@ -344,10 +335,9 @@ public class HomeFragment extends Fragment implements
 
         Log.i(TAG, "Share shopping list");
 
-        String[] CC = {""};
         Intent shareIntent = new Intent(Intent.ACTION_SEND);
 
-        String share_content = getResources().getString(R.string.whatsapp_start)  + System.getProperty("line.separator");
+        String share_content = getResources().getString(R.string.whatsapp_start)  + System.lineSeparator();
 
         share_content += ShoppingItemsAdapter.GetSerializedData();
 
@@ -368,21 +358,20 @@ public class HomeFragment extends Fragment implements
 
         } catch (android.content.ActivityNotFoundException ex) {
             // Toast.makeText(MainActivity.this, "There is no email client installed.", Toast.LENGTH_SHORT).show();
-            Log.e(TAG,"error. " + ex.toString());
+            Log.e(TAG,"error. " + ex);
         }
     }
 
 
     private String AddDisclaimer() {
-        String sRet = System.getProperty("line.separator") + "sent by myShoppingList by rg-engineering" + System.getProperty("line.separator");
 
-        return sRet;
+        return System.lineSeparator() + "sent by myShoppingList by rg-engineering" + System.lineSeparator();
     }
 
     private void setShareButtonListener() {
         btnShare.setOnClickListener(e -> {
 
-            SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(getActivity());
+            SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(requireActivity());
             String shareApp = sharedPreferences.getString("share", "");
 
             if (shareApp.compareTo("whatsapp")==0) {
@@ -425,7 +414,7 @@ public class HomeFragment extends Fragment implements
         Intent intent = new Intent(getActivity(), EditShopitemActivity.class);
         intent.putExtra(Constants.ITEM_INTENT_EDIT, true);
         intent.putExtra(Constants.ITEM_INTENT_INDEX, index);
-        intent.putExtra(Constants.ITEM_INTENT_OBJECT, (Parcelable) item);
+        intent.putExtra(Constants.ITEM_INTENT_OBJECT, item);
         startActivityForResult(intent, REQUEST_CODE_EDIT);
     }
 
@@ -444,11 +433,14 @@ public class HomeFragment extends Fragment implements
                     if(index == -1){
                         return;
                     }
-                    ShoppingItemsAdapter.ChangeItem(index, item);
-
-                }else{
+                    if (item!=null){
+                        ShoppingItemsAdapter.ChangeItem(index, item);
+                    }
+                }else {
                     //items.add(item);
-                    ShoppingItemsAdapter.AddItem(item);
+                    if (item != null) {
+                        ShoppingItemsAdapter.AddItem(item);
+                    }
                 }
                 ShoppingItemsAdapter.notifyDataSetChanged();
 
@@ -487,7 +479,7 @@ public class HomeFragment extends Fragment implements
 
     public void SaveData() {
         Log.d(TAG,"save date ");
-        String Contents = "";
+        StringBuilder Contents = new StringBuilder();
         try {
 
             //File oriFile = new File(getFilesDir(), filename);
@@ -495,29 +487,29 @@ public class HomeFragment extends Fragment implements
             //OutputStream outStream = new FileOutputStream(oriFile);
 
             for (int i =0; i< items.size(); i++) {
-                Contents += items.get(i).Serialize(true);
+                Contents.append(items.get(i).Serialize(true));
             }
 
             for (int i =0; i< itemsClosed.size(); i++) {
-                Contents += itemsClosed.get(i).Serialize(true);
+                Contents.append(itemsClosed.get(i).Serialize(true));
             }
-            writeToFile(Contents,filename);
+            writeToFile(Contents.toString(),filename);
 
         }
         catch (Exception ex){
-            Log.e(TAG,"exception in save file " + ex.toString());
+            Log.e(TAG,"exception in save file " + ex);
         }
     }
 
 
     private void writeToFile(String data,String filename) {
         try {
-            OutputStreamWriter outputStreamWriter = new OutputStreamWriter(getActivity().openFileOutput(filename, Context.MODE_PRIVATE));
+            OutputStreamWriter outputStreamWriter = new OutputStreamWriter(requireActivity().openFileOutput(filename, Context.MODE_PRIVATE));
             outputStreamWriter.write(data);
             outputStreamWriter.close();
         }
         catch (IOException e) {
-            Log.e("Exception", "File write failed: " + e.toString());
+            Log.e("Exception", "File write failed: " + e);
         }
 
 
@@ -528,12 +520,12 @@ public class HomeFragment extends Fragment implements
         String ret = "";
 
         try {
-            InputStream inputStream = getActivity().openFileInput(filename);
+            InputStream inputStream = requireActivity().openFileInput(filename);
 
             if ( inputStream != null ) {
                 InputStreamReader inputStreamReader = new InputStreamReader(inputStream);
                 BufferedReader bufferedReader = new BufferedReader(inputStreamReader);
-                String receiveString = "";
+                String receiveString;
                 //StringBuilder stringBuilder = new StringBuilder();
 
                 while ( (receiveString = bufferedReader.readLine()) != null ) {
@@ -554,9 +546,9 @@ public class HomeFragment extends Fragment implements
             }
         }
         catch (FileNotFoundException e) {
-            Log.e(TAG, "File not found: " + e.toString());
+            Log.e(TAG, "File not found: " + e);
         } catch (IOException e) {
-            Log.e(TAG, "Can not read file: " + e.toString());
+            Log.e(TAG, "Can not read file: " + e);
         }
 
 
@@ -570,23 +562,31 @@ public class HomeFragment extends Fragment implements
         SaveData();
 
         if (pos>-1) {
-            ShoppingItem item;
+            ShoppingItem item = null;
             if (newValue) {
-                item = items.get(pos);
+                if (pos < items.size()) {
+                    item = items.get(pos);
+                }
             } else {
-                item = itemsClosed.get(pos);
+                if (pos < itemsClosed.size()) {
+                    item = itemsClosed.get(pos);
+                }
             }
 
-            if (item.getIsClosed()) {
-                Log.d(TAG, "move from items to itemsClosed " + item.getName() + " size before " + items.size() + " / " + itemsClosed.size());
-                itemsClosed.add(item);
-                items.remove(item);
-                Log.d(TAG, "move from items to itemsClosed " + item.getName() + " size after " + items.size() + " / " + itemsClosed.size());
+            if (item != null) {
+                if (item.getIsClosed()) {
+                    Log.d(TAG, "move from items to itemsClosed " + item.getName() + " size before " + items.size() + " / " + itemsClosed.size());
+                    itemsClosed.add(item);
+                    items.remove(item);
+                    Log.d(TAG, "move from items to itemsClosed " + item.getName() + " size after " + items.size() + " / " + itemsClosed.size());
+                } else {
+                    Log.d(TAG, "move from itemsClosed to items " + item.getName() + " size before " + items.size() + " / " + itemsClosed.size());
+                    items.add(item);
+                    itemsClosed.remove(item);
+                    Log.d(TAG, "move from items to itemsClosed " + item.getName() + " size after " + items.size() + " / " + itemsClosed.size());
+                }
             } else {
-                Log.d(TAG, "move from itemsClosed to items " + item.getName()+ " size before " + items.size() + " / " + itemsClosed.size());
-                items.add(item);
-                itemsClosed.remove(item);
-                Log.d(TAG, "move from items to itemsClosed " + item.getName() + " size after " + items.size() + " / " + itemsClosed.size());
+                Log.e(TAG, "item on " + pos + "is null");
             }
         }
 

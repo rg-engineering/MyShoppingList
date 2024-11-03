@@ -25,13 +25,12 @@ public class CategoriesAdapter extends
         ItemTouchHelperAdapter,
         OnEditCategoryListener1 {
 
-    private  String TAG = "CategoriesAdapter";
     // Store a member variable for the contacts
-    private List<Category> mCategories;
+    private final List<Category> mCategories;
     private ItemTouchHelper mTouchHelper;
 
-    private OnEditCategoryListener editCategoryListener;
-    private OnDeleteCategoryListener deleteCategoryListener;
+    private final OnEditCategoryListener editCategoryListener;
+    private final OnDeleteCategoryListener deleteCategoryListener;
 
     // Pass in the contact array into the constructor
     public CategoriesAdapter(List<Category> categories, OnEditCategoryListener editCategoryListener, OnDeleteCategoryListener deleteCategoryListener) {
@@ -51,8 +50,7 @@ public class CategoriesAdapter extends
         View contactView = inflater.inflate(R.layout.category, parent, false);
 
         // Return a new holder instance
-        CategoriesAdapter.ViewHolder viewHolder = new CategoriesAdapter.ViewHolder(contactView,this);
-        return viewHolder;
+        return new ViewHolder(contactView, this);
     }
 
     @Override
@@ -94,7 +92,7 @@ public class CategoriesAdapter extends
         mCategories.remove(position);
         notifyItemRemoved(position);
         //just inform parent class
-        deleteCategoryListener.CategoryDeleted();;
+        deleteCategoryListener.CategoryDeleted();
     }
 
 
@@ -120,7 +118,7 @@ public class CategoriesAdapter extends
         public TextView nameTextView;
 
 
-        private OnEditCategoryListener1 editListener;
+        private final OnEditCategoryListener1 editListener;
         GestureDetector mGestureDetector;
 
         // We also create a constructor that accepts the entire item row
@@ -130,7 +128,7 @@ public class CategoriesAdapter extends
             // to access the context from any ViewHolder instance.
             super(itemView);
 
-            nameTextView = (TextView) itemView.findViewById(R.id.category_name);
+            nameTextView = itemView.findViewById(R.id.category_name);
 
 
 
@@ -142,17 +140,18 @@ public class CategoriesAdapter extends
         }
 
         @Override
-        public boolean onDown(MotionEvent e) {
+        public boolean onDown(@NonNull MotionEvent e) {
             return false;
         }
 
         @Override
-        public void onShowPress(MotionEvent e) {
+        public void onShowPress(@NonNull MotionEvent e) {
 
         }
 
         @Override
-        public boolean onSingleTapUp(MotionEvent e) {
+        public boolean onSingleTapUp(@NonNull MotionEvent e) {
+            String TAG = "CategoriesAdapter";
             Log.d(TAG,"onSingleTapUp position " + this.getAdapterPosition());
 
             editListener.editCategory(getAdapterPosition());
@@ -160,17 +159,17 @@ public class CategoriesAdapter extends
         }
 
         @Override
-        public boolean onScroll(MotionEvent e1, MotionEvent e2, float distanceX, float distanceY) {
+        public boolean onScroll(MotionEvent e1, @NonNull MotionEvent e2, float distanceX, float distanceY) {
             return false;
         }
 
         @Override
-        public void onLongPress(MotionEvent e) {
+        public void onLongPress(@NonNull MotionEvent e) {
             mTouchHelper.startDrag(this);
         }
 
         @Override
-        public boolean onFling(MotionEvent e1, MotionEvent e2, float velocityX, float velocityY) {
+        public boolean onFling(MotionEvent e1, @NonNull MotionEvent e2, float velocityX, float velocityY) {
             return false;
         }
 

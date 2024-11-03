@@ -4,7 +4,6 @@ import android.os.Parcel;
 import android.os.Parcelable;
 
 import java.util.ArrayList;
-import java.util.Date;
 
 public class Category implements Parcelable {
 
@@ -12,7 +11,7 @@ public class Category implements Parcelable {
 
 
 
-    private String TAG = "Category";
+    //private final String TAG = "Category";
 
     public Category(String name, String dummy) {
         mName = name;
@@ -59,10 +58,10 @@ public class Category implements Parcelable {
 
 
 
-    private static int lastItemId = 0;
+    //private static final int lastItemId = 0;
 
     public static ArrayList<Category> createCategories(int numItems) {
-        ArrayList<Category> categories = new ArrayList<Category>();
+        ArrayList<Category> categories = new ArrayList<>();
 
 
         for (int i = 1; i <= numItems; i++) {
@@ -73,7 +72,7 @@ public class Category implements Parcelable {
     }
 
     public String Serialize(){
-        return mName +System.getProperty("line.separator");
+        return mName + System.lineSeparator();
     }
 
     @Override

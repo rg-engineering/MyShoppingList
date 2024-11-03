@@ -16,7 +16,7 @@ import static android.app.Activity.RESULT_OK;
 
 public class SettingsFragment extends PreferenceFragmentCompat {
 
-    private static int SELECT_IMAGE = 1;
+    private static final int SELECT_IMAGE = 1;
 
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
@@ -24,7 +24,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 
 
 
-        Preference backgroundImageFilePicker = (Preference) findPreference("BackgroundImage");
+        Preference backgroundImageFilePicker = findPreference("BackgroundImage");
         backgroundImageFilePicker.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
             @Override
             public boolean onPreferenceClick(Preference preference) {
@@ -45,13 +45,13 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         super.onActivityResult(requestCode, resultCode, data);
 
         if (resultCode == RESULT_OK) {
-            if (requestCode == SELECT_IMAGE) {
+            if (requestCode == SELECT_IMAGE && data != null) {
 
                 Uri selectedImageURI = data.getData();
-                SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(getActivity());
+                SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(requireActivity());
                 SharedPreferences.Editor editor = sharedPreferences.edit();
                 editor.putString("BackgroundImage", selectedImageURI.toString());
-                editor.commit();
+                editor.apply();
             }
         }
     }

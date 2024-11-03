@@ -21,7 +21,7 @@ import java.util.Date;
 
 public class EditShopitemActivity extends AppCompatActivity {
 
-    private String TAG = "EditShopitem";
+    private final String TAG = "EditShopitem";
 
     private EditText editTextItemName;
     private EditText editTextItemCount;
@@ -122,7 +122,7 @@ public class EditShopitemActivity extends AppCompatActivity {
         String[] aCategories = categories.split(",");
         String[] aUnits = units.split(",");
 
-        ArrayList<String> listShops = new ArrayList<String>();
+        ArrayList<String> listShops = new ArrayList<>();
         //todo 'egal' übersetzen
         listShops.add("egal");
         int idx=1;
@@ -135,7 +135,7 @@ public class EditShopitemActivity extends AppCompatActivity {
             idx++;
         }
 
-        ArrayList<String> listCategories = new ArrayList<String>();
+        ArrayList<String> listCategories = new ArrayList<>();
         //todo 'egal' übersetzen
         listCategories.add("egal");
         int idxSelectedCategory=0;
@@ -148,7 +148,7 @@ public class EditShopitemActivity extends AppCompatActivity {
             idx++;
         }
 
-        ArrayList<String> listUnits = new ArrayList<String>();
+        ArrayList<String> listUnits = new ArrayList<>();
 
         int idxSelectedUnit=0;
         idx=0;
@@ -160,7 +160,7 @@ public class EditShopitemActivity extends AppCompatActivity {
             idx++;
         }
 
-        ArrayAdapter<String> adapterShops = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, listShops);
+        ArrayAdapter<String> adapterShops = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, listShops);
         adapterShops.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         selectItemShop.setAdapter(adapterShops);
         selectItemShop.setSelection(idxSelectedShop);
@@ -177,7 +177,7 @@ public class EditShopitemActivity extends AppCompatActivity {
                 Log.d(TAG, "spinnerShop nothing selected ");
             }
         });
-        ArrayAdapter<String> adapterCategories = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, listCategories);
+        ArrayAdapter<String> adapterCategories = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, listCategories);
         adapterCategories.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         SelectItemCategory.setAdapter(adapterCategories);
         SelectItemCategory.setSelection(idxSelectedCategory);
@@ -195,7 +195,7 @@ public class EditShopitemActivity extends AppCompatActivity {
             }
         });
 
-        ArrayAdapter<String> adapterUnits = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, listUnits);
+        ArrayAdapter<String> adapterUnits = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, listUnits);
         adapterUnits.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         SelectItemUnit.setAdapter(adapterUnits);
         SelectItemUnit.setSelection(idxSelectedUnit);

@@ -6,7 +6,7 @@ import androidx.lifecycle.ViewModel;
 
 public class CategoriesViewModel extends ViewModel {
 
-    private MutableLiveData<String> mText;
+    private final MutableLiveData<String> mText;
 
     public CategoriesViewModel() {
         mText = new MutableLiveData<>();

@@ -4,7 +4,6 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
-import android.os.Parcelable;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -12,7 +11,6 @@ import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.ViewModelProviders;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -29,7 +27,6 @@ import java.util.ArrayList;
 
 import eu.rg_engineering.myshoppinglist.Constants;
 import eu.rg_engineering.myshoppinglist.EditShopActivity;
-import eu.rg_engineering.myshoppinglist.EditShopitemActivity;
 import eu.rg_engineering.myshoppinglist.R;
 import eu.rg_engineering.myshoppinglist.Shop;
 import eu.rg_engineering.myshoppinglist.ShopsAdapter;
@@ -41,13 +38,11 @@ public class ShopsFragment extends Fragment implements
         OnEditShopListener,
         OnDeleteShopListener {
 
-    private ShopsViewModel shopsViewModel;
     ArrayList<Shop> shops;
-    private RecyclerView rvShops;
     private ShopsAdapter ShopsAdapter;
     private FloatingActionButton btnAddShop;
-    private String TAG = "ShopsFragment";
-    private String filename = "Shops";
+    private final String TAG = "ShopsFragment";
+    private final String filename = "Shops";
 
     private final int REQUEST_CODE_EDIT = 101;
 
@@ -73,11 +68,10 @@ public class ShopsFragment extends Fragment implements
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
-        shopsViewModel =
-                ViewModelProviders.of(this).get(ShopsViewModel.class);
+        //ShopsViewModel shopsViewModel = ViewModelProviders.of(this).get(ShopsViewModel.class);
         View root = inflater.inflate(R.layout.fragment_shops, container, false);
 
-        rvShops = (RecyclerView) root.findViewById(R.id.rvShops);
+        RecyclerView rvShops = root.findViewById(R.id.rvShops);
         btnAddShop = root.findViewById(R.id.addShop);
 
 // Initialize items
@@ -110,7 +104,7 @@ public class ShopsFragment extends Fragment implements
                 startActivityForResult(intent, REQUEST_CODE_EDIT);
             } catch (android.content.ActivityNotFoundException ex) {
                 // Toast.makeText(MainActivity.this, "There is no email client installed.", Toast.LENGTH_SHORT).show();
-                Log.e(TAG,"error " + ex.toString());
+                Log.e(TAG,"error " + ex);
             }
         });
     }
@@ -119,11 +113,11 @@ public class ShopsFragment extends Fragment implements
         Intent intent = new Intent(getActivity(), EditShopActivity.class);
         intent.putExtra(Constants.SHOP_INTENT_EDIT, true);
         intent.putExtra(Constants.SHOP_INTENT_INDEX, index);
-        intent.putExtra(Constants.SHOP_INTENT_OBJECT, (Parcelable) shop);
+        intent.putExtra(Constants.SHOP_INTENT_OBJECT, shop);
         startActivityForResult(intent, REQUEST_CODE_EDIT);
     }
     private void SaveData() {
-        String Contents = "";
+        StringBuilder Contents = new StringBuilder();
         try {
 
             //File oriFile = new File(getFilesDir(), filename);
@@ -131,14 +125,14 @@ public class ShopsFragment extends Fragment implements
             //OutputStream outStream = new FileOutputStream(oriFile);
 
             for (Shop shop:shops) {
-                Contents += shop.Serialize();
+                Contents.append(shop.Serialize());
             }
 
-            writeToFile(Contents,filename);
+            writeToFile(Contents.toString(),filename);
 
         }
         catch (Exception ex){
-            Log.d(TAG,"exception in read file " + ex.toString());
+            Log.d(TAG,"exception in read file " + ex);
         }
 
         SendData2Shoppinglist();
@@ -154,13 +148,13 @@ public class ShopsFragment extends Fragment implements
     {
         Log.d(TAG, "sending data ");
 
-        String msg ="";
+        StringBuilder msg = new StringBuilder();
         for (Shop shop:shops) {
-            msg += shop.getName();
-            msg += ";";
+            msg.append(shop.getName());
+            msg.append(";");
         }
 
-        mCommunication.messageFromShopFragment(msg);
+        mCommunication.messageFromShopFragment(msg.toString());
     }
 
 
@@ -171,7 +165,7 @@ public class ShopsFragment extends Fragment implements
             outputStreamWriter.close();
         }
         catch (IOException e) {
-            Log.e("Exception", "File write failed: " + e.toString());
+            Log.e("Exception", "File write failed: " + e);
         }
 
 
@@ -187,7 +181,7 @@ public class ShopsFragment extends Fragment implements
             if ( inputStream != null ) {
                 InputStreamReader inputStreamReader = new InputStreamReader(inputStream);
                 BufferedReader bufferedReader = new BufferedReader(inputStreamReader);
-                String receiveString = "";
+                String receiveString;
                 //StringBuilder stringBuilder = new StringBuilder();
 
                 while ( (receiveString = bufferedReader.readLine()) != null ) {
@@ -202,9 +196,9 @@ public class ShopsFragment extends Fragment implements
             }
         }
         catch (FileNotFoundException e) {
-            Log.e(TAG, "File not found: " + e.toString());
+            Log.e(TAG, "File not found: " + e);
         } catch (IOException e) {
-            Log.e(TAG, "Can not read file: " + e.toString());
+            Log.e(TAG, "Can not read file: " + e);
         }
 
 

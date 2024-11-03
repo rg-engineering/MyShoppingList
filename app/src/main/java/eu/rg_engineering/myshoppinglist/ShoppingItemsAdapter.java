@@ -36,16 +36,16 @@ public class ShoppingItemsAdapter extends
         OnEditShopitemListener1
 {
 
-    private  String TAG = "ShoppingItemsAdapter";
+    private final String TAG = "ShoppingItemsAdapter";
 
-    private List<ShoppingItem> mItems;
-    private List<ShoppingItem> mItemsAll;
+    private final List<ShoppingItem> mItems;
+    private final List<ShoppingItem> mItemsAll;
 
     private ItemTouchHelper mTouchHelper;
 
-    private OnEditShopitemListener editListener;
-    private OnDeleteShopitemListener deleteListener;
-    private OnChangeShopitemListener changeListener;
+    private final OnEditShopitemListener editListener;
+    private final OnDeleteShopitemListener deleteListener;
+    private final OnChangeShopitemListener changeListener;
 
 
     private int mFilterIdx=0;
@@ -66,11 +66,8 @@ public class ShoppingItemsAdapter extends
     public void UpdateData(){
 
         mItems.clear();
-        for (ShoppingItem item:mItemsAll) {
-
-            //todo filter beachten???
-            mItems.add(item);
-        }
+        //todo filter beachten???
+        mItems.addAll(mItemsAll);
     }
 
     @NonNull
@@ -83,8 +80,7 @@ public class ShoppingItemsAdapter extends
         View itemView = inflater.inflate(R.layout.shopping_item, parent, false);
 
         // Return a new holder instance
-        ViewHolder viewHolder = new ViewHolder(itemView,this);
-        return viewHolder;
+        return new ViewHolder(itemView, this);
     }
 
     @Override
@@ -121,12 +117,7 @@ public class ShoppingItemsAdapter extends
                 Log.d(TAG, "clicked 111 " + position);
 
                 boolean newValue;
-                if (mItems.get(position).getIsClosed()){
-                    newValue=false;
-                }
-                else {
-                    newValue=true;
-                }
+                newValue= !mItems.get(position).getIsClosed();
                 cbisClosed.setChecked(newValue);
                 mItems.get(position).setIsClosed(newValue);
                 int pos= FindItemInList(mItemsAll,mItems.get(position).getId());
@@ -225,7 +216,7 @@ public class ShoppingItemsAdapter extends
     public Filter getFilter() {
         Log.d(TAG,"getFilter #" + mFilterIdx );
 
-        Filter oRet = null;
+        Filter oRet;
 
         switch (mFilterIdx)
         {
@@ -261,7 +252,7 @@ public class ShoppingItemsAdapter extends
 
             } else {
 
-                Log.d(TAG,"filter set " + constraint.toString() + " " + mItemsAll.size() );
+                Log.d(TAG,"filter set " + constraint + " " + mItemsAll.size() );
                 
 
                 for (ShoppingItem item:mItemsAll) {
@@ -303,7 +294,7 @@ public class ShoppingItemsAdapter extends
 
             } else {
 
-                Log.d(TAG, "filter set " + constraint.toString() + " " + mItemsAll.size());
+                Log.d(TAG, "filter set " + constraint + " " + mItemsAll.size());
 
                 for (ShoppingItem item : mItemsAll) {
 
@@ -343,7 +334,7 @@ public class ShoppingItemsAdapter extends
 
             } else {
 
-                Log.d(TAG, "filter set " + constraint.toString() + " " + mItemsAll.size());
+                Log.d(TAG, "filter set " + constraint + " " + mItemsAll.size());
 
                 for (ShoppingItem item : mItemsAll) {
 
@@ -447,7 +438,7 @@ public class ShoppingItemsAdapter extends
         public TextView categoryTextView;
         public CheckBox isClosed;
 
-        private OnEditShopitemListener1 editListener;
+        private final OnEditShopitemListener1 editListener;
         GestureDetector mGestureDetector;
 
         // We also create a constructor that accepts the entire item row
@@ -457,12 +448,12 @@ public class ShoppingItemsAdapter extends
             // to access the context from any ViewHolder instance.
             super(itemView);
 
-            nameTextView = (TextView) itemView.findViewById(R.id.item_name);
-            countTextView = (TextView) itemView.findViewById(R.id.item_count);
-            unitTextView = (TextView) itemView.findViewById(R.id.item_unit);
-            shopTextView = (TextView) itemView.findViewById(R.id.item_shop);
-            categoryTextView = (TextView) itemView.findViewById(R.id.item_category);
-            isClosed = (CheckBox) itemView.findViewById((R.id.cbDone));
+            nameTextView = itemView.findViewById(R.id.item_name);
+            countTextView = itemView.findViewById(R.id.item_count);
+            unitTextView = itemView.findViewById(R.id.item_unit);
+            shopTextView = itemView.findViewById(R.id.item_shop);
+            categoryTextView = itemView.findViewById(R.id.item_category);
+            isClosed = itemView.findViewById((R.id.cbDone));
 
             mGestureDetector = new GestureDetector(itemView.getContext(),this);
 
@@ -472,17 +463,17 @@ public class ShoppingItemsAdapter extends
         }
 
         @Override
-        public boolean onDown(MotionEvent e) {
+        public boolean onDown(@NonNull MotionEvent e) {
             return false;
         }
 
         @Override
-        public void onShowPress(MotionEvent e) {
+        public void onShowPress(@NonNull MotionEvent e) {
 
         }
 
         @Override
-        public boolean onSingleTapUp(MotionEvent e) {
+        public boolean onSingleTapUp(@NonNull MotionEvent e) {
             Log.d(TAG,"onSingleTapUp position " + this.getAdapterPosition());
 
             if (editListener!=null) {
@@ -492,19 +483,19 @@ public class ShoppingItemsAdapter extends
         }
 
         @Override
-        public boolean onScroll(MotionEvent e1, MotionEvent e2, float distanceX, float distanceY) {
+        public boolean onScroll(MotionEvent e1, @NonNull MotionEvent e2, float distanceX, float distanceY) {
             return false;
         }
 
         @Override
-        public void onLongPress(MotionEvent e) {
+        public void onLongPress(@NonNull MotionEvent e) {
             if (mTouchHelper!=null) {
                 mTouchHelper.startDrag(this);
             }
         }
 
         @Override
-        public boolean onFling(MotionEvent e1, MotionEvent e2, float velocityX, float velocityY) {
+        public boolean onFling(MotionEvent e1, @NonNull MotionEvent e2, float velocityX, float velocityY) {
             return false;
         }
 
@@ -519,12 +510,12 @@ public class ShoppingItemsAdapter extends
 
     public String GetSerializedData()
     {
-        String sRet="";
+        StringBuilder sRet= new StringBuilder();
 
         for (int i =0; i< mItems.size(); i++) {
-            sRet += mItems.get(i).Serialize2();
+            sRet.append(mItems.get(i).Serialize2());
         }
-        return sRet;
+        return sRet.toString();
     }
 
     public void ChangeItem(int index, ShoppingItem item)
@@ -571,7 +562,7 @@ public class ShoppingItemsAdapter extends
             }
         }
         catch (Exception ex){
-            Log.e(TAG, "exception in FindItemInList " + ex.toString());
+            Log.e(TAG, "exception in FindItemInList " + ex);
         }
         return nRet;
     }

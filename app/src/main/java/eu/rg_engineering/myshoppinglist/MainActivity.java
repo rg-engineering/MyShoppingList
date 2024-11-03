@@ -21,7 +21,6 @@ import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
-import java.util.List;
 
 import eu.rg_engineering.myshoppinglist.ui.categories.CategoriesFragment;
 import eu.rg_engineering.myshoppinglist.ui.home.HomeFragment;
@@ -40,7 +39,7 @@ public class MainActivity extends AppCompatActivity implements
 
     private AppBarConfiguration mAppBarConfiguration;
 
-    private String TAG = "Main";
+    private final String TAG = "Main";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -72,10 +71,12 @@ public class MainActivity extends AppCompatActivity implements
         } catch (PackageManager.NameNotFoundException e) {
             Log.e(TAG, "exception in onCreate " + e.getMessage());
         }
-        String Version = packageinfo.versionName.toString();
-
+        String Version="unknown";
+        if (packageinfo!=null) {
+            Version = packageinfo.versionName;
+        }
         View header = navigationView.getHeaderView(0);
-        TextView text = (TextView) header.findViewById(R.id.VersionView);
+        TextView text = header.findViewById(R.id.VersionView);
         text.setText(Version);
 
 
@@ -108,17 +109,17 @@ public class MainActivity extends AppCompatActivity implements
 
         HomeFragment homeFragment = null;
         FragmentManager manager = getSupportFragmentManager();
-        if (manager != null) {
-            Fragment mainFragment = (Fragment) manager.findFragmentById(R.id.nav_host_fragment);
+        //if (manager != null) {
+            Fragment mainFragment = manager.findFragmentById(R.id.nav_host_fragment);
             if (mainFragment != null) {
                 FragmentManager subManager = mainFragment.getChildFragmentManager();
-                if (subManager != null) {
+                //if (subManager != null) {
 
-                    List<Fragment> allFrag = subManager.getFragments();
+                    //List<Fragment> allFrag = subManager.getFragments();
                      homeFragment = (HomeFragment) subManager.findFragmentById(R.id.nav_home);
-                }
+                //}
             }
-        }
+        //}
         return homeFragment;
     }
 

@@ -12,7 +12,6 @@ import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.ViewModelProviders;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -26,6 +25,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.util.ArrayList;
+import java.util.Objects;
 
 import eu.rg_engineering.myshoppinglist.CategoriesAdapter;
 import eu.rg_engineering.myshoppinglist.Category;
@@ -40,13 +40,11 @@ public class CategoriesFragment extends Fragment implements
         OnEditCategoryListener,
         OnDeleteCategoryListener {
 
-    private CategoriesViewModel categoriesViewModel;
     ArrayList<Category> categories;
-    private RecyclerView rvCategories;
     private CategoriesAdapter CategoriesAdapter;
     private FloatingActionButton btnAddCategorie;
-    private String TAG = "CategoriesFragment";
-    private String filename = "Categories";
+    private final String TAG = "CategoriesFragment";
+    private final String filename = "Categories";
 
     private final int REQUEST_CODE_EDIT = 101;
 
@@ -58,7 +56,7 @@ public class CategoriesFragment extends Fragment implements
         void messageFromCategoryFragment(String msg);
     }
     @Override
-    public void onAttach(Context context) {
+    public void onAttach(@NonNull Context context) {
         super.onAttach(context);
         mCommunication = (CategoriesFragment.CategoryFragmentListener) context;
     }
@@ -70,11 +68,10 @@ public class CategoriesFragment extends Fragment implements
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
-        categoriesViewModel =
-                ViewModelProviders.of(this).get(CategoriesViewModel.class);
+        //CategoriesViewModel categoriesViewModel = ViewModelProviders.of(this).get(CategoriesViewModel.class);
         View root = inflater.inflate(R.layout.fragment_categories, container, false);
 
-        rvCategories = (RecyclerView) root.findViewById(R.id.rvCategories);
+        RecyclerView rvCategories = root.findViewById(R.id.rvCategories);
         btnAddCategorie = root.findViewById(R.id.addCategorie);
 
 // Initialize items
@@ -106,7 +103,7 @@ public class CategoriesFragment extends Fragment implements
                 startActivityForResult(intent, REQUEST_CODE_EDIT);
             } catch (android.content.ActivityNotFoundException ex) {
                 // Toast.makeText(MainActivity.this, "There is no email client installed.", Toast.LENGTH_SHORT).show();
-                Log.e(TAG,"error " + ex.toString());
+                Log.e(TAG,"error " + ex);
             }
         });
     }
@@ -116,13 +113,13 @@ public class CategoriesFragment extends Fragment implements
         Intent intent = new Intent(getActivity(), EditCategoryActivity.class);
         intent.putExtra(Constants.CATEGORY_INTENT_EDIT, true);
         intent.putExtra(Constants.CATEGORY_INTENT_INDEX, index);
-        intent.putExtra(Constants.CATEGORY_INTENT_OBJECT, (Parcelable) category);
+        intent.putExtra(Constants.CATEGORY_INTENT_OBJECT, category);
         startActivityForResult(intent, REQUEST_CODE_EDIT);
     }
 
 
     private void SaveData() {
-        String Contents = "";
+        StringBuilder Contents = new StringBuilder();
         try {
 
             //File oriFile = new File(getFilesDir(), filename);
@@ -130,14 +127,14 @@ public class CategoriesFragment extends Fragment implements
             //OutputStream outStream = new FileOutputStream(oriFile);
 
             for (Category category:categories) {
-                Contents += category.Serialize();
+                Contents.append(category.Serialize());
             }
 
-            writeToFile(Contents,filename);
+            writeToFile(Contents.toString(),filename);
 
         }
         catch (Exception ex){
-            Log.d(TAG,"exception in read file " + ex.toString());
+            Log.d(TAG,"exception in read file " + ex);
         }
         SendData2Shoppinglist();
     }
@@ -154,23 +151,23 @@ public class CategoriesFragment extends Fragment implements
     {
         Log.d(TAG, "sending data ");
 
-        String msg ="";
+        StringBuilder msg = new StringBuilder();
         for (Category category:categories) {
-            msg += category.getName();
-            msg += ";";
+            msg.append(category.getName());
+            msg.append(";");
         }
 
-        mCommunication.messageFromCategoryFragment(msg);
+        mCommunication.messageFromCategoryFragment(msg.toString());
     }
 
     private void writeToFile(String data,String filename) {
         try {
-            OutputStreamWriter outputStreamWriter = new OutputStreamWriter(getActivity().openFileOutput(filename, Context.MODE_PRIVATE));
+            OutputStreamWriter outputStreamWriter = new OutputStreamWriter(requireActivity().openFileOutput(filename, Context.MODE_PRIVATE));
             outputStreamWriter.write(data);
             outputStreamWriter.close();
         }
         catch (IOException e) {
-            Log.e("Exception", "File write failed: " + e.toString());
+            Log.e("Exception", "File write failed: " + e);
         }
 
 
@@ -181,12 +178,12 @@ public class CategoriesFragment extends Fragment implements
         String ret = "";
 
         try {
-            InputStream inputStream = getActivity().openFileInput(filename);
+            InputStream inputStream = requireActivity().openFileInput(filename);
 
             if ( inputStream != null ) {
                 InputStreamReader inputStreamReader = new InputStreamReader(inputStream);
                 BufferedReader bufferedReader = new BufferedReader(inputStreamReader);
-                String receiveString = "";
+                String receiveString;
                 //StringBuilder stringBuilder = new StringBuilder();
 
                 while ( (receiveString = bufferedReader.readLine()) != null ) {
@@ -201,9 +198,9 @@ public class CategoriesFragment extends Fragment implements
             }
         }
         catch (FileNotFoundException e) {
-            Log.e(TAG, "File not found: " + e.toString());
+            Log.e(TAG, "File not found: " + e);
         } catch (IOException e) {
-            Log.e(TAG, "Can not read file: " + e.toString());
+            Log.e(TAG, "Can not read file: " + e);
         }
 
 
