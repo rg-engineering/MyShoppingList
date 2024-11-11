@@ -11,6 +11,7 @@ import android.widget.CheckBox;
 import android.widget.Filter;
 import android.widget.Filterable;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 
@@ -21,6 +22,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
+import eu.rg_engineering.myshoppinglist.ui.shops.ShopsFragment;
 import eu.rg_engineering.myshoppinglist.utils.ItemTouchHelperAdapter;
 import eu.rg_engineering.myshoppinglist.utils.OnChangeShopitemListener;
 import eu.rg_engineering.myshoppinglist.utils.OnDeleteShopitemListener;
@@ -47,8 +49,14 @@ public class ShoppingItemsAdapter extends
     private final OnDeleteShopitemListener deleteListener;
     private final OnChangeShopitemListener changeListener;
 
+    Context mContext;
+    ShoppingItemsAdapterListener mCommunication;
 
     private int mFilterIdx=0;
+
+    public interface ShoppingItemsAdapterListener {
+        void messageFromShoppingItemsAdapter(String msg);
+    }
 
     // Pass in the contact array into the constructor
     public ShoppingItemsAdapter(List<ShoppingItem> items, OnEditShopitemListener editListener, OnDeleteShopitemListener deleteListener, OnChangeShopitemListener changeListener) {
@@ -146,6 +154,17 @@ public class ShoppingItemsAdapter extends
     }
 
     @Override
+    public void onAttachedToRecyclerView(@NonNull RecyclerView recyclerView) {
+        super.onAttachedToRecyclerView(recyclerView);
+
+        Log.d(TAG, "onAttachedToRecyclerView");
+
+        Context context = recyclerView.getContext();
+        mCommunication = (ShoppingItemsAdapterListener) context;
+        mContext = context;
+    }
+
+    @Override
     public void onItemMoved(int fromPosition, int toPosition) {
 
         Log.d(TAG, "item moved, from " + fromPosition + " to " + toPosition);
@@ -154,8 +173,8 @@ public class ShoppingItemsAdapter extends
         int posToAll= FindItemInList(mItemsAll,mItems.get(toPosition).getId());
 
         ShoppingItem item = mItems.get(fromPosition);
-        mItems.remove(item);
-        mItemsAll.remove(item);
+
+        RemoveItem(item, true);
 
         mItems.add(toPosition, item);
         mItemsAll.add(posToAll, item);
@@ -167,17 +186,43 @@ public class ShoppingItemsAdapter extends
         }
     }
 
+    //todo open dialog to undo
+    private void RemoveItem(ShoppingItem item, boolean bothList){
+        mItems.remove(item);
+        if (bothList) {
+            mItemsAll.remove(item);
+        }
+    }
+    //todo open dialog to undo
+    private void RemoveItemOnPos(int position) {
+        int pos = FindItemInList(mItemsAll,mItems.get(position).getId());
+        if (pos > -1) {
+            mItemsAll.remove(pos);
+        }
+        String text= mItems.get(position).getName() + " deleted";
+        mCommunication.messageFromShoppingItemsAdapter(text);
+        mItems.remove(position);
+
+
+        //or:
+        /*
+        LayoutInflater myInflater = LayoutInflater.from(this);
+        View view = myInflater.inflate(R.layout.your_custom_layout, null);
+        Toast mytoast = new Toast(this);
+        mytoast.setView(view);
+        mytoast.setDuration(Toast.LENGTH_LONG);
+        mytoast.show();
+         */
+    }
+
     @Override
     public void onItemSwiped(int position) {
 
         Log.d(TAG,"item swiped, position " + position);
 
-        int pos = FindItemInList(mItemsAll,mItems.get(position).getId());
 
-        if (pos>-1) {
-            mItemsAll.remove(pos);
-        }
-        mItems.remove(position);
+
+        RemoveItemOnPos(position);
 
         notifyItemRemoved(position);
         //just inform parent class

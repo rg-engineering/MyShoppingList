@@ -7,6 +7,7 @@ import android.util.Log;
 import android.view.Menu;
 import android.view.View;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.google.android.material.navigation.NavigationView;
 
@@ -35,7 +36,8 @@ import eu.rg_engineering.myshoppinglist.ui.shops.ShopsFragment;
 
 public class MainActivity extends AppCompatActivity implements
         ShopsFragment.ShopFragmentListener,
-        CategoriesFragment.CategoryFragmentListener {
+        CategoriesFragment.CategoryFragmentListener ,
+        ShoppingItemsAdapter.ShoppingItemsAdapterListener {
 
     private AppBarConfiguration mAppBarConfiguration;
 
@@ -151,4 +153,13 @@ public class MainActivity extends AppCompatActivity implements
         }
     }
 
+
+    @Override
+    public void messageFromShoppingItemsAdapter(String msg) {
+        Log.d(TAG, "got message ShoppingItemsAdapter " + msg);
+        Toast.makeText(this, msg, Toast.LENGTH_LONG).show();
+
+        //todo cancel deletion to be added
+
+    }
 }
