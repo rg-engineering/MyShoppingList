@@ -27,7 +27,7 @@ import java.io.OutputStreamWriter;
 import java.util.ArrayList;
 import java.util.Objects;
 
-import eu.rg_engineering.myshoppinglist.CategoriesAdapter;
+//import eu.rg_engineering.myshoppinglist.CategoriesAdapter;
 import eu.rg_engineering.myshoppinglist.Category;
 import eu.rg_engineering.myshoppinglist.Constants;
 import eu.rg_engineering.myshoppinglist.EditCategoryActivity;
@@ -36,6 +36,7 @@ import eu.rg_engineering.myshoppinglist.utils.MyItemTouchHelper;
 import eu.rg_engineering.myshoppinglist.utils.OnDeleteCategoryListener;
 import eu.rg_engineering.myshoppinglist.utils.OnEditCategoryListener;
 
+/*
 public class CategoriesFragment extends Fragment implements
         OnEditCategoryListener,
         OnDeleteCategoryListener {
@@ -240,3 +241,5 @@ public class CategoriesFragment extends Fragment implements
         SaveData();
     }
 }
+
+ */

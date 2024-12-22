@@ -20,6 +20,7 @@ import eu.rg_engineering.myshoppinglist.utils.OnDeleteShopListener;
 import eu.rg_engineering.myshoppinglist.utils.OnEditShopListener;
 import eu.rg_engineering.myshoppinglist.utils.OnEditShopListener1;
 
+/*
 public class ShopsAdapter extends
         RecyclerView.Adapter<ShopsAdapter.ViewHolder> implements
         ItemTouchHelperAdapter,
@@ -67,11 +68,11 @@ public class ShopsAdapter extends
 
 
 
-        /*
-        personViewHolder.getView().setOnClickListener(e -> {
-            editListener.editItem(mItems.get(position), position);
-        });
-        */
+
+        //personViewHolder.getView().setOnClickListener(e -> {
+        //    editListener.editItem(mItems.get(position), position);
+        //});
+
 
     }
 
@@ -185,3 +186,5 @@ public class ShopsAdapter extends
     }
 
 }
+
+*/

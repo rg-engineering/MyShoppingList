@@ -35,8 +35,11 @@
     <string name="menu_about" >Über</string>
     <string name="ShowDataPrivacy">Datenschutzerklärung</string>
     <string name="menu_search" >Suche</string>
-    <string name="add_item">add item</string>
-    <string name="shop">shop</string>
-    <string name="category">category</string>
-    <string name="share_item">share item</string>
+    <string name="add_item">Artikel hinzufügen</string>
+    <string name="shop">Laden</string>
+    <string name="category">Kategorie</string>
+    <string name="share_item">teilen</string>
+    <string name="confirm_delete_shopping_item">Bestätigen Sie das Löschen</string>
+    <string name="do_you_really_want_to_delete">"Wollen sie den Artikel wirklich löschen "</string>
+    <string name="confirm">Bestätigung</string>
 </resources>

@@ -22,7 +22,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-import eu.rg_engineering.myshoppinglist.ui.shops.ShopsFragment;
+//import eu.rg_engineering.myshoppinglist.ui.shops.ShopsFragment;
 import eu.rg_engineering.myshoppinglist.utils.ItemTouchHelperAdapter;
 import eu.rg_engineering.myshoppinglist.utils.OnChangeShopitemListener;
 import eu.rg_engineering.myshoppinglist.utils.OnDeleteShopitemListener;
@@ -55,7 +55,7 @@ public class ShoppingItemsAdapter extends
     private int mFilterIdx=0;
 
     public interface ShoppingItemsAdapterListener {
-        void messageFromShoppingItemsAdapter(String msg);
+        void messageFromShoppingItemsAdapter(String msg, String item, int position);
     }
 
     // Pass in the contact array into the constructor
@@ -195,24 +195,35 @@ public class ShoppingItemsAdapter extends
     }
     //todo open dialog to undo
     private void RemoveItemOnPos(int position) {
-        int pos = FindItemInList(mItemsAll,mItems.get(position).getId());
+        //int pos = FindItemInList(mItemsAll, mItems.get(position).getId());
+        //if (pos > -1) {
+        //    mItemsAll.remove(pos);
+        //}
+        String item = mItems.get(position).getName();
+        String text = item + " deleted";
+        mCommunication.messageFromShoppingItemsAdapter(text, item, position);
+        //mItems.remove(position);
+
+    }
+
+    public void RemoveItemOnPosAfterConfirmation(int position) {
+        int pos = FindItemInList(mItemsAll, mItems.get(position).getId());
         if (pos > -1) {
             mItemsAll.remove(pos);
         }
-        String text= mItems.get(position).getName() + " deleted";
-        mCommunication.messageFromShoppingItemsAdapter(text);
+        String item = mItems.get(position).getName();
+        String text = item + " deleted";
+
         mItems.remove(position);
 
+        notifyItemRemoved(position);
+        //just inform parent class
+        if (deleteListener!=null) {
+            deleteListener.ItemDeleted();
+        }
 
-        //or:
-        /*
-        LayoutInflater myInflater = LayoutInflater.from(this);
-        View view = myInflater.inflate(R.layout.your_custom_layout, null);
-        Toast mytoast = new Toast(this);
-        mytoast.setView(view);
-        mytoast.setDuration(Toast.LENGTH_LONG);
-        mytoast.show();
-         */
+        mCommunication.messageFromShoppingItemsAdapter(text, item, -22);
+
     }
 
     @Override
@@ -224,11 +235,14 @@ public class ShoppingItemsAdapter extends
 
         RemoveItemOnPos(position);
 
+        /*
         notifyItemRemoved(position);
         //just inform parent class
         if (deleteListener!=null) {
             deleteListener.ItemDeleted();
         }
+
+         */
     }
 
 

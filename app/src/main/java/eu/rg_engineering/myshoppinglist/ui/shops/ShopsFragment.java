@@ -29,11 +29,12 @@ import eu.rg_engineering.myshoppinglist.Constants;
 import eu.rg_engineering.myshoppinglist.EditShopActivity;
 import eu.rg_engineering.myshoppinglist.R;
 import eu.rg_engineering.myshoppinglist.Shop;
-import eu.rg_engineering.myshoppinglist.ShopsAdapter;
+//import eu.rg_engineering.myshoppinglist.ShopsAdapter;
 import eu.rg_engineering.myshoppinglist.utils.MyItemTouchHelper;
 import eu.rg_engineering.myshoppinglist.utils.OnDeleteShopListener;
 import eu.rg_engineering.myshoppinglist.utils.OnEditShopListener;
 
+/*
 public class ShopsFragment extends Fragment implements
         OnEditShopListener,
         OnDeleteShopListener {
@@ -238,3 +239,5 @@ public class ShopsFragment extends Fragment implements
         SaveData();
     }
 }
+
+ */

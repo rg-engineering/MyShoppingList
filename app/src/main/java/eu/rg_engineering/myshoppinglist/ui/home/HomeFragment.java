@@ -484,6 +484,11 @@ public class HomeFragment extends Fragment implements
 
     }
 
+    public void setItem2Delete(int position){
+        Log.d(TAG, "got message setItem2Delete " + position);
+        ShoppingItemsAdapter.RemoveItemOnPosAfterConfirmation(position);
+    }
+
     public void LoadData() {
 
         Log.d(TAG,"load data ");

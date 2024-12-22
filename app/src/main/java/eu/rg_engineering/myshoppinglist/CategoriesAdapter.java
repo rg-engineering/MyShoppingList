@@ -20,6 +20,7 @@ import eu.rg_engineering.myshoppinglist.utils.OnDeleteCategoryListener;
 import eu.rg_engineering.myshoppinglist.utils.OnEditCategoryListener;
 import eu.rg_engineering.myshoppinglist.utils.OnEditCategoryListener1;
 
+/*
 public class CategoriesAdapter extends
         RecyclerView.Adapter<CategoriesAdapter.ViewHolder> implements
         ItemTouchHelperAdapter,
@@ -64,11 +65,11 @@ public class CategoriesAdapter extends
 
 
 
-        /*
-        personViewHolder.getView().setOnClickListener(e -> {
-            editListener.editItem(mItems.get(position), position);
-        });
-        */
+
+        //personViewHolder.getView().setOnClickListener(e -> {
+        //    editListener.editItem(mItems.get(position), position);
+        //});
+
 
     }
 
@@ -182,3 +183,6 @@ public class CategoriesAdapter extends
         }
     }
 }
+
+
+ */
