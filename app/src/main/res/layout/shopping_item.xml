@@ -45,18 +45,27 @@
             card_view:layout_constraintStart_toEndOf="@+id/item_count"
             card_view:layout_constraintTop_toTopOf="parent" />
 
-        <TextView
-            android:id="@+id/item_name"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="8"
-            android:textSize="18sp"
-            android:textStyle="bold"
+            android:orientation="horizontal"
             card_view:layout_constraintBottom_toBottomOf="parent"
+            card_view:layout_constraintEnd_toStartOf="@+id/item_category"
             card_view:layout_constraintStart_toEndOf="@+id/item_unit"
-            card_view:layout_constraintTop_toTopOf="parent" />
+            card_view:layout_constraintTop_toTopOf="parent">
 
+            <TextView
+                android:id="@+id/item_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                card_view:layout_constraintBottom_toBottomOf="parent"
+                card_view:layout_constraintStart_toEndOf="@+id/item_unit"
+                card_view:layout_constraintTop_toTopOf="parent" />
 
+        </LinearLayout>
         <TextView
             android:id="@+id/item_shop"
             android:layout_width="120dp"

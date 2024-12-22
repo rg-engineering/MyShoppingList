@@ -18,6 +18,7 @@ import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.Spinner;
 
 import androidx.annotation.NonNull;
@@ -76,6 +77,7 @@ public class HomeFragment extends Fragment implements
     private FloatingActionButton btnAddItem= null;
     private FloatingActionButton btnShare= null;
     private Button btnEnableClosed = null;
+    private ImageButton btnDeleteAllClosed=null;
     private Spinner spinnerShop= null;
     private Spinner spinnerCategories= null;
 
@@ -131,6 +133,7 @@ public class HomeFragment extends Fragment implements
             btnAddItem = root.findViewById(R.id.addItem);
             btnShare = root.findViewById(R.id.share);
             btnEnableClosed = root.findViewById(R.id.enable_rvdone);
+            btnDeleteAllClosed = root.findViewById(R.id.BtnDeleteAllClosed);
 
             spinnerShop = root.findViewById(R.id.filter_shops);
             spinnerCategories = root.findViewById(R.id.filter_categorie);
@@ -393,19 +396,32 @@ public class HomeFragment extends Fragment implements
 
             Log.d(TAG, "show closed items ");
 
-            if (rvShoppingItemsClosed.getVisibility()!=View.INVISIBLE) {
+            if (rvShoppingItemsClosed.getVisibility() != View.INVISIBLE) {
                 rvShoppingItemsClosed.setVisibility(View.INVISIBLE);
 
                 btnEnableClosed.setCompoundDrawablesWithIntrinsicBounds(R.drawable.ic_collapse, 0, 0, 0);
                 btnEnableClosed.setText(R.string.enableclosed);
-            }
-            else {
+            } else {
                 rvShoppingItemsClosed.setVisibility(View.VISIBLE);
                 btnEnableClosed.setCompoundDrawablesWithIntrinsicBounds(R.drawable.ic_expand, 0, 0, 0);
                 btnEnableClosed.setText(R.string.disableclosed);
             }
 
         });
+
+        btnDeleteAllClosed.setOnClickListener(e -> {
+
+                    Log.d(TAG, "delete al closed items ");
+                    if (itemsClosed.size() > 0) {
+
+                        itemsClosed.clear();
+                        ShoppingItemsClosedAdapter.UpdateData();
+                        ShoppingItemsClosedAdapter.notifyDataSetChanged();
+                    }
+
+                }
+
+        );
     }
 
 

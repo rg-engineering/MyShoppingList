@@ -45,16 +45,25 @@
                 android:id="@+id/enable_rvdone"
                 android:layout_width="200dp"
                 android:layout_height="50dp"
-                android:background="@android:color/transparent"
+                android:layout_marginStart="20dp"
 
+                android:background="@android:color/transparent"
                 android:drawableLeft="@drawable/ic_collapse"
                 android:drawablePadding="5dp"
                 android:text="@string/enableclosed"
                 android:textColor="@android:color/black"
                 android:visibility="visible"
-                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/rvItems" />
+
+            <ImageButton
+                android:id="@+id/BtnDeleteAllClosed"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/enable_rvdone"
+                app:layout_constraintTop_toBottomOf="@+id/rvItems"
+                app:srcCompat="@android:drawable/ic_menu_delete" />
 
 
         </androidx.constraintlayout.widget.ConstraintLayout>
