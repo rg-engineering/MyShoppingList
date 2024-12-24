@@ -226,6 +226,10 @@ public class ShoppingItemsAdapter extends
 
     }
 
+    public void Nothing2Delete(){
+        notifyDataSetChanged();
+    }
+
     @Override
     public void onItemSwiped(int position) {
 

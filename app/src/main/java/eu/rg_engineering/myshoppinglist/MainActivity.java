@@ -246,6 +246,27 @@ public class MainActivity extends AppCompatActivity implements
                 @Override
                 public void onClick(DialogInterface dialog, int which) {
                     Log.d(TAG, "got cancel ");
+
+                    final int interval = 1000; // 1 Second
+                    Handler handler = new Handler();
+
+                    Runnable runnable = new Runnable() {
+                        public void run() {
+                            //position view  must be updated
+                            HomeFragment mHomeFragment = FindHomeFragment();
+
+                            if (mHomeFragment != null) {
+                                mHomeFragment.setNothing2Delete();
+                                Log.d(TAG, "messageFromShoppingItemsAdapter; send nothing to delete ");
+
+
+                            } else {
+                                Log.d(TAG, "messageFromShoppingItemsAdapter; homefragment is null ");
+                            }
+                        }
+                    };
+                    handler.postAtTime(runnable, System.currentTimeMillis() + interval);
+                    handler.postDelayed(runnable, interval);
                 }
             });
 

@@ -489,6 +489,12 @@ public class HomeFragment extends Fragment implements
         ShoppingItemsAdapter.RemoveItemOnPosAfterConfirmation(position);
     }
 
+    public void setNothing2Delete() {
+        Log.d(TAG, "got message setNothing2Delete " );
+        ShoppingItemsAdapter.Nothing2Delete();
+    }
+
+
     public void LoadData() {
 
         Log.d(TAG,"load data ");
