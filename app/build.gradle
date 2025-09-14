@@ -6,9 +6,9 @@ android {
     defaultConfig {
         applicationId "eu.rg_engineering.myshoppinglist"
         minSdkVersion 27
-        targetSdk 34
-        versionCode 191
-        versionName '0.19.1'
+        targetSdk 36
+        versionCode 200
+        versionName '0.20.0'
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
