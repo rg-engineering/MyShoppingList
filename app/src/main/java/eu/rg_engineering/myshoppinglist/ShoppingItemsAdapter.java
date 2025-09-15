@@ -39,19 +39,14 @@ public class ShoppingItemsAdapter extends
 {
 
     private final String TAG = "ShoppingItemsAdapter";
-
     private final List<ShoppingItem> mItems;
     private final List<ShoppingItem> mItemsAll;
-
     private ItemTouchHelper mTouchHelper;
-
     private final OnEditShopitemListener editListener;
     private final OnDeleteShopitemListener deleteListener;
     private final OnChangeShopitemListener changeListener;
-
     Context mContext;
     ShoppingItemsAdapterListener mCommunication;
-
     private int mFilterIdx=0;
 
     public interface ShoppingItemsAdapterListener {
@@ -122,19 +117,35 @@ public class ShoppingItemsAdapter extends
         cbisClosed.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Log.d(TAG, "clicked 111 " + position);
+                int currentPos = viewHolder.getBindingAdapterPosition();
+                if (currentPos != RecyclerView.NO_POSITION) {
 
-                boolean newValue;
-                newValue= !mItems.get(position).getIsClosed();
-                cbisClosed.setChecked(newValue);
-                mItems.get(position).setIsClosed(newValue);
-                int pos= FindItemInList(mItemsAll,mItems.get(position).getId());
+                    String sId=mItems.get(currentPos).getId();
+                    Log.d(TAG, "clicked 111 " + currentPos + " / " + sId);
 
-                if (pos>-1) {
-                    mItemsAll.get(pos).setIsClosed(newValue);
-                }
-                if (changeListener!=null) {
-                    changeListener.itemClosed(pos, newValue);
+                    if (currentPos>-1 && currentPos< mItems.size() && !sId.isEmpty()) {
+
+
+                        int pos = FindItemInList(mItemsAll,sId );
+
+                        if (pos > -1) {
+                            boolean newValue;
+                            newValue = !mItems.get(currentPos).getIsClosed();
+                            cbisClosed.setChecked(newValue);
+                            mItems.get(currentPos).setIsClosed(newValue);
+
+
+                            mItemsAll.get(pos).setIsClosed(newValue);
+
+                            if (changeListener != null) {
+                                changeListener.itemClosed(pos, newValue);
+                            }
+                        }
+                    }
+                    else{
+                        Log.e(TAG, "currentpos out of range, max: " + mItems.size());
+
+                    }
                 }
             }
         });
@@ -567,6 +578,7 @@ public class ShoppingItemsAdapter extends
         @Override
         public boolean onTouch(View v, MotionEvent event) {
             mGestureDetector.onTouchEvent(event);
+            v.performClick();
             return true;
         }
     }
@@ -611,7 +623,7 @@ public class ShoppingItemsAdapter extends
         int nRet=-1;
 
         try {
-            if (list != null) {
+            if (list != null && !id.isEmpty()) {
                 for (int i = 0; i < list.size(); i++) {
 
                     Log.d(TAG, "check item " + list.get(i).getName() + " " + list.get(i).getId() + " =? " + id);

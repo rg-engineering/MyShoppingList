@@ -147,6 +147,7 @@ public class MainActivity extends AppCompatActivity implements
         NavHostFragment navHostFragment =
                 (NavHostFragment) getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment);
 
+        assert navHostFragment != null;
         Fragment currentFragment = navHostFragment.getChildFragmentManager().getPrimaryNavigationFragment();
 
         /*
@@ -165,8 +166,7 @@ public class MainActivity extends AppCompatActivity implements
 
          */
 
-        HomeFragment homeFragment = (HomeFragment) currentFragment;
-        return homeFragment;
+        return (HomeFragment) currentFragment;
     }
 
 

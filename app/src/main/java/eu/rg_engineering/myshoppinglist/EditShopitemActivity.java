@@ -105,6 +105,7 @@ public class EditShopitemActivity extends AppCompatActivity {
                 buttonEdit.setText(getString(R.string.button_edit));
             } else {
                 item = new ShoppingItem("new Item", 0);
+                mID = item.getId();
                 buttonEdit.setText(getString(R.string.button_add));
             }
         }

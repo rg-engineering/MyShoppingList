@@ -38,6 +38,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.util.ArrayList;
+import java.util.Arrays;
 
 import eu.rg_engineering.myshoppinglist.Constants;
 import eu.rg_engineering.myshoppinglist.EditShopitemActivity;
@@ -237,9 +238,7 @@ public class HomeFragment extends Fragment implements
         ArrayList<String> listCategories = new ArrayList<>();
         //todo 'alle' übersetzen
         listCategories.add("alle");
-        for (String category:aCategories){
-            listCategories.add(category);
-        }
+        listCategories.addAll(Arrays.asList(aCategories));
 
         ArrayAdapter<String> adapterShops = new ArrayAdapter<>(requireActivity(), android.R.layout.simple_spinner_item, listShops);
         adapterShops.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
