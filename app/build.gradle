@@ -7,8 +7,8 @@ android {
         applicationId "eu.rg_engineering.myshoppinglist"
         minSdkVersion 27
         targetSdk 36
-        versionCode 200
-        versionName '0.20.0'
+        versionCode 201
+        versionName '0.20.1'
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }

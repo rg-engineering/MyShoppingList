@@ -6,7 +6,7 @@
     <string name="button_cancel">abbrechen</string>
     <string name="hint_name">Bezeichnung</string>
     <string name="hint_count">Anzahl</string>
-    <string name="menu_shops">Läden</string>
+    <string name="menu_shops">Geschäfte</string>
     <string name="menu_categories">Kategorien</string>
     <string name="menu_home">Einkaufsliste</string>
     <string name="my_logo">my logo</string>
@@ -20,9 +20,9 @@
     <string name="always_ask">immer fragen</string>
     <string name="email_start">"Bitte bringe beim nächsten Einkauf mit: "</string>
     <string name="whatsapp_start">"Bitte bringe beim nächsten Einkauf mit: "</string>
-    <string name="hint_shop">Laden</string>
+    <string name="hint_shop">Geschäft</string>
     <string name="hint_category">Kategorie</string>
-    <string name="shops">Läden</string>
+    <string name="shops">Geschäfte</string>
     <string name="categories">Kategorien</string>
     <string name="lists">Listen</string>
     <string name="units">Einheiten</string>
@@ -36,10 +36,12 @@
     <string name="ShowDataPrivacy">Datenschutzerklärung</string>
     <string name="menu_search" >Suche</string>
     <string name="add_item">Artikel hinzufügen</string>
-    <string name="shop">Laden</string>
+    <string name="shop">Geschäft</string>
     <string name="category">Kategorie</string>
-    <string name="share_item">teilen</string>
-    <string name="confirm_delete_shopping_item">Bestätigen Sie das Löschen</string>
-    <string name="do_you_really_want_to_delete">"Wollen sie den Artikel wirklich löschen "</string>
+    <string name="share_item">Teilen</string>
+    <string name="confirm_delete_shopping_item">Bestätige das Löschen</string>
+    <string name="do_you_really_want_to_delete">Willst du den Artikel wirklich löschen?</string>
     <string name="confirm">Bestätigung</string>
+    <string name="button_save">button_save</string>
+    <string name="listbackgroundcolor">ListBackgroundColor</string>
 </resources>

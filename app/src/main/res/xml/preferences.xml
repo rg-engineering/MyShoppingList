@@ -60,6 +60,14 @@
             app:title="@string/BackgroundImage"
             app:defaultValue=""/>
 
+        <ListPreference
+            app:key="ListBackgroundColor"
+            app:title="@string/listbackgroundcolor"
+            app:entries="@array/background_color_names_array"
+            app:entryValues="@array/background_color_values_array"
+            app:defaultValue=""
+            app:summary="%s"/>
+
     </PreferenceCategory>
 
 

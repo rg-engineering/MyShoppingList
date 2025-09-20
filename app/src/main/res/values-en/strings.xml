@@ -42,5 +42,7 @@
     <string name="confirm_delete_shopping_item">Confirm Delete Shopping Item</string>
     <string name="do_you_really_want_to_delete">"Do you really want to delete "</string>
     <string name="confirm">Confirm</string>
+    <string name="button_save">button_save</string>
+    <string name="listbackgroundcolor">ListBackgroundColor</string>
 
 </resources>
