@@ -42,7 +42,9 @@
     <string name="confirm_delete_shopping_item">Confirm Delete Shopping Item</string>
     <string name="do_you_really_want_to_delete">"Do you really want to delete "</string>
     <string name="confirm">Confirm</string>
-    <string name="button_save">button_save</string>
+    <string name="button_save">Save</string>
     <string name="listbackgroundcolor">ListBackgroundColor</string>
+    <string name="source_code_is_available_under_mit_licence_in_github_see_link_below">Source Code is available under MIT licence in github see link below</string>
+    <string name="show_source_code">Show Source Code</string>
 
 </resources>

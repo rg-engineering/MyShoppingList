@@ -17,4 +17,4 @@
 
 ## License
 
-see [Licens](LICENSE)
+see [License](LICENSE)

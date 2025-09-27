@@ -42,6 +42,8 @@
     <string name="confirm_delete_shopping_item">Bestätige das Löschen</string>
     <string name="do_you_really_want_to_delete">Willst du den Artikel wirklich löschen?</string>
     <string name="confirm">Bestätigung</string>
-    <string name="button_save">button_save</string>
+    <string name="button_save">Speichern</string>
     <string name="listbackgroundcolor">ListBackgroundColor</string>
+    <string name="source_code_is_available_under_mit_licence_in_github_see_link_below">"Quellcode ist unter MIT Lizenz im github verfügbar. siehe Link "</string>
+    <string name="show_source_code">Show Source Code</string>
 </resources>
