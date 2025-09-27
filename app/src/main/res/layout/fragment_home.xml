@@ -46,13 +46,12 @@
                 android:id="@+id/rvItemsClosed"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
                 android:background="@color/SpearmintDream"
                 android:visibility="invisible"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.0"
+                app:layout_constraintHorizontal_bias="1.0"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/BtnDeleteAllClosed" />
+                app:layout_constraintTop_toBottomOf="@id/enable_rvdone" />
 
             <Button
                 android:id="@+id/enable_rvdone"
@@ -60,7 +59,6 @@
                 android:layout_height="50dp"
                 android:layout_marginStart="20dp"
 
-                android:layout_marginTop="3dp"
                 android:background="@android:color/transparent"
                 android:drawableLeft="@drawable/ic_collapse"
                 android:drawablePadding="5dp"
@@ -72,40 +70,29 @@
 
             <ImageButton
                 android:id="@+id/BtnDeleteAllClosed"
-                android:layout_width="41dp"
-                android:layout_height="41dp"
-                android:layout_marginTop="8dp"
-                android:background="#FFFFFF"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="to do"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.7"
                 app:layout_constraintStart_toEndOf="@+id/enable_rvdone"
                 app:layout_constraintTop_toBottomOf="@+id/rvItems"
                 app:srcCompat="@drawable/delete__3_" />
 
-    </ScrollView>
-            <TextView
-                android:id="@+id/tb_category"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="60dp"
-                android:layout_marginTop="16dp"
-                android:text="@string/category"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <TextView
-                android:id="@+id/tb_shops"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="125dp"
-                android:layout_marginTop="16dp"
-                android:text="@string/shop"
-                app:layout_constraintStart_toEndOf="@+id/tb_category"
-                app:layout_constraintTop_toTopOf="parent" />
-
 
         </androidx.constraintlayout.widget.ConstraintLayout>
-</ScrollView>
+    </ScrollView>
+
+    <TextView
+        android:id="@+id/tb_category"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentTop="true"
+        android:layout_marginStart="50dp"
+        android:layout_marginTop="0dp"
+        android:text="@string/category"
+        tools:layout_editor_absoluteX="31dp"
+        tools:layout_editor_absoluteY="2dp" />
 
     <Spinner
         android:id="@+id/filter_categorie"
@@ -122,6 +109,18 @@
         android:spinnerMode="dialog"
         android:textColor="#FF0000"
         android:textSize="40sp" />
+
+    <TextView
+        android:id="@+id/tb_shops"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_marginStart="50dp"
+        android:layout_marginTop="0dp"
+        android:layout_toEndOf="@+id/filter_categorie"
+        android:text="@string/shop"
+        tools:layout_editor_absoluteX="31dp"
+        tools:layout_editor_absoluteY="2dp" />
 
     <Spinner
         android:id="@+id/filter_shops"
@@ -142,13 +141,14 @@
         tools:layout_editor_absoluteY="0dp" />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/share"
+        android:id="@+id/addItem"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_alignParentLeft="true"
-        android:layout_alignParentEnd="false"
-        android:layout_alignParentRight="false"
+
+        android:layout_alignParentLeft="false"
+
         android:layout_alignParentEnd="true"
+        android:layout_alignParentRight="true"
         android:layout_alignParentBottom="true"
         android:layout_margin="8dp"
         android:layout_marginStart="8dp"
@@ -156,22 +156,22 @@
         android:layout_marginEnd="108dp"
         android:layout_marginRight="108dp"
         android:layout_marginBottom="8dp"
-        android:src="@android:drawable/ic_input_add" />
-
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/addItem"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-
-        android:layout_alignParentEnd="true"
-        android:layout_alignParentBottom="true"
-        android:layout_margin="8dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="21dp"
-        android:layout_marginBottom="14dp"
         android:contentDescription="@string/add_item"
         android:src="@drawable/plus__2_"
         app:backgroundTint="@color/colorPrimary" />
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/share"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentEnd="false"
+        android:layout_alignParentRight="false"
+        android:layout_alignParentBottom="true"
+        android:layout_margin="8dp"
+        android:contentDescription="@string/share_item"
+        android:src="@drawable/share"
+        app:backgroundTint="@color/colorPrimary"/>
 
 
 </RelativeLayout>
