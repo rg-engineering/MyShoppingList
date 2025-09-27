@@ -6,12 +6,12 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     card_view:cardBackgroundColor="@color/colorPrimary"
-    card_view:cardCornerRadius="20dp"
-    android:layout_marginTop="5dp"
-    android:layout_marginBottom="5dp"
     android:layout_marginLeft="5dp"
+    android:layout_marginTop="5dp"
     android:layout_marginRight="5dp"
-    >
+    android:layout_marginBottom="5dp"
+    card_view:cardBackgroundColor="@color/Wheat"
+    card_view:cardCornerRadius="20dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -66,6 +66,7 @@
                 card_view:layout_constraintTop_toTopOf="parent" />
 
         </LinearLayout>
+
         <TextView
             android:id="@+id/item_shop"
             android:layout_width="120dp"

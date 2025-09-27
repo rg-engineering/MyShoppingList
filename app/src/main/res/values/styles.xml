@@ -31,6 +31,16 @@
         <item name="android:inputType">text</item>
         <item name="android:imeOptions">actionNext</item>
     </style>
+    <!--new style is created here-->
+    <!-- this is used to change font in navigation drawer -->
+    <style name="NewFontStyle" parent="android:Widget.TextView">
+        <item name="android:fontFamily">sans-serif-condensed</item>
+    </style>
 
+    <style name="ToolbarTitleStyle" parent="TextAppearance.Widget.AppCompat.Toolbar.Title">
+        <item name="android:fontFamily">sans-serif-condensed</item>
+        <item name="android:textSize">30sp</item>
+        <item name="android:textColor">@android:color/white</item>
+    </style>
 
 </resources>

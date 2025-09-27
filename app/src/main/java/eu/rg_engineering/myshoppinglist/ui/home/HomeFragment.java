@@ -19,6 +19,8 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.ImageButton;
+import android.widget.RelativeLayout;
+import android.widget.ScrollView;
 import android.widget.Spinner;
 
 import androidx.annotation.NonNull;
@@ -38,6 +40,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.util.ArrayList;
+import java.util.Arrays;
 
 import eu.rg_engineering.myshoppinglist.Constants;
 import eu.rg_engineering.myshoppinglist.EditShopitemActivity;
@@ -129,6 +132,10 @@ public class HomeFragment extends Fragment implements
         try {
             // Lookup the recyclerview in activity layout
             RecyclerView rvShoppingItems = root.findViewById(R.id.rvItems);
+
+            ScrollView scrollviewHome = root.findViewById(R.id.scrollviewHome);
+            RelativeLayout layoutHome = root.findViewById(R.id.layoutHome);
+
             rvShoppingItemsClosed = root.findViewById(R.id.rvItemsClosed);
             btnAddItem = root.findViewById(R.id.addItem);
             btnShare = root.findViewById(R.id.share);
@@ -161,26 +168,49 @@ public class HomeFragment extends Fragment implements
 
             SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(requireActivity());
             String backGroundColor = sharedPreferences.getString("BackgroundColor", "");
+            String listbackGroundColor = sharedPreferences.getString("ListBackgroundColor", "");
             String backGroundImage = sharedPreferences.getString("BackgroundImage", "");
             boolean useBackGroundColor = sharedPreferences.getBoolean("useBackgroundColor", false);
 
-            Log.d(TAG, "set background color to " + backGroundColor);
+            Log.d(TAG, "set listbackground color to " + listbackGroundColor + " and background color to " + backGroundColor);
 
-            if (useBackGroundColor && backGroundColor.length() > 1) {
-                rvShoppingItems.setBackgroundColor(Color.parseColor(backGroundColor));
-                rvShoppingItemsClosed.setBackgroundColor(Color.parseColor(backGroundColor));
-            } else if (!useBackGroundColor && backGroundImage.length() > 1) {
+            //hier kann background gesetzt werden
+            if (useBackGroundColor) {
+                layoutHome.setBackgroundColor(Color.parseColor("#444444"));
+                if (!listbackGroundColor.isEmpty()) {
+                    scrollviewHome.setBackgroundColor(Color.parseColor(listbackGroundColor));
+                }
+                if (!backGroundColor.isEmpty()) {
+                    rvShoppingItems.setBackgroundColor(Color.parseColor(backGroundColor));
+                    rvShoppingItemsClosed.setBackgroundColor(Color.parseColor(backGroundColor));
+                }
+            }
 
+            //if (useBackGroundColor && backGroundColor.length() > 1) {
+                //rvShoppingItems.setBackgroundColor(Color.parseColor(backGroundColor));
+                //rvShoppingItemsClosed.setBackgroundColor(Color.parseColor(backGroundColor));
+            //}
+
+            //Log.d(TAG, "set background color to " + backGroundColor);
+            //if (useBackGroundColor && listbackGroundColor.length() > 1) {
+                //todo
+            //} else
+            //if (!useBackGroundColor && backGroundImage.length() > 1) {
+
+                /*
                 try {
                     InputStream inputStream = requireActivity().getContentResolver().openInputStream(Uri.parse(backGroundImage));
                     Drawable myPic = Drawable.createFromStream(inputStream, backGroundImage);
 
+                    //todo: nicht liste sondern allgemein
                     rvShoppingItems.setBackground(myPic);
                     rvShoppingItemsClosed.setBackground(myPic);
                 } catch (FileNotFoundException e) {
                     Log.e(TAG, "image not found " + backGroundImage);
                 }
-            }
+                */
+
+            //}
 
             setAddItemButtonListener();
             setShareButtonListener();
@@ -237,9 +267,7 @@ public class HomeFragment extends Fragment implements
         ArrayList<String> listCategories = new ArrayList<>();
         //todo 'alle' übersetzen
         listCategories.add("alle");
-        for (String category:aCategories){
-            listCategories.add(category);
-        }
+        listCategories.addAll(Arrays.asList(aCategories));
 
         ArrayAdapter<String> adapterShops = new ArrayAdapter<>(requireActivity(), android.R.layout.simple_spinner_item, listShops);
         adapterShops.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
