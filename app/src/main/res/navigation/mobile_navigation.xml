@@ -24,7 +24,14 @@
         android:tag="AboutFragment"
         android:name="eu.rg_engineering.myshoppinglist.ui.about.AboutFragment"
         android:label="@string/menu_about"
-        tools:layout="@layout/fragment_about" />
+        tools:layout="@layout/fragment_about" >
+        <action
+            android:id="@+id/action_nav_about_self"
+            app:destination="@id/nav_about" />
+        <action
+            android:id="@+id/action_nav_about_self2"
+            app:destination="@id/nav_about" />
+    </fragment>
 
 
 </navigation>

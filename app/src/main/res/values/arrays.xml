@@ -25,40 +25,40 @@
     <!-- background color names array -->
     <string-array name="background_color_names_array">
         <item>none</item>
-        <item>Blue</item>
-        <!--item>#0000FF</item-->
+        <item>SpringLimeGlow</item>
+        <!--item>#D9ED92</item-->
 
-        <item>Crimson</item>
-        <!--item>#DC143C</item-->
+        <item>PastelCeladon</item>
+        <!--item>#99d98c</item-->
 
-        <item>Purple</item>
-        <!--item>#800080</item-->
+        <item>SpearmintDream</item>
+        <!--item>#99D98C</item-->
 
-        <item>Green</item>
-        <!--item>#008000</item-->
+        <item>Bittersweet</item>
+        <!--item>#E87461</item-->
 
-        <item>Coral</item>
-        <!--item>#FF7F50</item-->
+        <item>DarkCyan</item>
+        <!--item>#119DA4</item-->
     </string-array>
 
     <!-- background color values array -->
     <string-array name="background_color_values_array">
         <item>#</item>
 
-        <!--item>Blue</item-->
-        <item>#0000FF</item>
+        <!--item>SpringLimeGlow</item-->
+        <item>#D9ED92</item>
 
-        <!--item>Crimson</item-->
-        <item>#DC143C</item>
+        <!--item>PastelCeladon</item-->
+        <item>#99d98c</item>
 
-        <!--item>Purple</item-->
-        <item>#800080</item>
+        <!--item>SpearmintDream</item-->
+        <item>#99D98C</item>
 
-        <!--item>Green</item-->
-        <item>#008000</item>
+        <!--item>Bittersweet</item-->
+        <item>#E87461</item>
 
-        <!--item>Coral</item-->
-        <item>#FF7F50</item>
+        <!--item>DarkCyan</item-->
+        <item>#119DA4</item>
     </string-array>
 
 

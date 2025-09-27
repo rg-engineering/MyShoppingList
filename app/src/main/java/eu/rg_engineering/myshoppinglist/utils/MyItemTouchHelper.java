@@ -42,7 +42,7 @@ public class MyItemTouchHelper extends ItemTouchHelper.Callback {
 
         CardView card = (CardView)  viewHolder.itemView;
         card.setCardBackgroundColor(
-                ContextCompat.getColor(viewHolder.itemView.getContext(), R.color.AliceBlue)
+                ContextCompat.getColor(viewHolder.itemView.getContext(), R.color.colorPrimary)
         );
 
     }

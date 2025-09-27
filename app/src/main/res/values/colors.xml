@@ -1,12 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#0aaf00</color>
-    <color name="colorPrimaryDark">#008b00</color>
-    <color name="colorAccent">#aaf255</color>
+    <color name="colorPrimary">#34A0A4</color>
+    <color name="colorPrimaryDark">#1E6091</color>
+    <color name="colorAccent">#168AAD</color>
 
 
-    <color name="Wheat">#F5DEB3</color>
-    <color name="PapayaWhip">#FFEFD5</color>
-    <color name="Cornsilk">#FFF8DC</color>
-    <color name="AliceBlue">#F0F8FF</color>
+    <color name="SpringLimeGlow">#D9ED92</color>
+    <color name="PastelCeladon">#99d98c</color>
+    <color name="SpearmintDream">#99D98C</color>
+    <color name="TropicalMint">#76C893</color>
+    <color name="LagoonGreen">#52B69A</color>
+    <color name="DeepSeaTeal">#34A0A4</color>
+    <color name="OceanicBlue">#168AAD</color>
+    <color name="StormySkyBlue">#1A759F</color>
+    <color name="MidnightDeepSea">#1E6091</color>
+    <color name="DeepSeekBlue">#184E77</color>
 </resources>
